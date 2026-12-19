@@ -713,6 +713,7 @@ html.lightbox-open { overflow: hidden; }
 .paper li { margin-bottom: 6px; }
 .paper .btn { margin-top: 18px; }
 .sources-note { padding: 20px 22px; border: 1.5px dashed #AEBAAF; border-radius: 12px; color: var(--stone); }
+.paper + .sources-note { margin-top: 20px; }
 
 .who {
   display: flex; gap: 16px; align-items: center; margin-top: 24px;

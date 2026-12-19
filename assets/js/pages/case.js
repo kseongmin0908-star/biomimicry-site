@@ -179,9 +179,11 @@
 
   function papers() {
     var list = (c.papers || []).map(N.book).filter(Boolean);
+    // 출처 메모(sourcesNote)는 논문이 있으면 논문 아래에, 없으면 그 자리에 보여요
+    var note = '<div class="sources-note">' + N.rich(c.sourcesNote || '이 사례의 출처를 정리하고 있어요.') + '</div>';
     var html = list.length
-      ? '<p class="muted">제목 아래 우리말 제목은 내용을 쉽게 풀어 쓴 것이에요.</p>' + list.map(paperCard).join('')
-      : '<div class="sources-note">' + N.rich(c.sourcesNote || '이 사례의 출처를 정리하고 있어요.') + '</div>';
+      ? '<p class="muted">제목 아래 우리말 제목은 내용을 쉽게 풀어 쓴 것이에요.</p>' + list.map(paperCard).join('') + (c.sourcesNote ? note : '')
+      : note;
     // 이 사례와 이어진 사람: 사례에 적힌 사람과, 이 사례에서 배워 무언가를 해 본 사람
     function triesHere(p) {
       return (p.attempts || []).filter(function (t) { return (t.cases || []).indexOf(c.id) > -1; });
