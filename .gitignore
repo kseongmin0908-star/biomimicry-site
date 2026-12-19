@@ -1,0 +1,8 @@
+# 작업 도구가 만든 파일이에요. 사이트에는 쓰지 않아요.
+.superpowers/
+.claude/settings.local.json
+
+# 운영체제가 만드는 파일이에요.
+Thumbs.db
+desktop.ini
+.DS_Store

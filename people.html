@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사람과 책 | 자연의 해법</title>
+<meta name="description" content="레오나르도 다빈치부터 재닌 베니어스까지, 자연에서 배운 사람들과 그들이 남긴 책, 논문, 특허를 모았어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="people">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header id="site-header"></header>
+
+<main id="main" class="wrap">
+  <div class="page-head">
+    <h1>사람과 책</h1>
+    <p class="lead">자연을 오래 들여다본 사람들이 무엇을 보고, 무엇을 만들고, 무엇을 남겼는지 시간 순서대로 모았어요.</p>
+  </div>
+
+  <section class="block" aria-labelledby="tl-title">
+    <div class="block__head"><h2 id="tl-title">자연에서 배운 사람들</h2></div>
+    <nav class="who-index" id="who-index" aria-label="인물 바로 가기"></nav>
+    <div class="result-key" id="result-key"></div>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section class="block" aria-labelledby="lib-title">
+    <div class="block__head"><h2 id="lib-title">책, 논문, 특허</h2></div>
+    <p class="lead" style="margin-bottom:20px">굵은 제목은 내용을 쉽게 풀어 쓴 우리말 제목이에요. 공식 번역서 제목과 다를 수 있어요.</p>
+    <div class="filters" id="filters" role="group" aria-label="종류로 거르기"></div>
+    <ul class="books" id="books"></ul>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<noscript><p class="wrap">이 사이트는 자바스크립트를 켜야 내용이 보여요.</p></noscript>
+
+<script src="assets/js/data/functions.js"></script>
+<script src="assets/js/data/cases.js"></script>
+<script src="assets/js/data/people.js"></script>
+<script src="assets/js/data/library.js"></script>
+<script src="assets/js/data/glossary.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/pages/people.js"></script>
+</body>
+</html>
