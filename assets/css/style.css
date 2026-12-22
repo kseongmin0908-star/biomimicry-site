@@ -658,6 +658,46 @@ html.lightbox-open { overflow: hidden; }
 .dg-head--pale { fill: var(--moss); }
 .dg-minus { stroke: #3F73A8; stroke-width: 2.6; stroke-linecap: round; }
 
+/* 빅토리아수련 */
+.dg-plate { fill: #EFE6D2; stroke: #A08A6C; stroke-width: 1.5; }
+.dg-lamina { fill: var(--moss-deep); }
+.dg-rib { fill: #8DB58F; stroke: var(--moss-deep); stroke-width: 1.2; stroke-linejoin: round; }
+.dg-rim { fill: none; stroke: var(--moss-deep); stroke-width: 3; stroke-linecap: round; }
+.dg-leafback { fill: var(--moss-soft); stroke: var(--moss-deep); stroke-width: 3; }
+.dg-crossrib { fill: none; stroke: var(--moss); stroke-width: 1.2; opacity: .7; }
+.dg-vein { fill: none; stroke: var(--moss-deep); stroke-linecap: round; }
+.dg-vein--1 { stroke-width: 5; }
+.dg-vein--2 { stroke-width: 3; }
+.dg-vein--3 { stroke-width: 1.8; }
+
+/* 솔방울: 비늘의 두 층, 솔방울 축, 씨앗, 아래층 세포 */
+.dg-pc-axis { fill: #D9C7A6; stroke: #A08A6C; stroke-width: 1.5; }
+.dg-pc-fiber { fill: #EADBA9; stroke: #A08A6C; stroke-width: 1.5; stroke-linejoin: round; }
+.dg-pc-active { fill: #7FA56B; stroke: var(--moss-deep); stroke-width: 1.5; stroke-linejoin: round; }
+.dg-pc-seed { fill: var(--earth); }
+.dg-pc-wing { fill: #EFE6D2; stroke: #A08A6C; stroke-width: 1.2; stroke-linejoin: round; }
+.dg-pc-cell { fill: var(--moss-soft); stroke: var(--moss); stroke-width: 2; }
+.dg-pc-hoop { fill: none; stroke: var(--moss-deep); stroke-width: 1.6; stroke-linecap: round; }
+
+/* 나뭇가지 밑동 */
+.dg-wood { fill: #E8D8B8; stroke: #8A6A45; stroke-width: 2; stroke-linejoin: round; }
+.dg-ring { fill: none; stroke: #B79B6E; stroke-width: 1.4; }
+.dg-ghost { fill: none; stroke: #C46F1C; stroke-width: 1.8; stroke-dasharray: 7 4; }
+.dg-hot { fill: #C4562E; }
+.dg-hotglow { fill: #C4562E; fill-opacity: .18; }
+.dg-steel { fill: #D5DEE3; stroke: #5D7480; stroke-width: 2; stroke-linejoin: round; }
+.dg-grown { fill: #A9D3E2; }
+.dg-grown-edge { fill: none; stroke: var(--sea); stroke-width: 2; }
+.dg-flow--sea { stroke: var(--sea); stroke-width: 2.2; }
+.dg-head--sea { fill: var(--sea); }
+
+/* 새의 발 */
+.dg-perch { fill: #DCC7A3; stroke: var(--earth); stroke-width: 2; }
+.dg-toe { fill: none; stroke: var(--moss); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.dg-shank { fill: none; stroke: var(--moss); stroke-width: 7; stroke-linecap: round; }
+.dg-claw { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.dg-knuckle { fill: var(--moss-deep); }
+
 /* 연잎 기울이기: 사용자가 버튼을 눌렀을 때만 움직여요 */
 .dg-lotus .leaf { transform-box: fill-box; transform-origin: center; transition: transform .6s ease; }
 .dg-lotus .drop { transition: transform 1.3s cubic-bezier(.55, 0, .85, .6) .45s; }

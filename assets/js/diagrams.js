@@ -1139,4 +1139,393 @@
       caption: '코를 위에서 본 단순한 그림이에요. 내쉰 숨은 아래쪽으로도 뿜어지지만, 위에서 본 그림이라 보이지 않아요. 화살표의 길이와 굵기는 실제 바람의 세기와 다를 수 있어요.'
     };
   };
+
+  /* ---------------------------------------------------------- 빅토리아수련 */
+  N.diagrams.victoria = function () {
+    var CX = 165, HW = 145;
+    // 한가운데를 눌렀을 때 판이 휘는 모양. 가운데가 가장 깊게 내려가요.
+    function sag(x, D) { var r = (x - CX) / HW; return D * Math.pow(1 - r * r, 2); }
+    // 휘어진 판 (위 곡선과 아래 곡선을 이은 띠)
+    function band(y0, t, D) {
+      var top = [], bot = [];
+      for (var x = CX - HW; x <= CX + HW; x += 5) {
+        top.push([x, y0 + sag(x, D)]);
+        bot.unshift([x, y0 + t + sag(x, D)]);
+      }
+      return 'M' + top.concat(bot).map(pt).join(' L') + ' Z';
+    }
+    // 판 아래 잎맥을 가운데로 자른 모습: 가운데는 깊고, 가장자리로 갈수록 고르게 얕아져요
+    function ribs(y0, D, H0, HL) {
+      var top = [], bot = [];
+      for (var x = CX - HW; x <= CX + HW; x += 5) {
+        var r = Math.abs(x - CX) / HW, y = y0 + sag(x, D);
+        top.push([x, y]);
+        bot.unshift([x, y + HL + (H0 - HL) * (1 - r)]);
+      }
+      return 'M' + top.concat(bot).map(pt).join(' L') + ' Z';
+    }
+    // 오른쪽: 잎을 아래에서 본 잎맥 (가운데 C, 반지름 R)
+    var C = [500, 160], R = 108;
+    function polar(r, deg) {
+      var a = deg * Math.PI / 180;
+      return [C[0] + r * Math.cos(a), C[1] + r * Math.sin(a)];
+    }
+    function vein(p, q, n) { return '<path class="dg-vein dg-vein--' + n + '" d="M' + pt(p) + ' L' + pt(q) + '"/>'; }
+    var rings = '', veins = '';
+    [24, 38, 52, 66, 80, 94].forEach(function (r) {
+      rings += '<circle class="dg-crossrib" cx="' + C[0] + '" cy="' + C[1] + '" r="' + r + '"/>';
+    });
+    for (var k = 0; k < 8; k++) {
+      // 위아래로 이어진 가운데 잎맥 둘은 셋으로, 나머지는 둘로 갈라져요
+      var th = k * 45, kids = (th === 90 || th === 270) ? [-12, 0, 12] : [-9, 9];
+      veins += vein(polar(8, th), polar(40, th), 1);
+      kids.forEach(function (d1) {
+        var a1 = th + d1;
+        veins += vein(polar(40, th), polar(72, a1), 2);
+        veins += vein(polar(72, a1), polar(R - 4, a1 - 4), 3) + vein(polar(72, a1), polar(R - 4, a1 + 4), 3);
+      });
+    }
+    var svg = svgBox('victoria', '0 0 660 300', '두께가 고른 판과 빅토리아수련 잎을 옆에서 자른 모습, 그리고 아래에서 본 잎맥',
+      '왼쪽 위는 같은 양의 재료로 만든 두께가 고른 판이 물에 떠 있고, 한가운데를 누르자 크게 휜 모습이에요. 왼쪽 아래는 빅토리아수련 잎이에요. 얇은 판 아래에 잎맥이 가운데는 깊고 가장자리로 갈수록 얕게 붙어 있고, 같은 힘으로 눌러도 조금만 휘어요. 오른쪽은 2022년 연구진이 잰 크루지아나빅토리아수련 잎을 아래에서 본 모습으로, 가운데에서 굵은 잎맥 8개가 뻗어 나가며 갈라지고 가는 잎맥이 둥글게 가로질러 그물을 이뤄요.',
+      '<defs>' + marker('dg-ar-victoria-push', 'dg-head') + '</defs>' +
+      txt(20, 26, '같은 양의 재료, 같은 힘으로 누르면', 'dg-label--strong') +
+      // 두께가 고른 판
+      '<rect class="dg-pool" x="20" y="82" width="290" height="38"/>' +
+      '<path class="dg-plate" d="' + band(76, 6, 20) + '"/>' +
+      '<path class="dg-flow dg-flow--big" d="M165,40 L165,88" marker-end="url(#dg-ar-victoria-push)"/>' +
+      txt(20, 56, '두께가 고른 판', 'dg-label--strong') +
+      txt(20, 142, '가운데가 크게 휘어요', 'dg-label--muted') +
+      // 빅토리아수련 잎
+      '<rect class="dg-pool" x="20" y="202" width="290" height="60"/>' +
+      '<rect class="dg-stem" x="161" y="238" width="8" height="24"/>' +
+      '<path class="dg-rib" d="' + ribs(202.5, 4, 34, 3) + '"/>' +
+      '<path class="dg-lamina" d="' + band(200, 2.5, 4) + '"/>' +
+      '<path class="dg-rim" d="M21,200 V186 M309,200 V186"/>' +
+      '<path class="dg-flow dg-flow--big" d="M165,160 L165,196" marker-end="url(#dg-ar-victoria-push)"/>' +
+      txt(20, 172, '빅토리아수련 잎', 'dg-label--nature') +
+      txt(310, 172, '판 두께 약 1 mm', null, 'end') + '<path class="dg-leader" d="M232,177 L232,199"/>' +
+      txt(28, 194, '테두리', 'dg-label--muted') +
+      '<path class="dg-leader" d="M226,222 L243,238"/>' + txt(247, 244, '잎맥', 'dg-label--strong') +
+      txt(176, 258, '잎자루', 'dg-label--muted') +
+      txt(20, 288, '같은 힘에 약 5~10배 덜 휘어요', 'dg-label--nature') +
+      // 아래에서 본 잎맥
+      txt(350, 26, '아래에서 본 잎맥', 'dg-label--strong') +
+      '<circle class="dg-leafback" cx="' + C[0] + '" cy="' + C[1] + '" r="' + R + '"/>' +
+      rings + veins +
+      '<circle class="dg-stem" cx="' + C[0] + '" cy="' + C[1] + '" r="7"/>' +
+      txt(350, 46, '잎맥 사이 약 4 cm', 'dg-label--muted') + '<path class="dg-leader" d="M410,52 L462,73"/>' +
+      txt(650, 46, '굵은 잎맥 8개', 'dg-label--nature', 'end') + '<path class="dg-leader" d="M600,52 L523,136"/>' +
+      txt(350, 292, '갈라질수록 가늘고 많아져요', 'dg-label--nature') +
+      divider(14, 290));
+    return {
+      title: '같은 재료를 잎맥으로 모으면',
+      html: svg + pair(
+        tag('두께가 고른 판') + '같은 양의 재료를 판 전체에 고르게 펴면 어디나 두께가 같아요. 한가운데를 누르면 크게 휘어요.',
+        tag('빅토리아수련 잎', 'nature') + '판은 약 1 mm로 얇게 두고, 재료를 아래쪽 잎맥으로 모았어요. 잎맥은 가운데에서 가장 깊고, 가장자리로 갈수록 얕아지며 여러 갈래로 나뉘어요. 눌린 잎을 물의 부력이 아래에서 함께 밀어 올려요.'),
+      caption: '왼쪽은 판과 잎을 한가운데로 잘라 옆에서 본 모습이에요. 잎은 굵은 잎맥을 따라 잘랐어요. 판과 잎맥의 두께, 휘는 정도는 알아보기 쉽게 크게 그렸어요. ‘5~10배’는 2022년 연구에서 물에 띄운 잎(반지름 약 41 cm)을 눌러 잰 값과, 같은 양의 재료로 만든 두께가 고른 판을 계산한 값을 견준 거예요. 오른쪽은 2022년 연구진이 잰 크루지아나빅토리아수련 잎을 바탕으로 잎맥이 갈라지는 방식만 단순하게 그렸고, 실제 잎맥은 더 여러 번 갈라져요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 솔방울 */
+  N.diagrams.pinecone = function () {
+    // 솔방울 비늘 한 장을 옆에서 본 모습. 왼쪽은 젖었을 때(닫힘), 오른쪽은 말랐을 때(열림)
+    // 비늘의 가운데 선은 3차 베지어 곡선이에요. 아래층(바깥쪽)은 곡선의 법선 (-dy, dx) 쪽(+)에 그려요.
+    function bez(p, t) {
+      var u = 1 - t;
+      return [u * u * u * p[0][0] + 3 * u * u * t * p[1][0] + 3 * u * t * t * p[2][0] + t * t * t * p[3][0],
+              u * u * u * p[0][1] + 3 * u * u * t * p[1][1] + 3 * u * t * t * p[2][1] + t * t * t * p[3][1]];
+    }
+    function norm(p, t) {
+      var u = 1 - t;
+      var dx = 3 * u * u * (p[1][0] - p[0][0]) + 6 * u * t * (p[2][0] - p[1][0]) + 3 * t * t * (p[3][0] - p[2][0]);
+      var dy = 3 * u * u * (p[1][1] - p[0][1]) + 6 * u * t * (p[2][1] - p[1][1]) + 3 * t * t * (p[3][1] - p[2][1]);
+      var len = Math.sqrt(dx * dx + dy * dy);
+      return [-dy / len, dx / len];
+    }
+    // 가운데 선에서 a부터 b까지 떨어진 띠. 끝으로 갈수록 가늘어져요.
+    function band(p, a, b, cls) {
+      var one = [], two = [], n = 28;
+      for (var i = 0; i <= n; i++) {
+        var t = i / n, q = bez(p, t), nv = norm(p, t), k = t > 0.75 ? 1 - (t - 0.75) * 2.4 : 1;
+        one.push([q[0] + nv[0] * a * k, q[1] + nv[1] * a * k]);
+        two.push([q[0] + nv[0] * b * k, q[1] + nv[1] * b * k]);
+      }
+      return '<path class="' + cls + '" d="M' + one.map(pt).join(' L') + ' L' + two.reverse().map(pt).join(' L') + ' Z"/>';
+    }
+    // 가운데 선에서 off만큼 떨어져 나란히 가는 선 (화살표용)
+    function along(p, off, t0, t1) {
+      var pts = [];
+      for (var i = 0; i <= 12; i++) {
+        var t = t0 + (t1 - t0) * i / 12, q = bez(p, t), nv = norm(p, t);
+        pts.push([q[0] + nv[0] * off, q[1] + nv[1] * off]);
+      }
+      return 'M' + pts.map(pt).join(' L');
+    }
+    function scale(p) { return band(p, -11, 0, 'dg-pc-fiber') + band(p, 0, 11, 'dg-pc-active'); }
+    function drop(x, y) {
+      return '<path class="dg-water" d="M' + x + ',' + (y - 9) + ' C' + (x + 6) + ',' + (y - 1) + ' ' + (x + 6) + ',' + (y + 5) + ' ' + x + ',' + (y + 5) +
+        ' C' + (x - 6) + ',' + (y + 5) + ' ' + (x - 6) + ',' + (y - 1) + ' ' + x + ',' + (y - 9) + ' Z"/>';
+    }
+    // 날개 달린 씨앗. rot은 날개가 향하는 각도(도)
+    function seed(x, y, rot) {
+      return '<g transform="translate(' + x + ',' + y + ') rotate(' + rot + ')">' +
+        '<path class="dg-pc-wing" d="M2,-3 C14,-9 30,-7 34,0 C30,6 14,8 2,3 Z"/>' +
+        '<ellipse class="dg-pc-seed" cx="0" cy="0" rx="6" ry="4.5"/></g>';
+    }
+    function sun(cx, cy) {
+      var s = '<circle class="dg-sun" cx="' + cx + '" cy="' + cy + '" r="13"/>';
+      for (var i = 0; i < 8; i++) {
+        var a = i * Math.PI / 4;
+        s += '<path class="dg-sunray" d="M' + pt([cx + 19 * Math.cos(a), cy + 19 * Math.sin(a)]) + ' L' + pt([cx + 26 * Math.cos(a), cy + 26 * Math.sin(a)]) + '"/>';
+      }
+      return s;
+    }
+    var wet = [[56, 214], [116, 210], [146, 152], [126, 84]];
+    var dry = [[386, 206], [440, 208], [496, 218], [560, 240]];
+    var hoops = '';
+    for (var hx = 376; hx <= 504; hx += 12) hoops += '<path class="dg-pc-hoop" d="M' + hx + ',355 L' + hx + ',377"/>';
+    var svg = svgBox('pinecone', '0 0 660 414', '솔방울 비늘이 젖었을 때와 말랐을 때',
+      '왼쪽은 젖었을 때예요. 비늘 아래층이 물을 먹고 길어져, 비늘이 솔방울 축 쪽으로 휘어 닫히고 씨앗을 감싸요. 오른쪽은 말랐을 때예요. 아래층이 줄어들어 비늘이 바깥으로 젖혀지고, 날개 달린 씨앗이 빠져나와 바람을 타요. 아래에는 아래층 세포 하나를 크게 본 모습이 있어요. 셀룰로스 실이 코르셋처럼 감고 있어서 세포가 주로 길이로 늘어난다고 알려져 있어요.',
+      '<defs>' + marker('dg-ar-pinecone-n', 'dg-head--nature') + marker('dg-ar-pinecone-k', 'dg-head') + '</defs>' +
+      // 왼쪽: 젖었을 때
+      '<rect class="dg-pc-axis" x="40" y="50" width="16" height="214" rx="8"/>' +
+      scale(wet) + seed(72, 188, -72) +
+      drop(204, 74) + drop(232, 98) + drop(260, 70) + drop(288, 100) +
+      '<path class="dg-flow dg-flow--nature" d="' + along(wet, 24, 0.3, 0.8) + '" marker-start="url(#dg-ar-pinecone-n)" marker-end="url(#dg-ar-pinecone-n)"/>' +
+      txt(20, 30, '젖었을 때', 'dg-label--big') +
+      txt(62, 66, '솔방울 축', 'dg-label--muted') +
+      txt(64, 140, '씨앗', 'dg-label--muted') +
+      txt(176, 150, '물을 먹은 아래층이', 'dg-label--nature') + txt(176, 170, '길어져요', 'dg-label--nature') +
+      txt(20, 302, '비늘이 축 쪽으로 휘어 닫혀요', 'dg-label--nature') +
+      // 오른쪽: 말랐을 때
+      '<rect class="dg-pc-axis" x="370" y="50" width="16" height="214" rx="8"/>' +
+      scale(dry) + sun(612, 66) + seed(470, 128, -20) +
+      '<path class="dg-flow dg-flow--pull" d="M420,196 L452,150" marker-end="url(#dg-ar-pinecone-n)"/>' +
+      '<path class="dg-flow" d="' + along(dry, 24, 0.12, 0.42) + '" marker-end="url(#dg-ar-pinecone-k)"/>' +
+      '<path class="dg-flow" d="' + along(dry, 24, 0.86, 0.56) + '" marker-end="url(#dg-ar-pinecone-k)"/>' +
+      txt(350, 30, '말랐을 때', 'dg-label--big') +
+      txt(392, 66, '솔방울 축', 'dg-label--muted') +
+      txt(486, 160, '씨앗이 바람을 타요', 'dg-label--muted') +
+      txt(474, 280, '물이 빠진 아래층이 줄어들어요', null, 'middle') +
+      txt(350, 302, '비늘이 젖혀져 열려요', 'dg-label--nature') +
+      divider(14, 310) +
+      // 아래: 두 층 설명과 아래층 세포 하나
+      '<rect class="dg-pc-fiber" x="20" y="334" width="22" height="13" rx="2"/>' + txt(50, 345, '위층: 거의 늘지 않는 섬유 다발') +
+      '<rect class="dg-pc-active" x="20" y="360" width="22" height="13" rx="2"/>' + txt(50, 371, '아래층: 물을 먹으면 길어지는 세포층') +
+      txt(350, 340, '아래층 세포 하나를 크게 보면', 'dg-label--strong') +
+      '<rect class="dg-pc-cell" x="362" y="352" width="156" height="28" rx="14"/>' + hoops +
+      '<path class="dg-flow dg-flow--nature" d="M358,366 L340,366" marker-end="url(#dg-ar-pinecone-n)"/>' +
+      '<path class="dg-flow dg-flow--nature" d="M522,366 L544,366" marker-end="url(#dg-ar-pinecone-n)"/>' +
+      txt(552, 371, '길어져요', 'dg-label--nature') +
+      txt(362, 402, '코르셋처럼 감은 셀룰로스 실', 'dg-label--muted'));
+    return {
+      title: '비늘 아래층이 늘었다 줄었다 하며 휘어요',
+      html: svg + pair(
+        tag('젖었을 때') + '아래층 세포가 물을 먹고 길이로 늘어나요. 위층 섬유 다발은 거의 늘지 않으니, 비늘이 위층 쪽으로 휘어 솔방울이 닫혀요. 씨앗은 비늘 사이에 갇혀 있어요.',
+        tag('말랐을 때', 'nature') + '아래층이 물을 내놓고 줄어들어요. 비늘이 아래로 젖혀지며 솔방울이 열리고, 날개 달린 씨앗이 빠져나와 바람을 타요.'),
+      caption: '솔방울 비늘 한 장을 옆에서 본 모습을 아주 단순하게 그렸어요. 실제로는 비늘 밑동 가까운 곳에서 아래층이 가장 두꺼워요. 위층의 섬유 다발은 밑동에서 굵은 한 가닥으로 시작해, 비늘 끝 쪽으로 가며 여러 가닥으로 갈라져 갈색 조직 속에 박혀 있어요. 표피와 갈색 조직은 빼고, 휘는 정도는 알아보기 쉽게 크게 그렸어요. 아래층은 길이로 늘어나는 모습만 그렸지만, 2022년 측정에서는 두께도 늘었어요. 색은 두 층을 나누려고 칠한 것이에요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 나뭇가지 밑동 */
+  N.diagrams.treebranch = function () {
+    // 왼쪽: 줄기에 붙은 가지를 옆에서 본 모습. 가지 반폭 16, 가지 축은 (120,168)에서 (270,80)까지
+    var wood = '<path class="dg-wood" d="M40,44 H120 V108 C120,132 134.3,141 155,128.9 L261.9,66.2 A16,16 0 0,1 278.1,93.8 L179.8,151.5 C149.6,169.2 120,200 120,240 V270 H40 Z"/>';
+    // 해마다 덧입힌 나무 층. 겉면과 나란히 가지에서 줄기로 이어져요
+    var rings = '<path class="dg-ring" d="M193.5,135.4 L176.3,145.5 C146.1,163.2 113,200 113,240 V262"/>' +
+      '<path class="dg-ring" d="M190,129.3 L172.7,139.4 C142.5,157.1 106,200 106,240 V262"/>';
+    // 점선: 모서리가 꺾여 있다고 할 때의 모양
+    var ghostL = '<path class="dg-ghost" d="M120,108 V149.4 L155,128.9"/>' +
+      '<path class="dg-ghost" d="M179.8,151.5 L120,186.6 V240"/>';
+    var flowL = '<path class="dg-flow dg-flow--nature" d="M259,79.5 L167,133.5 C138,150 80,170 74,204 V262" marker-end="url(#dg-ar-treebranch-nature)"/>' +
+      '<path class="dg-flow dg-flow--nature" d="M261,92.2 L175,142.7 C150,157 100,180 94,212 V262" marker-end="url(#dg-ar-treebranch-nature)"/>';
+    function hot(x, y) {
+      return '<circle class="dg-hotglow" cx="' + x + '" cy="' + y + '" r="11"/>' +
+        '<circle class="dg-hot" cx="' + x + '" cy="' + y + '" r="4"/>';
+    }
+    // 오른쪽: 바닥판에 기둥이 붙은 부품. 파란 부분은 CAO가 덧붙인 재료
+    var part = '<path class="dg-steel" d="M360,222 H476 V70 H524 V222 H640 V258 H360 Z"/>';
+    var grown = '<path class="dg-grown" d="M476,148 C476,190 446,222 410,222 L476,222 Z"/>' +
+      '<path class="dg-grown" d="M524,148 C524,190 554,222 590,222 L524,222 Z"/>' +
+      '<path class="dg-grown-edge" d="M476,148 C476,190 446,222 410,222"/>' +
+      '<path class="dg-grown-edge" d="M524,148 C524,190 554,222 590,222"/>';
+    var ghostR = '<path class="dg-ghost" d="M476,148 V222 H410"/>' +
+      '<path class="dg-ghost" d="M524,148 V222 H590"/>';
+    var flowR = '<path class="dg-flow dg-flow--sea" d="M492,96 V176 C492,206 470,232 402,240" marker-end="url(#dg-ar-treebranch-sea)"/>' +
+      '<path class="dg-flow dg-flow--sea" d="M508,96 V176 C508,206 530,232 598,240" marker-end="url(#dg-ar-treebranch-sea)"/>';
+    var svg = svgBox('treebranch', '0 0 660 300', '가지 밑동과 기계 부품의 모서리',
+      '왼쪽은 나무줄기에 가지가 붙은 모습을 옆에서 본 그림이에요. 가지 밑동이 불룩하게 부풀어 가지와 줄기 사이를 둥글게 잇고, 가지에서 줄기로 힘이 흐르는 선이 꺾이지 않고 이어져요. 주황 점선은 모서리가 꺾여 있다고 할 때의 모양이고, 그 꺾인 곳에 힘이 몰려요. 오른쪽은 바닥판에 기둥이 붙은 기계 부품이에요. 주황 점선으로 그린 처음 모양은 모서리가 꺾여 있고, CAO가 그 모서리에 재료를 덧붙여 둥글게 메웠어요.',
+      '<defs>' + marker('dg-ar-treebranch-warm', 'dg-head dg-head--warm') +
+      marker('dg-ar-treebranch-nature', 'dg-head dg-head--nature') +
+      marker('dg-ar-treebranch-sea', 'dg-head dg-head--sea') + '</defs>' +
+      wood + rings + ghostL + flowL + hot(120, 186.6) + hot(120, 149.4) +
+      arrowLine(255, 34, 255, 62, 'dg-flow dg-flow--warm', 'dg-ar-treebranch-warm') +
+      part + grown + ghostR + flowR + hot(476, 222) +
+      arrowLine(424, 84, 470, 84, 'dg-flow dg-flow--warm', 'dg-ar-treebranch-warm') +
+      '<path class="dg-leader" d="M186,208 L141,188"/>' +
+      '<path class="dg-leader" d="M146,247 L125,195"/>' +
+      '<path class="dg-leader" d="M556,172 L536,206"/>' +
+      '<path class="dg-leader" d="M448,202 L470,217"/>' +
+      txt(20, 30, '가지 밑동', 'dg-label--big') + txt(350, 30, '부품의 모서리', 'dg-label--big') +
+      txt(244, 50, '바람과 제 무게', 'dg-label--muted', 'end') +
+      txt(190, 214, '불룩한 가지 깃', 'dg-label--nature') +
+      txt(150, 260, '모서리가 꺾여 있다면', 'dg-label--orange') +
+      txt(150, 280, '이런 곳에 힘이 몰려요', 'dg-label--orange') +
+      txt(418, 89, '미는 힘', 'dg-label--muted', 'end') +
+      txt(548, 148, 'CAO가', 'dg-label--human') + txt(548, 168, '덧붙인 재료', 'dg-label--human') +
+      txt(446, 180, '처음 모양에서', 'dg-label--orange', 'end') +
+      txt(446, 200, '힘이 몰리던 곳', 'dg-label--orange', 'end') +
+      txt(360, 284, '주황 점선은 처음 모양이에요', 'dg-label--muted') +
+      divider(14, 290));
+    return {
+      title: '꺾인 모서리를 둥글게 메워요',
+      html: svg + pair(
+        tag('자연', 'nature') + '나무는 해마다 새 나무를 덧입혀 가지 밑동을 불룩하게 감싸요. 가지와 줄기가 꺾인 곳 없이 둥글게 이어져, 바람에 흔들릴 때 생기는 힘이 한 점에 몰리지 않고 줄기로 퍼져요.',
+        tag('사람', 'human') + '마테크가 만든 컴퓨터 설계법 CAO는 부품 속 힘을 계산해, 힘이 몰리는 모서리는 나무가 자라듯 조금씩 부풀리고 힘을 덜 받는 곳은 줄여요. 이 일을 되풀이하면 꺾인 모서리가 둥글게 메워져요.'),
+      caption: '가지 밑동과 기계 부품을 옆에서 본 단순한 그림이에요. 주황 점선은 모서리가 꺾여 있다고 할 때의 모양이고, 가지 밑동 안의 가는 두 선은 해마다 덧입힌 나무 층이에요. 힘의 흐름을 나타낸 선은 짐작해 그린 것이고, 덧붙인 재료의 두께는 알아보기 쉽게 과장했어요. 가지 밑동에서 힘이 고르게 퍼진다는 것은, 독일가문비 가지 밑동 하나가 늘어나는 정도를 잰 2006년 실험에서 연구진이 내린 해석이에요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 살비니아 */
+  N.diagrams.salvinia = function () {
+    // 왼쪽: 물에 잠긴 잎을 옆에서 자른 모습이에요. 털 끝(노란 점)이 물 표면을 붙들고, 털 사이에 공기가 갇혀요.
+    var tipY = 114, baseY = 170, leafY = 232;
+    var surface = 'M20,120 Q41,126 62,114 Q113.5,142 165,114 Q216.5,142 268,114 Q289,126 310,120';
+    var left = '<path class="dg-pool" d="M20,48 H310 V120 Q289,126 268,114 Q216.5,142 165,114 Q113.5,142 62,114 Q41,126 20,120 Z"/>' +
+      '<path class="dg-air" d="' + surface + ' V' + leafY + ' H20 Z"/>' +
+      '<path class="dg-waterline" d="' + surface + '"/>' +
+      '<rect class="dg-surface" x="20" y="' + leafY + '" width="290" height="16"/>';
+    [62, 165, 268].forEach(function (x) {
+      left += '<path class="dg-hairline dg-hairline--mid" d="M' + x + ',' + leafY + ' V' + baseY + '"/>';
+      [-32, -12, 12, 32].forEach(function (w) {
+        left += '<path class="dg-hairline" d="M' + x + ',' + baseY + ' C' + (x + w) + ',160 ' + (x + w) + ',128 ' + x + ',' + (tipY + 4) + '"/>';
+      });
+      left += '<circle class="dg-contact" cx="' + x + '" cy="' + tipY + '" r="4.5"/>';
+    });
+    left += '<path class="dg-spring" d="' + springPath([216.5, 182], [216.5, 226], 7, 7) + '"/>' +
+      '<rect class="dg-frame" x="20" y="48" width="290" height="200"/>';
+
+    // 오른쪽: 물이 왼쪽에서 오른쪽으로 흐를 때 바닥 가까이의 물 빠르기예요. 화살표가 길수록 빨라요.
+    var rows = [198, 174, 150, 126, 102, 78];
+    var bare = [24, 44, 62, 78, 92, 104], slip = [42, 58, 72, 86, 96, 104];
+    function profile(x0, lens, start) {
+      var out = '<path class="dg-leader" d="M' + x0 + ',70 V' + leafY + '"/>', pts = [start];
+      rows.forEach(function (y, i) {
+        out += arrowLine(x0, y, x0 + lens[i], y, 'dg-flow', 'dg-ar-salvinia-flow');
+        pts.push([x0 + lens[i], y]);
+      });
+      pts.reverse();
+      return out + '<path class="dg-flow dg-flow--light" d="' + smooth(pts) + '"/>';
+    }
+    var right = '<rect class="dg-pool" x="350" y="70" width="130" height="162"/>' +
+      '<rect class="dg-skin" x="350" y="' + leafY + '" width="130" height="16"/>' +
+      '<rect class="dg-pool" x="510" y="70" width="130" height="140"/>' +
+      '<rect class="dg-air" x="510" y="210" width="130" height="22"/>' +
+      '<path class="dg-waterline" d="M510,210 H640"/>' +
+      '<rect class="dg-skin" x="510" y="' + leafY + '" width="130" height="16"/>' +
+      txt(600, 226, '공기', 'dg-label--muted', 'middle') +
+      profile(356, bare, [356, leafY]) + profile(516, slip, [544, 210]);
+
+    var svg = svgBox('salvinia', '0 0 660 290', '물에 잠긴 살비니아 잎과 공기층 위의 물 흐름',
+      '왼쪽은 물에 잠긴 살비니아 잎을 옆에서 자른 모습이에요. 잎 위에 거품기 모양 털 세 개가 서 있고, 털 끝의 노란 점에 물 표면이 붙들려 털 사이에 공기층이 갇혀 있어요. 털 사이의 용수철 표시는 갇힌 공기가 용수철처럼 버틴다는 뜻이에요. 오른쪽은 물이 흐를 때 바닥 가까이의 물 빠르기를 화살표로 나타냈어요. 맨 바닥에서는 바닥에 닿은 물이 멈추고, 공기층이 있으면 공기층에 닿은 물도 움직여요.',
+      '<defs>' + marker('dg-ar-salvinia-flow', 'dg-head') + '</defs>' + left + right +
+      txt(20, 30, '물에 잠긴 잎', 'dg-label--big') + txt(350, 30, '물이 흐를 때', 'dg-label--big') +
+      txt(32, 82, '물') +
+      '<path class="dg-leader" d="M170,109 L186,91"/>' + txt(190, 87, '물을 붙드는 털 끝', 'dg-label--nature') +
+      txt(113.5, 206, '공기층', 'dg-label--strong', 'middle') +
+      txt(350, 60, '맨 바닥', 'dg-label--strong') + txt(510, 60, '공기층 위', 'dg-label--strong') +
+      txt(20, 264, '털 끝이 물 표면을 붙들고', 'dg-label--nature') +
+      txt(20, 284, '갇힌 공기가 용수철처럼 버텨요', 'dg-label--nature') +
+      txt(350, 264, '바닥 물은 멈춰요', 'dg-label--muted') +
+      txt(510, 264, '물이 미끄러져요', 'dg-label--nature') + txt(510, 284, '마찰이 줄어요', 'dg-label--nature') +
+      divider(14, 286));
+
+    return {
+      title: '털 끝과 갇힌 공기가 공기층을 지켜요',
+      html: svg + pair(
+        tag('물에 잠긴 잎', 'nature') + '왁스로 덮인 털이 물을 튕겨, 물이 털 사이로 스며들지 못해요. 왁스가 없는 털 끝(노란 점)은 물 표면을 살짝 붙들고, 털 사이에 갇힌 공기는 눌리면 되밀어 내며 공기층을 지켜요.',
+        tag('물이 흐를 때') + '맨 바닥에서는 바닥에 닿은 물이 멈춰 있어서, 그 위의 물도 끌려 느려져요. 공기층이 있으면 물이 공기 위로 미끄러져 덜 붙잡히고, 그만큼 마찰이 줄어요.'),
+      caption: '살비니아 잎 윗면을 옆에서 자른 단순한 그림이에요. 실제 털은 높이가 2 mm 남짓이고 훨씬 빽빽해요. 2020년 연구에 따르면 털 끝이 물 표면을 붙드는 힘은 공기층을 지키는 힘의 약 1%이고, 연구진은 나머지를 갇힌 공기가 용수철처럼 버티는 힘으로 보았어요. 오른쪽 화살표는 물의 빠르기를 나타내고, 공기층 위의 차이는 알아보기 쉽게 과장했어요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 새의 발 */
+  N.diagrams.birdperch = function () {
+    // 횃대 세 개를 옆에서 자른 모습이에요. 지름 6 mm, 19 mm, 38 mm를 1 mm = 2.4로 줄여 그렸어요.
+    // front, back: 발이 닿은 뒤 앞뒤 발가락이 감싸는 각도(도). 2019년 eLife 논문이 잰 감싼 비율(110% 넘게, 약 50%, 25% 미만)에 맞췄어요.
+    // ax: 왼쪽(닿기 전) 그림에서 횃대의 가로 위치예요. 활짝 편 발끼리 겹치지 않게 오른쪽 그림(x + 330)과 조금 다르게 놓았어요.
+    var CY = 190;
+    var perches = [
+      { x: 62, ax: 52, r: 7.2, size: '6 mm', front: 205, back: 200, say: '한 바퀴 넘게' },
+      { x: 146, ax: 150, r: 22.8, size: '19 mm', front: 95, back: 85, say: '절반쯤' },
+      { x: 254, ax: 262, r: 45.6, size: '38 mm', front: 45, back: 40, say: '4분의 1도 안 돼요' }
+    ];
+    // 원을 따라가는 점들. 각도는 도(0 = 오른쪽, 90 = 아래)이고, 반지름이 r0에서 rEnd로 조금씩 바뀌어요.
+    function ring(cx, r0, rEnd, a0, a1) {
+      var pts = [], n = Math.max(4, Math.ceil(Math.abs(a1 - a0) / 6));
+      for (var i = 0; i <= n; i++) {
+        var t = i / n, a = (a0 + (a1 - a0) * t) * Math.PI / 180, r = r0 + (rEnd - r0) * t;
+        pts.push([cx + r * Math.cos(a), CY + r * Math.sin(a)]);
+      }
+      return pts;
+    }
+    function poly(pts, cls, extra) { return '<path class="' + cls + '" d="M' + pts.map(pt).join(' L') + '"' + (extra || '') + '/>'; }
+    // 발가락 끝의 발톱: 발가락이 가던 쪽으로 조금 더 나아가며 횃대 쪽으로 굽어요. 노란 점은 발톱 끝이 닿는 곳이에요.
+    function claw(cx, rr, r, a, dir, touch) {
+      var tip = ring(cx, rr, Math.max(r + 1.5, rr - 6), a, a + dir * (8 / rr) * 180 / Math.PI), end = tip[tip.length - 1];
+      return poly(tip, 'dg-claw') +
+        (touch ? '<circle class="dg-contact" cx="' + r1(end[0]) + '" cy="' + r1(end[1]) + '" r="2.8"/>' : '');
+    }
+    // 닿기 전: 세 횃대 위로 똑같이 거의 활짝 편 발(앞뒤 발가락 사이 약 150도)이 다가가요.
+    // 2019년 eLife 논문에서 패럿렛은 닿기 약 0.03초 전에 발을 가장 활짝 폈고(평균 172도), 닿을 때까지 약 24도 다시 오므렸어요.
+    function approach(p) {
+      var x = p.ax, y = Math.round(CY - p.r - 58);
+      var f = smooth([[x, y], [x + 13, y + 2.5], [x + 26, y + 6], [x + 37, y + 10]]);
+      var b = smooth([[x, y], [x - 12, y + 2.5], [x - 24, y + 5.5], [x - 34, y + 9]]);
+      return '<circle class="dg-perch" cx="' + x + '" cy="' + CY + '" r="' + p.r + '"/>' +
+        '<path class="dg-shank" d="M' + x + ',' + y + ' L' + (x - 4) + ',' + (y - 40) + '"/>' +
+        '<path class="dg-toe" d="' + b + '"/><path class="dg-toe" d="' + f + '"/>' +
+        '<path class="dg-claw" d="M' + (x + 37) + ',' + (y + 10) + ' Q' + (x + 42) + ',' + (y + 11.5) + ' ' + (x + 43) + ',' + (y + 16) + '"/>' +
+        '<path class="dg-claw" d="M' + (x - 34) + ',' + (y + 9) + ' Q' + (x - 39) + ',' + (y + 10.5) + ' ' + (x - 40) + ',' + (y + 15) + '"/>' +
+        '<circle class="dg-knuckle" cx="' + x + '" cy="' + y + '" r="5"/>';
+    }
+    // 닿은 뒤: 발가락이 횃대를 감싸요. 한 바퀴를 넘으면 겹치는 발가락을 조금 바깥쪽에 그려요.
+    function wrapped(p, ox) {
+      var cx = p.x + ox, rr = p.r + 5, top = r1(CY - rr), over = p.front + p.back > 360;
+      var fEnd = rr + (over ? 4 : 0), bEnd = rr + (over ? 8 : 0);
+      return '<circle class="dg-perch" cx="' + cx + '" cy="' + CY + '" r="' + p.r + '"/>' +
+        '<path class="dg-shank" d="M' + cx + ',' + top + ' L' + (cx - 4) + ',' + r1(top - 40) + '"/>' +
+        poly(ring(cx, rr, bEnd, -90, -90 - p.back), 'dg-toe') + poly(ring(cx, rr, fEnd, -90, -90 + p.front), 'dg-toe') +
+        claw(cx, bEnd, p.r, -90 - p.back, -1, !over) + claw(cx, fEnd, p.r, -90 + p.front, 1, !over) +
+        '<circle class="dg-knuckle" cx="' + cx + '" cy="' + top + '" r="5"/>';
+    }
+    // 가장 굵은 횃대에서 발톱을 끄는 방향: 발톱을 오므리면 발톱 끝이 겉면을 긁으며 발 쪽(위쪽)으로 끌려 와요
+    function drag(cx, r, a0, a1) {
+      return poly(ring(cx, r + 12, r + 12, a0, a1), 'dg-flow dg-flow--nature', ' marker-end="url(#dg-ar-birdperch-n)"');
+    }
+    var left = '', right = '', big = perches[2];
+    perches.forEach(function (p) {
+      left += approach(p) + txt(p.ax, 262, p.size, 'dg-label--muted', 'middle');
+      right += wrapped(p, 330) + txt(p.x + 330, 262, p.size, 'dg-label--muted', 'middle') +
+        txt(p.x + 330, 286, p.say, 'dg-label--nature', 'middle');
+    });
+    right += drag(big.x + 330, big.r, -10, -30) + drag(big.x + 330, big.r, -170, -150);
+    var svg = svgBox('birdperch', '0 0 660 300', '퍼시픽 패럿렛의 발이 굵기가 다른 세 횃대에 닿기 전과 닿은 뒤',
+      '왼쪽은 발이 닿기 직전이에요. 지름 6 mm, 19 mm, 38 mm인 세 횃대 위로 똑같이 거의 활짝 편 발이 다가가요. 오른쪽은 발이 닿은 뒤예요. 가장 가는 횃대는 발가락이 한 바퀴 넘게 감싸고, 가운데 횃대는 절반쯤, 가장 굵은 횃대는 4분의 1도 감싸지 못해 발톱을 끌며 걸 곳을 찾아요.',
+      '<defs>' + marker('dg-ar-birdperch-n', 'dg-head dg-head--nature') + '</defs>' +
+      left + right +
+      txt(20, 30, '닿기 전', 'dg-label--big') + txt(350, 30, '닿은 뒤', 'dg-label--big') +
+      txt(20, 56, '어느 횃대든 거의 같은 모양이에요') +
+      txt(165, 286, '발가락을 거의 활짝 펴고 다가가요', 'dg-label--muted', 'middle') +
+      txt(350, 56, '닿고 약 0.02초 만에 감싸요') +
+      txt(350, 78, '굵은 횃대에선 발톱을 더 끌어요', 'dg-label--nature') +
+      divider(14, 292));
+    return {
+      title: '닿기 전에는 거의 같고, 닿은 뒤에 달라져요',
+      html: svg + pair(
+        tag('닿기 전') + '패럿렛은 닿기 약 0.1초 전부터 발가락을 펴기 시작해 약 0.03초 전에 가장 활짝 펴고, 닿을 때까지 조금 다시 오므려요. 횃대가 가늘든 굵든, 매끈하든 거칠든 여기까지는 발 모양이 거의 같아요.',
+        tag('닿은 뒤', 'nature') + '발이 닿으면 약 0.02초 만에 발가락이 횃대를 감싸요. 가는 횃대는 한 바퀴 넘게 감싸지만, 굵은 횃대는 4분의 1도 못 감싸요. 그래서 굵거나 미끄러운 횃대에서는 발톱을 더 많이 오므리며 끌어 걸 곳을 찾아요.'),
+      caption: '횃대를 옆에서 자른 모습과 발을 단순하게 그려서, 크기 비율과 발톱 모양은 실제와 달라요. 패럿렛은 발가락이 앞뒤로 2개씩이지만, 옆에서 보면 겹쳐 보여서 하나씩만 그렸어요. 감싸는 정도와 시간은 2019년 연구에서 패럿렛 3마리로 얻은 값이에요. 6 mm 횃대는 닿은 뒤 발가락 끝이 가려져서, 감싸는 시간은 다른 횃대에서 잰 값이에요. 노란 점은 발톱 끝이 닿는 곳, 초록 화살표는 발톱 끝이 겉면을 긁으며 끌려가는 방향이에요.'
+    };
+  };
 })();
