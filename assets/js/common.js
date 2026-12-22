@@ -10,7 +10,7 @@
   'use strict';
   var N = window.NATURE = window.NATURE || {};
 
-  N.site = { name: '자연의 해법', tagline: '자연에게 배우는 생체모방' };
+  N.site = { name: '다빈치 아카이브', tagline: '자연에게 배우는 생체모방' };
 
   /* ---------- 글 다루기 ---------- */
   N.esc = function (s) {
@@ -415,7 +415,7 @@
       '<p>사진은 모두 실제로 찍은 사진이에요. AI로 만든 이미지는 쓰지 않아요. 원리를 보여주는 그림에는 <span class="badge badge--diagram">설명 그림</span> 표시를 붙였어요.</p>' +
       '<p>사례마다 원래 논문과 출처를 적고, 사진에는 찍은 사람과 이용 허락을 밝혀요.</p></div>' +
       '<nav aria-label="바닥 메뉴"><ul class="foot__nav">' + links + '</ul></nav>' +
-      '<p class="foot__small">' + N.site.name + '는 자연에게 배우는 생체모방을 함께 공부하기 위해 만든 사이트예요.</p>' +
+      '<p class="foot__small">이 사이트는 자연에게 배우는 생체모방을 함께 공부하기 위해 만들었어요.</p>' +
       '</div>';
   }
 
