@@ -71,6 +71,11 @@
     '<p class="muted">거칠수록 깨끗하다는 놀라운 발견을, 실제 확대 사진과 직접 기울여 보는 그림으로 살펴봐요.</p>' +
     '<a class="btn" href="' + N.caseUrl('lotus') + '">연잎 이야기 읽기</a></div>';
 
+  /* ---------- 질문 노트 ---------- */
+  document.getElementById('qlinks').innerHTML = (N.questions || []).map(function (q) {
+    return '<li><a href="questions.html#' + q.id + '">' + N.esc(q.question) + '</a></li>';
+  }).join('');
+
   /* ---------- 원칙 ---------- */
   document.getElementById('pnames').innerHTML = N.principles.map(function (p) {
     return '<li><a href="principles.html#' + p.id + '">' + N.esc(p.name) + '</a></li>';

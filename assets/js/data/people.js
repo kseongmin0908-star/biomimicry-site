@@ -868,7 +868,7 @@ NATURE.people = [
     photo: {
       src: 'assets/img/gecko-gripper-iss.jpg', size: [1280, 1920],
       alt: '국제우주정거장 안에서 거꾸로 뜬 우주비행사 아래로, 옆에 검은 팔이 달린 노란 상자 모양 로봇이 떠 있는 모습',
-      caption: '2021년 4월 국제우주정거장에서 우주비행사 빅터 글로버가, 컷코스키 연구팀이 게코도마뱀 발가락을 본떠 만든 집게를 단 로봇 ‘애스트로비’(노란 상자)를 시험하는 모습이에요. 얼굴 사진은 자유롭게 쓸 수 있는 것을 찾지 못했어요.',
+      caption: '2021년 4월 우주비행사 빅터 글로버가 국제우주정거장에서, 컷코스키 연구팀이 게코도마뱀 발가락을 본떠 만든 집게를 단 로봇 ‘애스트로비’(노란 상자)를 시험하는 모습이에요. 얼굴 사진은 자유롭게 쓸 수 있는 것을 찾지 못했어요.',
       credit: 'NASA', license: 'Public domain',
       sourceUrl: 'https://commons.wikimedia.org/wiki/File:Iss064e059451.jpg',
       kind: 'work', focus: '50% 100%'

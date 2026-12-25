@@ -229,6 +229,19 @@ NATURE.library = [
     ],
     why: '꿀벌의 집이 “가장 아끼는 모양”이라는 직관을 수학으로 확인했어요. 꿀벌이 계산을 하는 것은 아니에요. 오랜 세월 밀랍을 덜 쓰는 방식이 살아남은 결과로 볼 수 있어요.' },
 
+  { id: 'comb-tilt', type: '논문',
+    title: 'The upward tilt of honeycomb cells increases the carrying capacity of the comb and is not to prevent the outflow of honey',
+    titleKo: '벌집 방이 위로 기운 것은 꿀을 흘리지 않기 위해서가 아니라, 판이 더 많이 버티게 하려는 것이다',
+    author: 'Robert Oeder, Dietrich Schwabe', when: '2021', level: 2,
+    journal: 'Apidologie 52권, 174~185쪽', doi: '10.1007/s13592-020-00807-9',
+    about: '벌집의 방이 왜 위로 조금 기울어져 있는지, 벌집 판을 거꾸로 매달아 확인해 본 논문이에요. 2020년에 먼저 공개되었어요.',
+    findings: [
+      '꿀벌의 벌집 방은 13도쯤 위로 기울어져 있어요. 그동안의 책과 논문은 꿀이 흘러내리지 않게 하려는 것이라고 설명했어요.',
+      '빈 벌집 판을 거꾸로 매달아 벌통에 넣어 보니, 꿀벌은 보통 벌집 판에서와 똑같이 꿀을 저장하고 애벌레도 키웠어요.',
+      '연구자들은 꿀이 방의 벽을 적시며 달라붙기 때문에 흘러내리지 않는다고 설명했어요. 방이 기울면 속에 든 것의 무게 가운데 10%쯤을 가운데 벽이 나눠 받아, 벌집 판이 더 많이 담을 수 있다고 봤어요.'
+    ],
+    why: '오래 믿어 온 설명도 뒤집어 보는 실험 하나로 바로잡을 수 있어요. 방이 기운 까닭으로 내놓은 새 설명도 아직은 연구자들의 제안이에요.' },
+
   { id: 'bird-bone-density', type: '논문',
     title: 'Bone density and the lightweight skeletons of birds',
     titleKo: '뼈의 밀도와 새의 가벼운 뼈대',

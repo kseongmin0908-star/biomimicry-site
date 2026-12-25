@@ -107,12 +107,12 @@
     var tabs = c.zoom.map(function (z, i) {
       return '<button type="button" class="zoom__tab" role="tab" id="zt-' + i + '" aria-controls="zp-' + i + '"' +
         ' aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' +
-        '<b>' + N.esc(z.label) + '</b><span>' + N.esc(z.scale) + '</span></button>';
+        '<b>' + N.esc(z.label) + '</b><span>' + N.rich(z.scale) + '</span></button>';
     }).join('');
     var panels = c.zoom.map(function (z, i) {
       return '<div class="zoom__panel" role="tabpanel" id="zp-' + i + '" aria-labelledby="zt-' + i + '"' + (i ? ' hidden' : '') + '>' +
         N.photo(z.photo) +
-        '<div><p class="zoom__scale">' + N.esc(z.label) + ', ' + N.esc(z.scale) + '</p><p>' + N.rich(z.text) + '</p></div></div>';
+        '<div><p class="zoom__scale">' + N.esc(z.label) + ', ' + N.rich(z.scale) + '</p><p>' + N.rich(z.text) + '</p></div></div>';
     }).join('');
     return '<p class="muted">단계를 눌러 점점 가까이 들여다보세요.</p>' +
       '<div class="zoom"><div class="zoom__tabs" role="tablist" aria-label="확대 단계">' + tabs + '</div>' + panels + '</div>';
@@ -144,7 +144,7 @@
     dg = make ? make() : null;
     var figure = dg
       ? '<figure class="diagram" id="diagram"><div class="diagram__head"><span class="badge badge--diagram">설명 그림</span><h3>' +
-        N.esc(dg.title) + '</h3></div><div class="dg-body">' + dg.html + '</div><figcaption>' + N.esc(dg.caption) + '</figcaption></figure>'
+        N.esc(dg.title) + '</h3></div><div class="dg-body">' + dg.html + '</div><figcaption>' + N.rich(dg.caption) + '</figcaption></figure>'
       : '';
     return figure +
       '<ol class="howsteps">' + c.how.steps.map(function (s) { return '<li>' + N.rich(s) + '</li>'; }).join('') + '</ol>' +
@@ -222,7 +222,16 @@
     return '<div class="outside"><h3>' + N.esc(o.title) + '</h3>' +
       '<ol>' + o.steps.map(function (s) { return '<li>' + N.rich(s) + '</li>'; }).join('') + '</ol>' +
       (o.tip ? '<p class="tip">' + N.rich(o.tip) + '</p>' : '') + '</div>' +
-      '<div class="think"><p>생각해 보기</p><p>' + N.rich(c.think) + '</p></div>';
+      '<div class="think"><p>생각해 보기</p><p>' + N.rich(c.think) + '</p></div>' + asked();
+  }
+
+  // 이 사례를 보고 떠오른 질문이 질문 노트에 있으면 이어 줘요
+  function asked() {
+    var qs = (N.questions || []).filter(function (q) { return q.cases.indexOf(c.id) > -1; });
+    if (!qs.length) return '';
+    return '<div class="asked"><h3>질문 노트에서 이어 읽기</h3><ul>' + qs.map(function (q) {
+      return '<li><a href="questions.html#' + q.id + '">' + N.esc(q.question) + '</a></li>';
+    }).join('') + '</ul></div>';
   }
 
   /* ------------------------------------------------------------ 같은 문제를 다르게 푼 이웃 */
@@ -230,7 +239,7 @@
   function neighbour(r, line, here) {
     var p = r.observe.photo;
     var credit = [p.credit, p.license].filter(Boolean).join(', ');
-    var inner = '<img src="' + N.esc(p.src) + '" alt="" loading="lazy" width="' + p.size[0] + '" height="' + p.size[1] + '"' +
+    var inner = '<img src="' + N.esc(p.src) + '" alt="" loading="lazy"' + (p.size ? ' width="' + p.size[0] + '" height="' + p.size[1] + '"' : '') +
       (p.focus ? ' style="object-position:' + N.esc(p.focus) + '"' : '') + '>' +
       '<span class="kin__text"><b>' + N.esc(r.organism) + '</b><span class="kin__way">' + N.esc(line) + '</span>' +
       '<span class="kin__credit">' + (here ? '지금 읽은 이야기' : '사진: ' + N.esc(credit)) + '</span></span>';
@@ -243,10 +252,10 @@
       var others = N.casesFor(fid).filter(function (r) { return r !== c && N.isReady(r); });
       if (!others.length) return '';
       return '<h3><a href="functions.html#' + fid + '">' + N.esc(f.question) + '</a></h3><ul class="kin__list">' +
-        neighbour(c, c.way[fid], true) +
-        others.map(function (r) { return neighbour(r, r.way[fid]); }).join('') + '</ul>';
+        neighbour(c, (c.way || {})[fid], true) +
+        others.map(function (r) { return neighbour(r, (r.way || {})[fid]); }).join('') + '</ul>';
     }).join('');
-    var kin = (c.kin || []).map(function (k) { return neighbour(N.caseById(k.id), k.why); }).join('');
+    var kin = (c.kin || []).filter(function (k) { return N.isReady(N.caseById(k.id)); }).map(function (k) { return neighbour(N.caseById(k.id), k.why); }).join('');
     return '<section class="kin" aria-labelledby="t-kin"><h2 id="t-kin">같은 문제를 다르게 푼 이웃</h2>' + groups +
       (kin ? '<h3>문제는 달라도 닮은 이야기</h3><ul class="kin__list">' + kin + '</ul>' : '') + '</section>';
   }

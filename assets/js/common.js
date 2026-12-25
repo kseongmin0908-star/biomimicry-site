@@ -21,14 +21,14 @@
 
   var tipSeq = 0;
   // 숫자와 단위 사이(예: 5 cm, 1 m², 2 t)는 줄이 바뀌어도 떨어지지 않게 붙여요
-  var UNIT_GAP = /(\d) (?=(?:m²|m³|cm|mm|µm|nm|km|kg|kHz|Hz|dB|°C|kWh|m|g|L|t)(?![A-Za-z]))/g;
+  var UNIT_GAP = /(\d) (?=(?:m²|m³|cm|mm|µm|nm|km|kg|mg|mL|MHz|kHz|Hz|dB|°C|kWh|kPa|MPa|GPa|Pa|mV|kV|V|mW|kW|W|N|m|g|L|t)(?![A-Za-z]))/g;
   N.rich = function (text) {
     return N.esc(text).replace(UNIT_GAP, '$1 ').replace(/\[\[(.+?)\]\]/g, function (_, term) {
       var def = N.glossary && N.glossary[term];
       if (!def) return term;
       var id = 'tip-' + (++tipSeq);
       return '<span class="term" tabindex="0" aria-describedby="' + id + '">' + term +
-        '<span class="term__tip" role="tooltip" id="' + id + '">' + N.esc(def) + '</span></span>';
+        '<span class="term__tip" role="tooltip" id="' + id + '">' + N.esc(def).replace(UNIT_GAP, '$1 ') + '</span></span>';
     });
   };
 
@@ -86,7 +86,7 @@
         '" alt="' + N.esc(p.alt || p.want || '') + '"' + (/\bphoto--first\b/.test(c) ? ' fetchpriority="high"' : ' loading="lazy"') + size + style + '>' +
         (zoomable ? '<button type="button" class="photo__zoom" aria-haspopup="dialog" aria-label="사진 크게 보기">' +
           ICON.zoomIn + '크게 보기</button>' : '') +
-        '<figcaption>' + (compact ? '' : N.esc(p.caption || '')) +
+        '<figcaption>' + (compact ? '' : N.rich(p.caption || '')) +
         (credit.length ? '<span class="photo__credit">사진: ' + credit.join(', ') + '</span>' : '') +
         '</figcaption></figure>';
     }
@@ -396,6 +396,7 @@
     { href: 'functions.html', label: '기능별 사례', page: 'functions' },
     { href: 'principles.html', label: '자연의 원칙', page: 'principles' },
     { href: 'people.html', label: '사람과 책', page: 'people' },
+    { href: 'questions.html', label: '질문 노트', page: 'questions' },
     { href: 'about.html', label: '생체모방이란', page: 'about' }
   ];
 
@@ -423,8 +424,7 @@
   /* 용어 풀이 말풍선이 화면 밖으로 잘리지 않게 놓아요.
      왼쪽이나 오른쪽으로 넘치면 넘친 만큼 옆으로 옮기고, 위가 좁으면 낱말 아래에 펼쳐요. */
   var TIP_GAP = 8;
-  function placeTip(e) {
-    var term = e.target.closest && e.target.closest('.term');
+  function placeTip(term) {
     var tip = term && term.querySelector('.term__tip');
     if (!tip) return;
     term.classList.remove('term--below');
@@ -436,8 +436,21 @@
     tip.style.left = (x - r.left) + 'px';
     if (r.top < TIP_GAP) term.classList.add('term--below');
   }
-  document.addEventListener('mouseover', placeTip);
-  document.addEventListener('focusin', placeTip);
+  function openTip(e) {
+    var term = e.target.closest && e.target.closest('.term');
+    if (!term || e.target.closest('.term__tip')) return; // 말풍선 위로 옮겨 가면 그대로 둬요
+    term.classList.remove('term--closed');
+    placeTip(term);
+  }
+  function eachOpenTerm(fn) {
+    Array.prototype.forEach.call(document.querySelectorAll('.term:focus, .term:hover'), function (t) { fn(t); });
+  }
+  ['mouseover', 'focusin', 'click'].forEach(function (k) { document.addEventListener(k, openTip); });
+  // 휴대폰을 돌리거나 창 크기를 바꾸면 펼쳐 둔 말풍선을 다시 놓아요
+  window.addEventListener('resize', function () { eachOpenTerm(placeTip); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.key === 'Esc') eachOpenTerm(function (t) { t.classList.add('term--closed'); });
+  });
 
   var page = document.body.getAttribute('data-page');
   var h = document.getElementById('site-header');

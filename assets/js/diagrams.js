@@ -56,7 +56,7 @@
         '<p><b>보통 잎</b> <span data-plain>물이 넓게 퍼져 잎에 달라붙어요.</span></p>' +
         '<p><b>연잎</b> <span data-lotus>물방울이 돌기 끝에만 닿아 공처럼 서요. 접촉각은 약 160°예요.</span></p>' +
       '</div>' +
-      '<button type="button" class="btn btn--quiet" data-tilt aria-pressed="false">잎 기울여 보기</button>' +
+      '<button type="button" class="btn btn--quiet" data-tilt>잎 기울여 보기</button>' +
       '</div>';
 
     return {
@@ -76,7 +76,6 @@
         btn.addEventListener('click', function () {
           var on = !wrap.classList.contains('is-tilted');
           wrap.classList.toggle('is-tilted', on);
-          btn.setAttribute('aria-pressed', String(on));
           btn.textContent = on ? '잎 다시 눕히기' : '잎 기울여 보기';
           var t = on ? text.tilt : text.flat;
           plain.textContent = t[0];
@@ -517,6 +516,183 @@
       title: '같은 넓이, 가장 짧은 벽',
       html: svg,
       caption: '네 그림 모두 방 하나(노란 칸)의 넓이가 같아요. 둘레는 정사각형을 100으로 놓고 비교했어요. 원은 둘레가 가장 짧지만 원끼리 빈틈이 생겨 공간을 버려요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 질문 노트: 벌집 모양 상자 */
+  N.diagrams.honeybox = function () {
+    var W = 104, D = 105.2, T = 34, OPEN = 36;   // 판 조각의 너비, 안쪽 길이, 두께, 겉종이를 남긴 너비
+    var OY = 196;
+    function poly(ps, cls) { return '<path class="' + cls + '" d="M' + ps.map(pt).join(' L') + ' Z"/>'; }
+    function line(ps, cls) { return '<path class="' + cls + '" d="M' + ps.map(pt).join(' L') + '"/>'; }
+
+    // 비스듬히 내려다본 판 조각. x는 오른쪽, y는 안쪽, z는 위쪽이에요.
+    // core는 속을 그리는 함수예요. 겉종이는 왼쪽만 남기고 말아 올려서 속이 보이게 해요.
+    function board(ox, core) {
+      function p(x, y, z) { return [ox + x + y * 0.34, OY - y * 0.68 - z]; }
+      function curl(y) { return [p(OPEN, y, T), p(OPEN - 1, y, T + 9), p(OPEN - 12, y, T + 14)]; }
+      var f = curl(0), b = curl(D);
+      return poly([p(0, 0, 0), p(W, 0, 0), p(W, D, 0), p(0, D, 0)], 'dg-paper') +
+        core(p) +
+        poly([p(0, 0, T), p(OPEN, 0, T), p(OPEN, D, T), p(0, D, T)], 'dg-paper') +
+        '<path class="dg-paper dg-paper--back" d="M' + pt(f[0]) + ' Q' + pt(f[1]) + ' ' + pt(f[2]) + ' L' + pt(b[2]) + ' Q' + pt(b[1]) + ' ' + pt(b[0]) + ' Z"/>';
+    }
+
+    // 골판지: 평평한 종이 네 장 사이에 물결 모양 종이가 세 장 있어요
+    function corrugated(p) {
+      var step = T / 3, waves = 6, L = W / waves, out = '', n, i;
+      function wave(k, y, from, to) {
+        var a = [];
+        for (var x = from; x <= to + 0.01; x += L / 8) a.push(p(x, y, step * k + step / 2 - (step / 2 - 1) * Math.cos(2 * Math.PI * x / L)));
+        return a;
+      }
+      out += poly([p(W, 0, 0), p(W, D, 0), p(W, D, step * 2), p(W, 0, step * 2)], 'dg-kraft dg-kraft--dark') +
+        poly([p(0, 0, 0), p(W, 0, 0), p(W, 0, step * 2), p(0, 0, step * 2)], 'dg-paper') +
+        poly([p(0, 0, step * 2), p(W, 0, step * 2), p(W, D, step * 2), p(0, D, step * 2)], 'dg-paper');
+      // 맨 위 물결은 골을 따라 안쪽까지 보여요. 오르막과 내리막을 다른 색으로 칠해요.
+      for (i = 0; i < waves * 2; i++) {
+        var front = wave(2, 0, i * L / 2, (i + 1) * L / 2), back = wave(2, D, i * L / 2, (i + 1) * L / 2);
+        out += poly(front.concat(back.reverse()), 'dg-kraft' + (i % 2 ? '' : ' dg-kraft--dark'));
+      }
+      for (n = 0; n < 3; n++) out += line(wave(n, 0, 0, W), 'dg-kraftline') + line([p(0, 0, step * n), p(W, 0, step * n)], 'dg-kraftline');
+      return out + line([p(W, 0, step), p(W, D, step)], 'dg-kraftline');
+    }
+
+    // 벌집 판: 육각형 방의 벽이 겉종이에 똑바로 서 있어요
+    function honeycomb(p) {
+      var w = W / 4, a = w / Math.sqrt(3), walls = [], seen = {}, i, j, k;
+      for (j = -1; j * 1.5 * a - a < D; j++) for (i = -1; i * w - w < W; i++) {
+        var cx = i * w + (j % 2 ? w / 2 : 0), cy = j * 1.5 * a, c = [];
+        for (k = 0; k < 6; k++) c.push([cx + a * Math.sin(k * Math.PI / 3), cy + a * Math.cos(k * Math.PI / 3)]);
+        for (k = 0; k < 6; k++) {
+          var s = clip(c[k], c[(k + 1) % 6]);
+          if (!s) continue;
+          var key = [s[0], s[1]].map(pt).sort().join(' ');
+          if (!seen[key]) { seen[key] = 1; walls.push({ s: s, kind: k % 3, far: (s[0][1] + s[1][1]) / 2 - 0.34 * (s[0][0] + s[1][0]) / 2 }); }
+        }
+      }
+      walls.sort(function (m, n) { return n.far - m.far; });   // 먼 벽부터 그려야 앞의 벽이 가려 줘요
+      return walls.map(function (o) {
+        var m = o.s[0], n = o.s[1];
+        return poly([p(m[0], m[1], 0), p(n[0], n[1], 0), p(n[0], n[1], T), p(m[0], m[1], T)], 'dg-cellwall dg-cellwall--' + o.kind);
+      }).join('') + walls.map(function (o) {
+        // 벽의 윗변을 모두 이으면 육각형이 보여요. 앞쪽과 오른쪽의 잘린 자리에는 세로선도 그어요.
+        return line([p(o.s[0][0], o.s[0][1], T), p(o.s[1][0], o.s[1][1], T)], 'dg-combline') + o.s.map(function (e) {
+          return e[1] < 0.01 || e[0] > W - 0.01 ? line([p(e[0], e[1], 0), p(e[0], e[1], T)], 'dg-combline') : '';
+        }).join('');
+      }).join('');
+    }
+    // 선분을 판 조각 안쪽만 남기고 잘라요
+    function clip(m, n) {
+      var t0 = 0, t1 = 1, dx = n[0] - m[0], dy = n[1] - m[1];
+      var sides = [[-dx, m[0]], [dx, W - m[0]], [-dy, m[1]], [dy, D - m[1]]];
+      for (var i = 0; i < 4; i++) {
+        var q = sides[i][0], r = sides[i][1];
+        if (Math.abs(q) < 1e-9) { if (r < -1e-9) return null; }
+        else if (q < 0) t0 = Math.max(t0, r / q);
+        else t1 = Math.min(t1, r / q);
+      }
+      return t1 - t0 < 0.02 ? null : [[m[0] + t0 * dx, m[1] + t0 * dy], [m[0] + t1 * dx, m[1] + t1 * dy]];
+    }
+
+    // 가로 막대 두 개. 두 막대는 같은 눈금으로 그려요.
+    function bars(y, name, rows, max) {
+      return txt(350, y, name, 'dg-label--strong') + rows.map(function (r, i) {
+        var top = y + 14 + i * 28, len = 150 * r.n / max, x = 416;
+        return txt(350, top + 15, r.name) +
+          '<path class="dg-bar dg-bar--' + r.kind + '" d="M' + x + ',' + top + ' h' + r1(len - 4) + ' q4,0 4,4 v12 q0,4 -4,4 h' + r1(4 - len) + ' Z"/>' +
+          txt(r1(x + len + 8), top + 15, r.say, 'dg-label--strong');
+      }).join('') + '<line class="dg-axis" x1="416" y1="' + (y + 10) + '" x2="416" y2="' + (y + 66) + '"/>';
+    }
+    var svg = svgBox('honeybox', '0 0 660 248', '골판지와 벌집 판의 속, 그리고 두 판으로 만든 상자를 견준 시험',
+      '왼쪽은 겉종이를 걷어 낸 두 판이에요. 골판지에는 물결 모양 종이가 들어 있고, 벌집 판에는 육각형 종이 방이 들어 있어요. 오른쪽은 두 판으로 만든 큰 상자를 견준 막대예요. 골판지 상자는 510 kg, 벌집 판 상자는 490 kg까지 버텼어요. 판 1 제곱미터에 들어간 종이의 넓이는 골판지가 8.5 제곱미터, 벌집 판이 4.3 제곱미터예요.',
+      txt(18, 44, '골판지', 'dg-label--strong') + txt(174, 44, '벌집 판', 'dg-label--strong') +
+      board(16, corrugated) + board(172, honeycomb) +
+      txt(18, 226, '물결 모양 종이', 'dg-label--muted') + txt(174, 226, '육각형 종이 방', 'dg-label--muted') +
+      bars(44, '상자가 버틴 무게', [
+        { name: '골판지', kind: 'kraft', n: 510, say: '510 kg' },
+        { name: '벌집 판', kind: 'comb', n: 490, say: '490 kg' }], 510) +
+      bars(152, '판 1 m²에 들어간 종이의 넓이', [
+        { name: '골판지', kind: 'kraft', n: 8.54, say: '8.5 m²' },
+        { name: '벌집 판', kind: 'comb', n: 4.3, say: '4.3 m²' }], 8.54) +
+      divider(14, 236));
+    return {
+      title: '버틴 무게는 비슷하고, 종이 넓이는 절반쯤',
+      html: svg,
+      caption: '큰 상자를 위에서 눌러 본 2020년 시험이에요. 종이가 일곱 겹인 골판지와, 육각형 한 변이 4 mm인 벌집 판을 견줬어요. 종이가 다섯 겹인 골판지(390 kg)와 육각형 한 변이 6 mm인 벌집 판(380 kg)도 비슷한 무게를 버텼어요. 종이의 무게는 나와 있지 않아서 넓이로만 견줄 수 있어요. 판의 두께와 방의 크기는 보기 쉽게 그려서 실제와 달라요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 질문 노트: 육각형 벽돌 */
+  N.diagrams.hexwall = function () {
+    // 두 벽은 크기도, 창문 크기와 자리도, 벽돌 하나의 앞면 넓이도 같아요.
+    var HW = 32, A = HW / Math.sqrt(3), W = 288, H = 10 * A, TOP = 46;   // 육각형 너비, 한 변, 벽의 너비와 높이
+    var win = { x0: 96, x1: 192, y0: A, y1: 6 * A };
+    function area(ps) {
+      return Math.abs(ps.reduce(function (s, p, i) { var q = ps[(i + 1) % ps.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+    }
+    // 다각형을 곧은 선 하나로 잘라, keep이 참인 쪽만 남겨요 (axis 0은 가로, 1은 세로)
+    function cut(ps, axis, at, less) {
+      var out = [];
+      ps.forEach(function (p, i) {
+        var q = ps[(i + 1) % ps.length], a = less ? at - p[axis] : p[axis] - at, b = less ? at - q[axis] : q[axis] - at;
+        if (a >= 0) out.push(p);
+        if (a * b < 0) { var t = a / (a - b); out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]); }
+      });
+      return out;
+    }
+    // 벽 밖으로 나간 부분과 창문 자리를 잘라 내요
+    function fit(ps, full) {
+      var p = cut(cut(cut(cut(ps, 0, 0), 0, W, true), 1, 0), 1, H, true);
+      if (p.length < 3 || area(p) < 1) return null;
+      var c = [0, 1].map(function (k) { return ps.reduce(function (s, v) { return s + v[k]; }, 0) / ps.length; });
+      var overlap = cut(cut(cut(cut(p, 0, win.x0), 0, win.x1, true), 1, win.y0), 1, win.y1, true);
+      if (overlap.length >= 3 && area(overlap) > 1) {
+        if (area(p) - area(overlap) < 1) return null;
+        if (c[1] < win.y0) p = cut(p, 1, win.y0, true);
+        else if (c[1] > win.y1) p = cut(p, 1, win.y1);
+        else p = c[0] < W / 2 ? cut(p, 0, win.x0, true) : cut(p, 0, win.x1);
+      }
+      return { ps: p, cut: area(p) < full - 1 };
+    }
+    function wall(ox, bricks, joint) {
+      var list = bricks.filter(Boolean), n = list.filter(function (b) { return b.cut; }).length;
+      function place(p) { return [ox + p[0], TOP + p[1]]; }
+      return {
+        n: n,
+        svg: list.map(function (b) {
+          return '<path class="dg-brick' + (b.cut ? ' dg-brick--cut' : '') + '" d="M' + b.ps.map(place).map(pt).join(' L') + ' Z"/>';
+        }).join('') +
+          '<rect class="dg-window" x="' + (ox + win.x0 + 4) + '" y="' + r1(TOP + win.y0 + 4) + '" width="' + (win.x1 - win.x0 - 8) + '" height="' + r1(win.y1 - win.y0 - 8) + '"/>' +
+          '<path class="dg-bedjoint" d="M' + joint.map(place).map(pt).join(' L') + '"/>'
+      };
+    }
+    var rect = [], hex = [], straight = [[0, 7 * A], [W, 7 * A]], zigzag = [], i, j, k;
+    for (j = 0; j < 10; j++) for (i = -1; i < 7; i++) {
+      var x = i * 48 + (j % 2 ? 0 : 24);
+      rect.push(fit([[x, j * A], [x + 48, j * A], [x + 48, (j + 1) * A], [x, (j + 1) * A]], 48 * A));
+    }
+    for (j = 0; j < 7; j++) for (i = -1; i < 10; i++) {
+      var cx = i * HW + (j % 2 ? HW : HW / 2), cy = A / 2 + j * 1.5 * A, c = [];
+      for (k = 0; k < 6; k++) c.push([cx + A * Math.sin(k * Math.PI / 3), cy - A * Math.cos(k * Math.PI / 3)]);
+      hex.push(fit(c, HW * 1.5 * A));
+    }
+    for (i = 0; i <= 18; i++) zigzag.push([i * HW / 2, A / 2 + 6 * A + (i % 2 ? A : A / 2)]);
+    var a = wall(21, rect, straight), b = wall(351, hex, zigzag);
+    function key(x, y, n, say) {
+      return '<rect class="dg-brick dg-brick--cut" x="' + x + '" y="' + (y - 12) + '" width="14" height="14"/>' + txt(x + 22, y, '잘라서 맞춘 조각 ' + n + '개', 'dg-label--strong') +
+        '<path class="dg-bedjoint" d="M' + x + ',' + (y + 19) + ' h14"/>' + txt(x + 22, y + 24, say);
+    }
+    var svg = svgBox('hexwall', '0 0 660 288', '크기가 같은 벽을 사각 벽돌과 육각형 벽돌로 쌓은 모습',
+      '왼쪽은 사각 벽돌로, 오른쪽은 육각형 벽돌로 쌓은 벽이에요. 두 벽은 크기가 같고, 같은 자리에 창문이 하나씩 있어요. 벽 끝과 창문 둘레를 맞추려고 자른 조각은 사각 벽돌 벽이 ' + a.n + '개, 육각형 벽돌 벽이 ' + b.n + '개예요. 벽돌 사이를 메운 가로 줄눈은 사각 벽돌 벽에서는 곧게 이어지고, 육각형 벽돌 벽에서는 지그재그로 이어져요.',
+      txt(21, 32, '사각 벽돌 벽', 'dg-label--big') + txt(351, 32, '육각형 벽돌 벽', 'dg-label--big') +
+      a.svg + b.svg +
+      key(21, 256, a.n, '가로 줄눈이 곧게 이어져요') + key(351, 256, b.n, '가로 줄눈이 지그재그예요') +
+      divider(14, 278));
+    return {
+      title: '육각형으로 쌓으면 끝이 들쭉날쭉해요',
+      html: svg,
+      caption: '두 벽은 크기도, 창문 크기도, 벽돌 하나의 앞면 넓이도 같게 그렸어요. 노란색은 벽 끝과 창문 둘레를 맞추려고 자른 조각이고, 개수는 이 그림에서 센 것이에요. 굵은 선은 줄눈(벽돌 사이를 메운 선) 가운데 하나를 따라 그은 것이에요.'
     };
   };
 

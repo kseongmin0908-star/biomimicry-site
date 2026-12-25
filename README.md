@@ -19,11 +19,12 @@ python -m http.server 8791 --bind 127.0.0.1
 | 파일 | 내용 |
 |------|------|
 | `functions.js` | 기능 목록 (붙기, 물 튕기기 등) |
-| `cases.js` | 사례. `status: 'ready'`는 전체 페이지, `'draft'`는 준비 중 |
+| `cases.js` | 사례. `status: 'ready'`는 전체 페이지, `'draft'`는 준비 중. 적는 칸은 파일 맨 위에 풀어 두었어요 |
 | `principles.js` | 자연의 원칙, 자연을 바라보는 생각 |
 | `people.js` | 인물 연표와 각 인물이 자연에서 배워 해 본 일(`attempts`) |
 | `library.js` | 책, 논문, 특허 |
 | `glossary.js` | 용어 풀이. 글 속에 `[[낱말]]`로 적으면 연결돼요 |
+| `questions.js` | 질문 노트의 질문과 답 |
 
 ### 인물이 해 본 일 적는 법
 `people.js`의 인물마다 `attempts` 목록에 한 줄씩 적어요. 사람과 책 페이지에 시간 순서로 보이고, `cases`에 적은 사례 페이지의 '논문과 사람'에도 그 인물이 함께 보여요.
@@ -38,6 +39,9 @@ python -m http.server 8791 --bind 127.0.0.1
 ```
 
 `result` 이름이 위 여섯 가지와 다르면 색 표시가 '생각'으로 보여요. 이름을 바꾸려면 `assets/js/pages/people.js`의 `RESULTS`도 함께 고쳐요.
+
+### 질문 더하는 법
+`questions.js`에 질문을 하나 더 적으면 질문 노트와 첫 화면에 저절로 보여요. `cases`에 사례 id를 적으면 그 사례의 '생각해 보기' 아래에도 이어져요. 적는 칸은 파일 맨 위에 풀어 두었어요. 설명 그림은 `assets/js/diagrams.js`에 그리고 `diagram`에 그 이름을 적어요. 답에 적은 사실은 `sources`에 적은 출처에서 확인할 수 있어야 해요.
 
 ### 사진 넣는 법
 AI로 만든 이미지는 쓰지 않아요. 실제 사진만 써요.
