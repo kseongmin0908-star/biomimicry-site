@@ -60,6 +60,7 @@
   //   작은 카드(photo--small)는 카드 전체가 링크일 수 있어서, 설명 없이 출처만 글자로 적어요.
   //   링크가 달린 출처와 설명은 사례 페이지에서 보여줘요.
   //   작은 카드가 아닌 사진에는 '크게 보기' 단추를 달아요. 그래서 링크 안에 넣는 사진은 꼭 photo--small로 그려요.
+  //   페이지를 열자마자 보이는 사진(photo--first)은 기다리지 않고 먼저 불러와요.
   var HAS_DIALOG = typeof window.HTMLDialogElement === 'function';
   var ICON = {
     zoomIn: '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.75"/><path d="M12.8 12.8l4.7 4.7M6 8.5h5M8.5 6v5"/></svg>',
@@ -82,7 +83,7 @@
       // 원본 크기를 알려 주면 사진이 늦게 도착해도 자리가 미리 잡혀 화면이 밀리지 않아요
       var size = p.size ? ' width="' + Number(p.size[0]) + '" height="' + Number(p.size[1]) + '"' : '';
       return '<figure class="' + c + (zoomable ? ' photo--zoomable' : '') + '"><img src="' + N.esc(p.src) +
-        '" alt="' + N.esc(p.alt || p.want || '') + '" loading="lazy"' + size + style + '>' +
+        '" alt="' + N.esc(p.alt || p.want || '') + '"' + (/\bphoto--first\b/.test(c) ? ' fetchpriority="high"' : ' loading="lazy"') + size + style + '>' +
         (zoomable ? '<button type="button" class="photo__zoom" aria-haspopup="dialog" aria-label="사진 크게 보기">' +
           ICON.zoomIn + '크게 보기</button>' : '') +
         '<figcaption>' + (compact ? '' : N.esc(p.caption || '')) +

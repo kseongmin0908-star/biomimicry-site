@@ -374,17 +374,30 @@ html.lightbox-open { overflow: hidden; }
 /* =============================================================
    사례 페이지
    ============================================================= */
-.case-head { padding-block: 56px 40px; border-bottom: 1px solid var(--line); }
+/* 여는 자리: 질문 옆에 사진을 크게 보여 줘요. 좁은 화면에서는 질문 바로 아래에 놓여요. */
+.case-head { padding-block: 48px 44px; border-bottom: 1px solid var(--line); }
+.case-open {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); grid-template-rows: auto 1fr;
+  grid-template-areas: "q pic" "text pic"; column-gap: 56px; align-items: start;
+}
+.case-open--tall { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.case-open__q { grid-area: q; }
+/* --r은 사진의 가로÷세로예요. 높이가 560px을 넘지 않는 너비까지만 키워서, 사진 옆에 빈 띠가 남지 않아요. */
+.case-open > .photo { grid-area: pic; justify-self: end; width: 100%; max-width: calc(560px * var(--r)); }
+.case-open__text { grid-area: text; margin-top: 32px; }
+.case-open__text .step__title { font-size: 24px; margin-bottom: 14px; }
+.case-open__text p { margin: 0; }
 .crumb { font-size: 15px; margin-bottom: 16px; }
 .crumb a { font-weight: 600; }
-.case-q { font-size: clamp(32px, 4.6vw, 52px); max-width: 20em; }
-.case-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 24px 0 0; }
+.case-q { font-size: clamp(28px, 3.8vw, 44px); }
+.glance { padding-bottom: 72px; }
+.case-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
 .case-meta div { display: flex; gap: 10px; font-size: 15px; }
 .case-meta dt { color: var(--stone); }
 .case-meta dd { margin: 0; font-weight: 600; }
 .case-meta i { font-style: italic; font-weight: 400; }
 
-.summary { margin-top: 32px; display: grid; gap: 2px; max-width: 54em; }
+.summary { margin-top: 24px; display: grid; gap: 2px; }
 .summary div {
   display: grid; grid-template-columns: 7.5em 1fr; gap: 16px;
   padding: 14px 18px; background: var(--surface); border-left: 5px solid var(--line);
@@ -397,7 +410,22 @@ html.lightbox-open { overflow: hidden; }
 .summary .is-human { border-left-color: var(--sea); }
 .summary .is-human dt { color: var(--sea); }
 
-.case-note { margin-top: 20px; font-size: 15px; color: var(--stone); max-width: 46em; }
+.case-note { margin-top: 20px; font-size: 15px; color: var(--stone); }
+.case-note p { margin: 0; }
+/* 접어 둔 이야기 */
+.more summary {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 0; cursor: pointer;
+  list-style: none; font-weight: 600; color: var(--moss-deep);
+}
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after {
+  content: ""; width: 7px; height: 7px; margin-top: -4px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+.more[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
+.more summary:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+.more[open] .more__open, .more:not([open]) .more__close { display: none; }
+.more p { padding-top: 4px; }
 
 .case-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 56px; padding-top: 48px; }
 .toc { position: sticky; top: 24px; align-self: start; }
@@ -774,6 +802,25 @@ html.lightbox-open { overflow: hidden; }
 .think p:first-child { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .think p:last-child { font-family: var(--serif); font-size: 21px; margin: 0; }
 
+/* 같은 문제를 다르게 푼 이웃 */
+.kin { padding-top: 40px; border-top: 1px solid var(--line); }
+.kin h2 { font-size: 26px; }
+.kin h3 { font-size: 19px; margin: 24px 0 14px; }
+.kin h3 a { color: inherit; text-decoration-color: var(--pollen); text-decoration-thickness: 3px; }
+.kin__list { list-style: none; margin: 0; padding: 0; }
+.kin__list li { border-top: 1px solid var(--line); }
+.kin__row {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: center;
+  padding: 14px 0; color: var(--ink); text-decoration: none;
+}
+.kin__row img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; border-radius: 4px; background: var(--paper-deep); }
+.kin__text { display: grid; gap: 1px; }
+.kin__text b { font-family: var(--serif); font-size: 20px; line-height: 1.4; }
+.kin__credit { font-size: 12px; color: var(--stone); }
+a.kin__row:hover { color: var(--ink); background: var(--surface); }
+a.kin__row:hover b { text-decoration: underline; text-decoration-color: var(--moss); text-underline-offset: 0.2em; }
+.kin__row.is-here .kin__credit { font-size: 13px; font-weight: 600; color: var(--moss-deep); }
+
 /* 준비 중, 찾지 못함 */
 .empty { padding-block: 80px; max-width: 40em; }
 .empty h1 { font-size: clamp(30px, 4vw, 44px); margin: 12px 0 16px; }
@@ -910,7 +957,10 @@ html.lightbox-open { overflow: hidden; }
    좁은 화면
    ============================================================= */
 @media (max-width: 960px) {
-  .case-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .case-open { display: block; }
+  .case-open > .photo { margin-top: 20px; justify-self: start; }
+  .case-body { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+  .glance { padding-block: 32px; }
   .toc { min-width: 0; position: sticky; top: 0; z-index: 4; background: var(--paper); padding: 8px 0; border-bottom: 1px solid var(--line); margin-inline: -24px; padding-inline: 24px; }
   .toc p { display: none; }
   .toc ol { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
@@ -929,6 +979,12 @@ html.lightbox-open { overflow: hidden; }
   .nav ul { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 2px; }
   .nav a { padding: 7px 10px; }
   .ask { padding-top: 48px; }
+  .case-head { padding-block: 24px 32px; }
+  .crumb { margin-bottom: 8px; }
+  .case-open > .photo { margin-top: 16px; }
+  .kin__row { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
+  .kin__text b { font-size: 18px; }
+  .kin__way { font-size: 15px; line-height: 1.6; }
   .answers__list, .clist, .trio, .wisdom, .principles, .levels { grid-template-columns: 1fr; }
   .findex a { grid-template-columns: 1fr; gap: 2px; }
   .summary div, .plist li, .timeline li, .use { grid-template-columns: 1fr; gap: 4px; }

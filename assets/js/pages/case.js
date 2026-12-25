@@ -1,8 +1,8 @@
 /*
  * 사례 페이지: case.html?id=lotus
  * 모든 사례가 같은 순서로 읽혀요.
- *   관찰하기 → 가까이 보기 → 어떻게 작동할까 → 사람의 적용
- *   → 자연의 원칙으로 따져보기 → 논문과 사람 → 밖에서 찾아보기
+ *   질문과 사진(관찰하기) → 한눈에 보기 → 가까이 보기 → 어떻게 작동할까 → 사람의 적용
+ *   → 자연의 원칙으로 따져보기 → 논문과 사람 → 밖에서 찾아보기 → 같은 문제를 다르게 푼 이웃
  */
 (function () {
   'use strict';
@@ -17,7 +17,7 @@
   if (!N.isReady(c)) return draft(c);
 
   var STEPS = [
-    { id: 'observe', title: '관찰하기', render: observe },
+    { id: 'observe', title: '관찰하기' }, // 여는 자리(opening)에서 질문, 사진과 함께 보여 줘요
     { id: 'zoom', title: '가까이 보기', render: zoom },
     { id: 'how', title: '어떻게 작동할까', render: how },
     { id: 'human', title: '사람은 이렇게 따라 했어요', render: human },
@@ -26,17 +26,16 @@
     { id: 'outside', title: '밖에서 찾아보기', render: outside }
   ];
 
-  root.innerHTML = head() +
+  root.innerHTML = opening() +
     '<div class="case-body wrap">' +
       '<nav class="toc" aria-label="이 사례를 읽는 순서"><p>읽는 순서</p><ol>' +
         STEPS.map(function (s) { return '<li><a href="#' + s.id + '">' + s.title + '</a></li>'; }).join('') +
       '</ol></nav>' +
-      '<div class="case-main">' +
-        STEPS.map(function (s, i) {
-          return '<section class="step" id="' + s.id + '" aria-labelledby="t-' + s.id + '">' +
-            '<h2 class="step__title" id="t-' + s.id + '"><span class="step__n" aria-hidden="true">' + (i + 1) + '</span>' + s.title + '</h2>' +
-            s.render() + '</section>';
+      '<div class="case-main">' + glance() +
+        STEPS.slice(1).map(function (s, i) {
+          return '<section class="step" id="' + s.id + '" aria-labelledby="t-' + s.id + '">' + stepTitle(s, i + 2) + s.render() + '</section>';
         }).join('') +
+        neighbours() +
       '</div>' +
     '</div>';
 
@@ -44,13 +43,23 @@
   initDiagram();
   initToc();
 
+  // 인쇄할 때는 접어 둔 이야기도 종이에 나오게 펼쳐요
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.forEach.call(root.querySelectorAll('details'), function (d) { d.open = true; });
+  });
+
   // case.html?id=lotus#how 처럼 들어왔을 때, 내용이 그려진 뒤 그 단계로 이동
   if (location.hash) {
     var target = document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
   }
 
-  /* ------------------------------------------------------------ 머리말 */
+  function stepTitle(s, n) {
+    return '<h2 class="step__title" id="t-' + s.id + '"><span class="step__n" aria-hidden="true">' + n + '</span>' + s.title + '</h2>';
+  }
+
+  /* ------------------------------------------------------------ 1. 여는 자리: 질문, 사진, 관찰하기 */
+  // 설명보다 사진을 먼저 만나게, 질문 바로 다음에 사진을 보여 줘요. 넓은 화면에서는 질문 옆에 놓아요.
   function fnLinks(cs) {
     return cs.functions.map(function (fid) {
       var f = N.fn(fid);
@@ -58,11 +67,20 @@
     }).join(', ');
   }
 
-  function head() {
+  function opening() {
+    var p = c.observe.photo;
+    var ratio = p.size ? p.size[0] / p.size[1] : 1.5;
+    return '<header class="case-head" id="observe"><div class="case-open wrap' + (ratio < 1 ? ' case-open--tall' : '') + '" style="--r:' + ratio.toFixed(3) + '">' +
+      '<div class="case-open__q"><p class="crumb">' + fnLinks(c) + '</p><h1 class="case-q">' + N.esc(c.question) + '</h1></div>' +
+      N.photo(p, 'photo--first') +
+      '<div class="case-open__text">' + stepTitle(STEPS[0], 1) + '<p>' + N.rich(c.observe.text) + '</p></div>' +
+      '</div></header>';
+  }
+
+  /* ------------------------------------------------------------ 한눈에 보기: 생물, 문제와 해법, 널리 퍼진 이야기 */
+  function glance() {
     var lv = N.levels[c.level];
-    return '<header class="case-head"><div class="wrap">' +
-      '<p class="crumb">' + fnLinks(c) + '</p>' +
-      '<h1 class="case-q">' + N.esc(c.question) + '</h1>' +
+    return '<div class="glance">' +
       '<dl class="case-meta">' +
         '<div><dt>생물</dt><dd>' + N.esc(c.organism) + (c.sciName ? (/^[A-Z][a-z]+(formes|idae|inae|oidea|aceae|ales|eae|ptera|poda|acea|odea|idea)$/.test(c.sciName) ? ' ' + N.esc(c.sciName) : ' <i>' + N.esc(c.sciName) + '</i>') : '') + '</dd></div>' +
         '<div><dt>무리</dt><dd>' + N.esc(c.group) + '</dd></div>' +
@@ -73,14 +91,15 @@
         '<div class="is-strategy"><dt>자연의 해법</dt><dd>' + N.rich(c.summary.strategy) + '</dd></div>' +
         '<div class="is-human"><dt>사람의 적용</dt><dd>' + N.rich(c.summary.human) + '</dd></div>' +
       '</dl>' +
-      (c.note ? '<p class="case-note">' + N.rich(c.note) + '</p>' : '') +
-      '</div></header>';
+      (c.note ? '<div class="case-note"><p>' + N.rich(c.note) + '</p>' + more(c.noteMore) + '</div>' : '') +
+      '</div>';
   }
 
-  /* ------------------------------------------------------------ 1. 관찰하기 */
-  function observe() {
-    return N.photo(c.observe.photo, 'photo--wide') +
-      '<p style="margin-top:20px">' + N.rich(c.observe.text) + '</p>';
+  // 긴 연구 이야기는 접어 두고, 누르면 펼쳐요
+  function more(text) {
+    if (!text) return '';
+    return '<details class="more"><summary><span class="more__open">연구 이야기 펼치기</span><span class="more__close">연구 이야기 접기</span></summary>' +
+      '<p>' + N.rich(text) + '</p></details>';
   }
 
   /* ------------------------------------------------------------ 2. 가까이 보기 */
@@ -206,6 +225,32 @@
       '<div class="think"><p>생각해 보기</p><p>' + N.rich(c.think) + '</p></div>';
   }
 
+  /* ------------------------------------------------------------ 같은 문제를 다르게 푼 이웃 */
+  // 한 문제에 여러 해법이 있다는 것이 보이게, 지금 읽은 사례와 이웃 사례의 해법을 한 줄씩 나란히 놓아요.
+  function neighbour(r, line, here) {
+    var p = r.observe.photo;
+    var credit = [p.credit, p.license].filter(Boolean).join(', ');
+    var inner = '<img src="' + N.esc(p.src) + '" alt="" loading="lazy" width="' + p.size[0] + '" height="' + p.size[1] + '"' +
+      (p.focus ? ' style="object-position:' + N.esc(p.focus) + '"' : '') + '>' +
+      '<span class="kin__text"><b>' + N.esc(r.organism) + '</b><span class="kin__way">' + N.esc(line) + '</span>' +
+      '<span class="kin__credit">' + (here ? '지금 읽은 이야기' : '사진: ' + N.esc(credit)) + '</span></span>';
+    return '<li>' + (here ? '<div class="kin__row is-here">' + inner + '</div>' : '<a class="kin__row" href="' + N.caseUrl(r.id) + '">' + inner + '</a>') + '</li>';
+  }
+
+  function neighbours() {
+    var groups = c.functions.map(function (fid) {
+      var f = N.fn(fid);
+      var others = N.casesFor(fid).filter(function (r) { return r !== c && N.isReady(r); });
+      if (!others.length) return '';
+      return '<h3><a href="functions.html#' + fid + '">' + N.esc(f.question) + '</a></h3><ul class="kin__list">' +
+        neighbour(c, c.way[fid], true) +
+        others.map(function (r) { return neighbour(r, r.way[fid]); }).join('') + '</ul>';
+    }).join('');
+    var kin = (c.kin || []).map(function (k) { return neighbour(N.caseById(k.id), k.why); }).join('');
+    return '<section class="kin" aria-labelledby="t-kin"><h2 id="t-kin">같은 문제를 다르게 푼 이웃</h2>' + groups +
+      (kin ? '<h3>문제는 달라도 닮은 이야기</h3><ul class="kin__list">' + kin + '</ul>' : '') + '</section>';
+  }
+
   /* ------------------------------------------------------------ 읽는 순서 표시 */
   function initToc() {
     if (!('IntersectionObserver' in window)) return;
@@ -218,14 +263,18 @@
       var s = strip.getBoundingClientRect(), r = a.getBoundingClientRect();
       strip.scrollLeft += (r.left + r.width / 2) - (s.left + s.width / 2);
     }
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        Object.keys(links).forEach(function (k) { links[k].classList.toggle('is-current', k === en.target.id); });
-        center(links[en.target.id]);
-      });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    STEPS.forEach(function (s) { obs.observe(document.getElementById(s.id)); });
+    // 화면 위에서 30% 되는 선을 마지막으로 지난 단계가 '지금 단계'예요. 한 번에 멀리 건너뛰어도 맞게 바뀌어요.
+    var now;
+    function mark() {
+      var line = window.innerHeight * 0.3, id = STEPS[0].id;
+      STEPS.forEach(function (s) { if (document.getElementById(s.id).getBoundingClientRect().top <= line) id = s.id; });
+      if (id === now) return;
+      now = id;
+      Object.keys(links).forEach(function (k) { links[k].classList.toggle('is-current', k === id); });
+      center(links[id]);
+    }
+    var obs = new IntersectionObserver(mark, { rootMargin: '-20% 0px -70% 0px' });
+    Array.prototype.forEach.call(root.querySelectorAll('.case-head, .glance, .step, .kin'), function (el) { obs.observe(el); });
   }
 
   /* ------------------------------------------------------------ 준비 중, 찾지 못함 */
