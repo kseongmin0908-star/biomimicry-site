@@ -14,7 +14,7 @@
       ? '이 원칙이 보이는 사례: ' + cs.map(function (c) {
           return '<a href="' + N.caseUrl(c.id) + '#evaluate">' + N.esc(c.organism) + '</a>';
         }).join(', ')
-      : '<span class="muted">이 원칙을 보여줄 사례를 모으고 있어요.</span>';
+      : '<span class="muted">이 원칙을 보여 줄 사례를 모으고 있어요.</span>';
     return '<li id="' + p.id + '"><h3>' + N.esc(p.name) + '</h3><p>' + N.esc(p.text) + '</p><p class="ex">' + ex + '</p></li>';
   }).join('');
 

@@ -414,7 +414,7 @@
     var links = NAV.map(function (n) { return '<li><a href="' + n.href + '">' + n.label + '</a></li>'; }).join('');
     return '<div class="foot wrap">' +
       '<div class="foot__promise"><h2>이 사이트의 약속</h2>' +
-      '<p>사진은 모두 실제로 찍은 사진이에요. AI로 만든 이미지는 쓰지 않아요. 원리를 보여주는 그림에는 <span class="badge badge--diagram">설명 그림</span> 표시를 붙였어요.</p>' +
+      '<p>사진은 모두 실제로 찍은 사진이에요. AI로 만든 이미지는 쓰지 않아요. 원리를 보여 주는 그림에는 <span class="badge badge--diagram">설명 그림</span> 표시를 붙였어요.</p>' +
       '<p>사례마다 원래 논문과 출처를 적고, 사진에는 찍은 사람과 이용 허락을 밝혀요.</p></div>' +
       '<nav aria-label="바닥 메뉴"><ul class="foot__nav">' + links + '</ul></nav>' +
       '<p class="foot__small">자연에서 영감을 받은 레오나르도 다빈치처럼 사고하기 위한 시크릿 노트예요. 생체모방을 함께 공부하려고 만들었어요.</p>' +
