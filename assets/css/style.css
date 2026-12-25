@@ -757,6 +757,111 @@ html.lightbox-open { overflow: hidden; }
 .dg-claw { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .dg-knuckle { fill: var(--moss-deep); }
 
+/* 개미의 냄새 길 */
+.dg-antroad { fill: none; stroke: #F3E7D3; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.dg-antroad--edge { stroke: #DCCBA9; stroke-width: 34; }
+.dg-antleg { fill: none; stroke: #3B3A34; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.dg-scent { fill: var(--moss); }
+.dg-antgap { fill: #F3E7D3; fill-opacity: .85; }
+/* 황색망사점균: 굵은 관, 사라진 관의 자리, 크게 본 관 */
+.dg-vein--0 { stroke-width: 7; }
+.dg-vein-gone { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-linejoin: round; }
+.dg-vein-fade { stroke-dasharray: 9 7; opacity: .6; }
+.dg-tubewall { fill: var(--moss-soft); stroke: var(--moss-deep); stroke-width: 1.8; }
+.dg-flow--mid { stroke-width: 2.6; }
+.dg-vt-young { fill: none; stroke: #5E9E4A; stroke-width: 5; stroke-linecap: round; }
+.dg-vt-skin { fill: none; stroke: #8A979C; stroke-width: 4; stroke-linecap: round; }
+.dg-vt-turn { stroke: var(--sea); }
+.dg-woodgrain { fill: none; stroke: #CDB68C; stroke-width: 1.2; }
+.dg-hollow { fill: #DDE2DA; }
+.dg-limeedge { fill: none; stroke: #9A8E76; stroke-width: 9; }
+.dg-lime { fill: none; stroke: #FFFFFF; stroke-width: 6.6; }
+.dg-limenew { fill: none; stroke: var(--pollen); stroke-width: 6.6; }
+.dg-clam { fill: #E2B4A2; stroke: #A9705C; stroke-width: 1.4; stroke-linejoin: round; }
+.dg-burrow { fill: #CFE6EE; stroke: var(--stone); stroke-width: 1.5; }
+.dg-valve { fill: #FBFAF5; stroke: #6E5F45; stroke-width: 1.4; stroke-linejoin: round; }
+.dg-shellridge { fill: none; stroke: #B9AC90; stroke-width: 1.4; stroke-linecap: round; }
+.dg-dust { fill: #8A6A45; }
+.dg-bricknew { fill: var(--pollen); stroke: var(--surface); stroke-width: 2; stroke-linejoin: round; }
+.dg-cellframe { fill: none; stroke: var(--sea); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.dg-screw { fill: none; stroke: var(--sea); stroke-width: 7; stroke-dasharray: 3 1.6; }
+.dg-board { fill: #C9A56E; stroke: #6E5231; stroke-width: 1; }
+.dg-worker { fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.dg-workerhead { fill: var(--ink); }
+.dg-stepno { fill: var(--moss); }
+.dg-stepno--human { fill: var(--sea); }
+.dg-steptext { fill: #FFFFFF; font-weight: 700; }
+/* 무당벌레의 뒷날개 */
+.dg-ladybelly { fill: #7D8C81; }
+.dg-ladyhead { fill: #3F4E44; }
+.dg-ladyleg { fill: none; stroke: #3F4E44; stroke-width: 3; stroke-linecap: round; }
+.dg-ladyspot { fill: var(--moss-deep); }
+.dg-elytron { fill: #A9C6A9; stroke: var(--moss-deep); stroke-width: 2; }
+.dg-membrane { fill: #EAF2E8; fill-opacity: .94; stroke: var(--moss); stroke-width: 1.2; stroke-linejoin: round; }
+.dg-foldline { fill: none; stroke: var(--moss-deep); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.dg-vein--wing { stroke-width: 4.5; stroke-linejoin: round; }
+.dg-tape { fill: none; stroke: var(--sea); stroke-width: 8; stroke-linejoin: round; }
+.dg-tape--ghost { stroke-opacity: .22; }
+.dg-tapecase { fill: var(--sea-soft); stroke: var(--sea); stroke-width: 2; }
+.dg-lens { fill: #fff; stroke: var(--pollen); stroke-width: 3; }
+.dg-lensline { fill: none; stroke: var(--pollen); stroke-width: 3; }
+.dg-peep { fill: #FFFBEA; stroke: #C9930F; stroke-width: 2.4; }
+.dg-peep--frame { fill: none; }
+.dg-peep--next { fill: none; stroke-width: 2; stroke-dasharray: 4 4; }
+.dg-catear { fill: var(--moss-soft); }
+.dg-catline { fill: none; stroke: var(--moss-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dg-catline--photo { stroke: var(--sea); }
+.dg-catline--thin { stroke-width: 1.6; }
+.dg-catface { fill: #fff; }
+.dg-nerve { fill: #fff; stroke: #9AA79E; stroke-width: 1.8; }
+.dg-nerve--on { fill: var(--moss); stroke: var(--moss-deep); }
+.dg-nerve--code { fill: var(--sea); stroke: #0E566B; }
+.dg-nerveline { stroke: #9AA79E; stroke-width: 2.6; stroke-linecap: round; }
+.dg-nerveline--on { stroke: #fff; stroke-width: 3; }
+.dg-px { fill: #fff; stroke: #D9DFD6; stroke-width: 1; }
+.dg-px--mid { fill: #D3DAD4; }
+.dg-px--dark { fill: #4A5A4F; }
+.dg-px--hit { fill: var(--sea); }
+.dg-peepzone { fill: #fff; stroke: #C9930F; stroke-width: 1.4; }
+.dg-peepray { fill: none; stroke: #C9930F; stroke-width: 1.2; stroke-dasharray: 3 4; }
+.dg-tg-cell { fill: #CFE6EE; stroke: var(--moss); stroke-width: 2.6; }
+.dg-tg-dry { fill: #ECE5D6; stroke: var(--moss); stroke-width: 2.6; }
+.dg-tg-crumple { fill: #ECE5D6; stroke: var(--stone); stroke-width: 2.2; stroke-linejoin: round; }
+.dg-tg-wrinkle { fill: none; stroke: var(--stone); stroke-width: 1.6; stroke-linecap: round; }
+.dg-tg-part { fill: none; stroke: var(--earth); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.dg-tg-tooth { fill: none; stroke: var(--earth); stroke-width: 2.2; stroke-linecap: round; }
+.dg-tg-halo { fill: none; stroke: #ECE5D6; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+circle.dg-tg-halo { fill: #ECE5D6; }
+.dg-tg-thread { fill: none; stroke: var(--moss); stroke-width: 2.4; stroke-linecap: round; }
+.dg-tg-net { fill: none; stroke: var(--moss); stroke-width: 1.9; stroke-linecap: round; }
+.dg-tg-tube { fill: #FDFEFD; stroke: var(--sea); stroke-width: 2.2; stroke-linejoin: round; }
+.dg-tg-amber { fill: #EBCB57; fill-opacity: .72; stroke: #B8931B; stroke-width: 1.4; stroke-linejoin: round; }
+.dg-tg-dot { fill: #D9B43A; }
+.dg-tg-rule { stroke: var(--line); stroke-width: 1.4; }
+.dg-tg-name { fill: #7A5A34; font-weight: 700; }
+.dg-iceprot { fill: var(--moss); stroke: #fff; stroke-width: 1; }
+.dg-icefront { fill: #fff; stroke: #7F8F98; stroke-width: 2.6; }
+.dg-iceseed { fill: none; stroke: #9FB0B8; stroke-width: 1.4; stroke-dasharray: 3 3; }
+.dg-icelook { fill: none; stroke: var(--pollen); stroke-width: 3; }
+.dg-icelens { fill: none; stroke: var(--stone); stroke-width: 2; }
+/* 전기가오리: 세포 기둥과 볼타 전지 */
+.dg-raybody { fill: var(--moss-soft); stroke: var(--moss-deep); stroke-width: 1.6; stroke-linejoin: round; }
+.dg-rayorgan { fill: #8DB58F; stroke: var(--moss-deep); stroke-width: 1; }
+.dg-rayfin { fill: none; stroke: var(--moss-deep); stroke-width: 1.6; stroke-linecap: round; }
+.dg-raycell { fill: #A9CBAA; stroke: var(--moss-deep); stroke-width: 1.6; }
+.dg-copper { fill: #C99263; stroke: #7A5230; stroke-width: 1.2; }
+.dg-zinc { fill: #CBD2D5; stroke: #6F7B80; stroke-width: 1.2; }
+.dg-wetpaper { fill: #A9D3E2; stroke: var(--sea); stroke-width: 1.2; }
+.dg-pole { fill: #fff; stroke: var(--ink); stroke-width: 1.2; }
+.dg-poleline { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.dg-lf-bubble { fill: #EAF6FB; stroke: var(--sea); stroke-width: 1.4; }
+.dg-lf-membrane { fill: var(--moss-soft); }
+.dg-lf-hole { fill: #fff; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 2.5 2.5; }
+.dg-me-halo { fill: none; stroke: #fff; stroke-width: 7; stroke-opacity: .55; stroke-linejoin: round; }
+.dg-me-light { stroke-width: 3.6; stroke-linejoin: round; }
+.dg-me-weak { stroke-width: 1.8; stroke-linejoin: round; }
+.dg-me-bump { fill: #8DB58F; fill-opacity: .55; stroke: var(--moss); stroke-width: 1.6; stroke-linejoin: round; }
+
 /* 연잎 기울이기: 사용자가 버튼을 눌렀을 때만 움직여요 */
 .dg-lotus .leaf { transform-box: fill-box; transform-origin: center; transition: transform .6s ease; }
 .dg-lotus .drop { transition: transform 1.3s cubic-bezier(.55, 0, .85, .6) .45s; }
@@ -785,7 +890,7 @@ html.lightbox-open { overflow: hidden; }
 /* 사람의 적용 */
 .uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
 .use { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start; }
-.use--text { grid-template-columns: 1fr; border-left: 4px solid var(--sea); padding-left: 18px; }
+.use--text { grid-template-columns: 1fr; gap: 0; border-left: 4px solid var(--sea); padding-left: 18px; }
 .use h3 { font-size: 21px; margin: 0 0 6px; color: var(--sea); }
 .use p { margin: 0; }
 
@@ -1052,7 +1157,12 @@ a.kin__row:hover b { text-decoration: underline; text-decoration-color: var(--mo
   .nav { margin-inline: -10px; }
   .nav ul { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 2px; }
   .nav a { padding: 7px 10px; }
-  .ask { padding-top: 48px; }
+  /* 질문이 17개라, 좁은 화면에서는 여백을 줄여 첫 화면에서 '자연이 찾은 답'까지 보이게 해요 */
+  .ask { padding-top: 32px; }
+  .ask__lead { margin-top: 20px; }
+  .ask__choices { margin: 18px -8px 0; gap: 2px 0; }
+  .ask__choices button { font-size: 15px; padding: 7px 8px; }
+  .answers { margin-top: 28px; }
   .case-head { padding-block: 24px 32px; }
   .crumb { margin-bottom: 8px; }
   .case-open > .photo { margin-top: 16px; }
@@ -1062,6 +1172,8 @@ a.kin__row:hover b { text-decoration: underline; text-decoration-color: var(--mo
   .answers__list, .clist, .trio, .wisdom, .principles, .levels { grid-template-columns: 1fr; }
   .findex a { grid-template-columns: 1fr; gap: 2px; }
   .summary div, .plist li, .timeline li, .use { grid-template-columns: 1fr; gap: 4px; }
+  .use:not(.use--text) { gap: 16px; }
+  .use--text { gap: 0; }
   .who-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "pic" "story"; grid-template-rows: auto; }
   .who-head--plain { grid-template-areas: "id" "story"; }
   .photo--person { max-width: 300px; margin: 4px 0 14px; }

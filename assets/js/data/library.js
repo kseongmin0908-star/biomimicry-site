@@ -864,5 +864,571 @@ NATURE.library = [
       '프로펠러를 끈 로봇을 레일로 쏘아 보내 횃대에 내려앉히는 실험과, 레일에 고정한 로봇에 물건을 던져 잡게 하는 실험을 모두 약 190번 했어요. 발가락이 앞에 3개, 뒤에 1개인 발과 앞뒤로 2개씩인 발은 내려앉는 성능이 크게 다르지 않았어요.',
       '미국 오리건주 숲에서는 사람이 무선 조종기로 날려 쓰러진 미송 줄기에 내려앉혔고, 앉은 채로 로봇에 단 센서로 온도와 습도를 기록했어요.'
     ],
-    why: '새 다리의 힘줄 길과 내려앉는 동작을 본떠, 모터가 적어도 울퉁불퉁한 나무를 빠르게 붙잡는 로봇을 보여 줬어요. 연구진은 발가락 배치에 따른 성능 차이가 작아서, 나무에 내려앉는 일만으로는 새의 발가락 배치가 여러 가지로 나뉜 까닭을 설명하기 어렵다고 보았어요.' }
+    why: '새 다리의 힘줄 길과 내려앉는 동작을 본떠, 모터가 적어도 울퉁불퉁한 나무를 빠르게 붙잡는 로봇을 보여 줬어요. 연구진은 발가락 배치에 따른 성능 차이가 작아서, 나무에 내려앉는 일만으로는 새의 발가락 배치가 여러 가지로 나뉜 까닭을 설명하기 어렵다고 보았어요.' },
+
+  {
+    id: 'argentine-ant-shortcuts',
+    type: '논문',
+    title: 'Self-organized Shortcuts in the Argentine Ant',
+    titleKo: '아르헨티나개미가 스스로 찾아내는 지름길',
+    author: 'S. Goss, S. Aron, J. L. Deneubourg, J. M. Pasteels',
+    when: '1989',
+    level: 2,
+    journal: 'Naturwissenschaften 76권, 579~581쪽',
+    doi: '10.1007/bf00462870',
+    about: '개미집과 먹이 사이에 길이가 다른 두 갈래 다리를 놓고, 개미들이 어느 길로 모이는지 세어 본 벨기에 연구 팀의 실험이에요.',
+    findings: [
+      '한쪽 길이 2배 길 때는 14번 모두 짧은 길로 개미가 모였어요. 1.4배 길 때는 18번 가운데 15번이었어요. 길이가 같을 때는 어느 길로 모일지 그때그때 달랐어요.',
+      '긴 길에 냄새가 밴 뒤에 짧은 길을 놓아 주자, 18번 가운데 2번만 짧은 길로 옮겨 갔어요.',
+      '개미 한 마리 한 마리가 길이를 견준 것이 아니에요. 가고 오면서 냄새를 남기는 개미들이 서로 영향을 주어 생긴 결과예요.'
+    ],
+    why: '개미 무리가 지름길을 고르는 까닭을 짧은 실험과 식으로 보여 줬어요. 뒤에 나온 개미 알고리즘 논문들도 이 실험을 들어 원리를 설명해요.'
+  },
+  {
+    id: 'ant-pheromone-turning',
+    type: '논문',
+    title: 'Individual Rules for Trail Pattern Formation in Argentine Ants (Linepithema humile)',
+    titleKo: '아르헨티나개미 한 마리의 규칙에서 냄새 길이 생기기까지',
+    author: 'Andrea Perna 외 7명',
+    when: '2012',
+    level: 3,
+    journal: 'PLOS Computational Biology 8권, e1002592',
+    doi: '10.1371/journal.pcbi.1002592',
+    about: '아무것도 없는 판 위에 개미를 풀어놓고 움직임을 영상으로 재서, 개미가 냄새를 따라 몸을 얼마나 돌리는지 알아낸 연구예요.',
+    findings: [
+      '개미는 바로 앞 1 cm쯤의 냄새에 따라 방향을 바꾸는 것으로 보였어요. 양쪽 냄새의 차이가 클수록 진한 쪽으로 더 많이 돌았어요. 냄새의 양은 개미가 지나간 횟수로 어림했어요.',
+      '냄새가 진해져도 걷는 빠르기는 거의 달라지지 않았어요. 평균 빠르기는 1초에 2 cm쯤이었어요.',
+      '처음에는 개미가 고르게 퍼져 다녔지만 곧 길이 생겼어요. 그 가운데 어떤 길은 버려지고, 어떤 길은 더 진해졌어요.'
+    ],
+    why: '한 마리의 단순한 규칙만으로 무리의 길이 생길 수 있는지 확인했어요. 연구진은 같은 규칙을 컴퓨터에 넣어 비슷한 길이 생기는 것도 보였어요.'
+  },
+  {
+    id: 'ant-system-1996',
+    type: '논문',
+    title: 'Ant system: optimization by a colony of cooperating agents',
+    titleKo: '앤트 시스템: 서로 돕는 작은 일꾼들의 무리로 좋은 답 찾기',
+    author: 'Marco Dorigo, Vittorio Maniezzo, Alberto Colorni',
+    when: '1996',
+    level: 3,
+    journal: 'IEEE Transactions on Systems, Man, and Cybernetics, Part B 26권, 29~41쪽',
+    doi: '10.1109/3477.484436',
+    about: '개미가 냄새로 길을 찾는 방법을 컴퓨터 계산법으로 바꿔, 여러 도시를 한 번씩 들르는 짧은 길을 찾아본 논문이에요.',
+    findings: [
+      '컴퓨터 속 개미들이 저마다 길을 만들고, 짧은 길을 만든 개미일수록 흔적을 더 많이 남기게 했어요.',
+      '흔적은 되풀이할 때마다 조금씩 줄어들게 했어요. 흔적이 끝없이 쌓이는 것을 막기 위해서예요.',
+      '이 개미들에게는 지나온 도시를 빠짐없이 기억하게 하고, 도시 사이의 거리도 알려 줬어요. 진짜 개미와 다르게 만든 점이에요. 연구진은 문제에 따라 더 전문적인 계산법에 뒤질 수 있다고도 밝혔어요.'
+    ],
+    why: '진짜 개미 연구에서 무엇을 가져오고 무엇을 바꿨는지 분명하게 적었어요. 여기 나온 ‘앤트 시스템’은 지금 ‘개미 알고리즘’이라 불리는 계산법들의 첫 모습이에요.'
+  },
+
+  {
+    id: 'slime-maze',
+    type: '논문',
+    title: 'Maze-solving by an amoeboid organism',
+    titleKo: '미로를 푼 아메바 같은 생물',
+    author: 'Toshiyuki Nakagaki, Hiroyasu Yamada, Ágota Tóth',
+    when: '2000',
+    level: 1,
+    journal: 'Nature 407권, 470쪽',
+    doi: '10.1038/35035159',
+    about: '미로를 가득 채운 황색망사점균이 막다른 길에서 몸을 거두고, 두 먹이를 잇는 가장 짧은 길에 굵은 관을 남기는 모습을 보여 준 한 쪽짜리 논문이에요.',
+    findings: [
+      '점균 조각들을 미로에 놓자 서로 이어져 한 몸이 되고, 미로를 가득 채웠어요.',
+      '양 끝에 먹이를 놓고 8시간이 지나자 가장 짧은 길에 굵은 관이 남았어요.',
+      '22%쯤 더 짧은 길은 늘 골랐어요. 2%쯤만 차이 나는 두 길은 비슷하게 골랐어요.'
+    ],
+    why: '점균이 미로를 달려서 빠져나온 것이 아니라, 미로를 채운 뒤 필요 없는 몸을 거뒀다는 사실을 사진으로 확인할 수 있어요.'
+  },
+  {
+    id: 'slime-tokyo',
+    type: '논문',
+    title: 'Rules for Biologically Inspired Adaptive Network Design',
+    titleKo: '생물에게서 얻은, 스스로 맞춰 가는 그물 설계 규칙',
+    author: 'Atsushi Tero 외 8명',
+    when: '2010',
+    level: 2,
+    journal: 'Science 327권, 439~442쪽',
+    doi: '10.1126/science.1177894',
+    about: '도쿄와 그 둘레 도시들의 자리에 먹이를 놓고, 점균이 만든 그물을 실제 철도와 견준 논문이에요. 점균의 방식을 컴퓨터 규칙으로도 옮겼어요.',
+    findings: [
+      '점균이 먹이 36곳을 이은 그물은 길이와 오가는 거리가 실제 철도와 비슷했어요.',
+      '한 곳이 끊겼을 때 버티는 힘은 철도가 더 좋았어요.',
+      '많이 흐르는 관은 굵게, 적게 흐르는 관은 가늘게 하는 규칙만으로 비슷한 그물이 만들어졌어요.'
+    ],
+    why: '‘점균이 도쿄 철도를 설계했다’는 이야기의 원래 논문이에요. 무엇을 어떻게 견줬는지 숫자로 볼 수 있어요.'
+  },
+  {
+    id: 'slime-vein-fate',
+    type: '논문',
+    title: 'Vein fate determined by flow-based but time-delayed integration of network architecture',
+    titleKo: '관이 굵어질지 사라질지는 흐름과 그물의 짜임이 조금 늦게 정한다',
+    author: 'Sophie Marbach, Noah Ziethen, Leonie Bastin, Felix K Bäuerle, Karen Alim',
+    when: '2023',
+    level: 3,
+    journal: 'eLife 12권, e78100',
+    doi: '10.7554/eLife.78100',
+    about: '황색망사점균의 관이 굵어지고 사라지는 모습을 그물 전체에서 재어, 어떤 관이 살아남는지 따진 논문이에요.',
+    findings: [
+      '흐름이 관 벽을 스치는 세기가 비슷해도 어떤 관은 굵어지고 어떤 관은 사라졌어요.',
+      '관은 흐름이 바뀌고 1~3분쯤 지나서야 굵기를 바꿨어요.',
+      '관이 그물의 어디에 있는지, 그 자리의 압력이 어떤지가 관이 살아남을지를 함께 정했어요.'
+    ],
+    why: '‘많이 흐르면 굵어진다’는 간단한 규칙만으로는 설명할 수 없는 관이 있다는 것을, 그물 전체를 재어 보여 줬어요.'
+  },
+
+  { id: 'vine-robot-growth', type: '논문',
+    title: 'A soft robot that navigates its environment through growth',
+    titleKo: '자라듯 뻗어 나가며 길을 찾는 부드러운 로봇',
+    author: 'Elliot W. Hawkes, Laura H. Blumenschein, Joseph D. Greer, Allison M. Okamura', when: '2017', level: 2,
+    journal: 'Science Robotics 2권 8호, eaan3028', doi: '10.1126/scirobotics.aan3028',
+    about: '속으로 뒤집어 넣은 얇은 비닐 관에 공기를 넣으면 끝에서 뒤집혀 나오며 길어지는 로봇을 소개한 논문이에요. 곰팡이의 가는 실, 자라는 신경 세포와 함께 덩굴을 본보기로 들었어요.',
+    findings: [
+      '처음에 28 cm이던 몸이 72 m까지 뻗었어요. 준비한 비닐 관이 다 떨어질 때까지였어요.',
+      '두 면 사이의 틈을 지나게 하고 공기 압력을 쟀어요. 끈적이는 면 사이에서도 미끄러운 면 사이보다 더 센 압력이 필요하지 않았어요.',
+      '파리 끈끈이, 접착제, 못이 있는 길과 좁은 틈도 지나갔어요.'
+    ],
+    why: '몸이 둘레에 쓸리지 않고 나아가는 방법을 간단한 비닐 관으로 보여 줬어요. 공기로 관을 뒤집어 내미는 장치는 그전에 일본에서도 나왔어요. 뒤에 나온 여러 바인 로봇이 같은 방법을 써요. 다만 새 몸을 만드는 것이 아니라, 속에 담아 둔 관을 펼치는 것이에요.' },
+
+  { id: 'vine-robot-young-minds', type: '논문',
+    title: 'Why Robots Should Grow Like Vines',
+    titleKo: '로봇이 덩굴처럼 자라면 좋은 까닭',
+    author: 'Ciera McFarland, Francesco Fuentes, Allison Fick, Laura H. Blumenschein, Margaret M. Coad', when: '2024', level: 1,
+    journal: 'Frontiers for Young Minds 12권, 1371267', doi: '10.3389/frym.2024.1371267',
+    about: '바인 로봇을 연구하는 사람들이 어린이와 청소년에게 쉽게 풀어 쓴 글이에요. 영어로 되어 있고, 누구나 무료로 읽을 수 있어요.',
+    findings: [
+      '덩굴은 끝에서 길어져서, 걸리는 것을 돌아가고 작은 틈을 비집고 들어가기 쉬워요.',
+      '바인 로봇의 관은 속으로 접혀 두 겹이에요. 속의 압력이 높아지면 안쪽 관이 끝으로 밀려 나와 바깥쪽 관이 돼요.',
+      '사람의 숨길을 열어 두는 일, 사람이 못 가는 굴을 살피는 일, 관 속을 검사하는 일에 쓸 수 있다고 소개해요.'
+    ],
+    why: '바인 로봇을 연구하는 사람들이 직접 쓴 쉬운 글이라 처음 읽기에 좋아요. 덩굴의 어떤 점을 빌렸고 무엇이 아직 어려운지도 함께 알려 줘요.' },
+
+  { id: 'vine-searcher-reach', type: '논문',
+    title: 'Mind the Gap: Reach and Mechanical Diversity of Searcher Shoots in Climbing Plants',
+    titleKo: '기댈 곳을 찾는 덩굴줄기는 허공으로 얼마나 뻗을까',
+    author: 'Tom Hattermann, Laureline Petit-Bagnard, Christine Heinz, Patrick Heuret, Nick P. Rowe', when: '2022', level: 3,
+    journal: 'Frontiers in Forests and Global Change 5권, 836247', doi: '10.3389/ffgc.2022.836247',
+    about: '프랑스령 기아나와 프랑스 남부에서 덩굴 29종의 줄기 190개를 재서, 기댈 곳을 찾는 줄기가 받침 없이 얼마나 뻗는지 비교한 논문이에요.',
+    findings: [
+      '받침 없이 뻗은 길이는 10.5 cm에서 268 cm까지 다양했어요. 종의 절반쯤은 1 m를 넘지 못했어요.',
+      '멀리 뻗는 줄기일수록 밑동이 잘 휘지 않았어요.',
+      '어떤 덩굴은 기댈 곳을 찾아 뻗는 동안 잎을 펴지 않고 작은 채로 두었어요.'
+    ],
+    why: '덩굴줄기가 빈 곳을 얼마나 건너는지를 여러 종에서 직접 쟀어요. 덩굴을 본뜬 로봇을 만드는 유럽 연구 사업 ‘그로봇(GrowBot)’의 지원을 받은 연구라, 식물 연구가 로봇으로 이어지는 길을 보여 줘요.' },
+
+  {
+    id: 'shipworm-burrow-1928', type: '논문',
+    title: 'Natural history of shipworm, Teredo navalis, at Woods Hole, Massachusetts',
+    titleKo: '미국 우즈홀 바다에 사는 배좀벌레조개의 한살이',
+    author: 'B. H. Grave', when: '1928', level: 2,
+    journal: 'The Biological Bulletin 55권 4호, 260~282쪽', doi: '10.2307/1537080',
+    about: '미국 매사추세츠주 우즈홀 바닷가에서 배좀벌레조개가 언제 알을 낳고, 어떻게 나무에 들어가 자라는지 관찰한 논문이에요.',
+    findings: [
+      '굴은 파고 있는 앞쪽 끝만 빼고 늘 석회로 덮여 있었어요. 이 석회는 몸 겉면에서 나와요.',
+      '벽이 깨지면 가까운 곳의 몸 겉면에서 석회가 더 많이 나와 틈을 메웠어요.',
+      '저자는 바깥으로 난 구멍이 어린 조개가 들어간 자리뿐이고, 지름이 0.35 mm보다 작다고 적었어요. 2025년에 나온 다른 논문에서는 1.1 mm 가까운 구멍도 있었어요.'
+    ],
+    why: '굴의 벽이 갈아 낸 나무가 아니라 조개가 스스로 만든 석회라는 것을 또렷하게 적은 글이에요. 벽이 하는 일은 저자가 직접 시험한 것이 아니라, 그때까지 나온 설명을 소개한 거예요.'
+  },
+  {
+    id: 'shipworm-shell-2025', type: '논문',
+    title: 'Surface quantification of the wood-abrasive shell regions of the shipworm Teredo navalis indicates functional differentiation',
+    titleKo: '나무를 가는 배좀벌레조개 껍데기는 부분마다 하는 일이 다르다',
+    author: 'Tim Koddenberg', when: '2025', level: 3,
+    journal: 'Zoomorphology 144권, 25', doi: '10.1007/s00435-025-00712-8',
+    about: '배좀벌레조개 껍데기에서 나무를 가는 두 부분의 겉모습을 재어 비교한 논문이에요. 누구나 무료로 읽을 수 있어요.',
+    findings: [
+      '껍데기에서 나무를 가는 부분은 둘로 나뉘고, 톱니의 모양과 크기가 뚜렷이 달랐어요.',
+      '맨 앞부분은 톱니가 난 줄칼을 닮았어요.',
+      '그 뒤의 가운데 부분은 감자를 가는 강판 같은 연장처럼 일하는 것으로 보여요.'
+    ],
+    why: '약 백 년 전 연구자들이 눈으로 보고 설명한 ‘두 가지 연장’을 오늘날의 방법으로 재어 뒷받침했어요. 저자는 앞으로의 연구를 위해 먼저 살펴본 탐색 연구라고 밝혔어요.'
+  },
+  {
+    id: 'brunel-memoir-1862', type: '책',
+    title: 'Memoir of the Life of Sir Marc Isambard Brunel',
+    titleKo: '마크 이점바드 브루넬의 삶',
+    author: '리처드 비미시', when: '1862', level: 3,
+    url: 'https://archive.org/details/memoiroflifeofsi00beamuoft',
+    about: '템스 터널 공사에서 함께 일한 기술자 비미시가 브루넬의 삶을 적은 책이에요. 조선소에서 배좀벌레조개가 뚫은 나무를 본 이야기와, 실드로 땅을 파는 순서가 자세히 나와요. 인터넷 아카이브에서 영어로 무료로 읽을 수 있어요.'
+  },
+
+  { id: 'ladybird-wing-fold', type: '논문', title: 'Investigation of hindwing folding in ladybird beetles by artificial elytron transplantation and microcomputed tomography',
+    titleKo: '투명한 인공 딱지날개로 들여다본 무당벌레의 날개 접기',
+    author: 'Kazuya Saito, Shuhei Nomura, Shuhei Yamamoto, Ryuma Niiyama, Yoji Okabe', when: '2017', level: 2,
+    journal: 'PNAS 114권, 5624~5628쪽', doi: '10.1073/pnas.1620612114',
+    about: '칠성무당벌레의 딱지날개 일부를 투명한 인공 딱지날개로 바꿔 달고, 뒷날개를 접고 펴는 모습을 고속 카메라로 찍은 논문이에요. 접힌 날개의 생김새는 마이크로 CT로 보았어요.',
+    findings: [
+      '무당벌레는 딱지날개를 먼저 닫은 다음, 배를 여러 번 들썩여 뒷날개를 끌어 넣었어요. 날개는 2초 안에 Z 모양으로 접혔고, 날 때는 0.1초 안에 펴졌어요.',
+      '날개를 받치는 굵은 날개맥은 자른 면이 쇠 줄자의 띠처럼 오목하게 휘어 있었어요. 접히는 자리에 관절은 보이지 않았고, 날개맥은 그 자리에서 둥글게 구부러져 있었어요.',
+      '컴퓨터로 어림해 보니, 오목하게 휜 날개맥은 무게가 같은 납작한 날개맥보다 약 11배 빳빳했어요.'
+    ],
+    why: '딱지날개를 떼면 무당벌레가 날개를 접지 못하고, 그대로 두면 속이 보이지 않아요. 연구진은 자외선을 쬐면 굳는 투명한 재료로 딱지날개를 만들어 이 어려움을 풀었어요. 다만 접힌 날개맥이 제 모양으로 돌아가며 날개를 빨리 펴 준다는 부분은 날개맥의 모양에서 나온 해석이에요.' },
+
+  { id: 'ladybird-origami', type: '논문', title: 'Ladybird beetle–inspired compliant origami',
+    titleKo: '무당벌레를 본떠, 휘었다가 저절로 펴지는 종이접기 구조',
+    author: 'Sang-Min Baek, Sojung Yim, Soo-Hwan Chae, Dae-Young Lee, Kyu-Jin Cho', when: '2020', level: 3,
+    journal: 'Science Robotics 5권, eaaz6262', doi: '10.1126/scirobotics.aaz6262',
+    about: '무당벌레 날개맥의 오목하게 휜 모양을 종이접기처럼 접히는 플라스틱 판에 옮겨, 저절로 펴지고 스스로 버티는 접이식 구조를 만든 서울대학교 연구 팀의 논문이에요.',
+    findings: [
+      '판의 조각을 오목하게 휘어 놓자, 접을 때 접는 선 가까이가 납작해지며 에너지를 담았어요. 놓으면 약 0.12초 만에 펴졌어요.',
+      '펴진 구조는 자기 무게의 약 150배까지 버텼어요.',
+      '이 구조로 만든 폭 66 cm 글라이더 날개는 편 넓이의 8분의 1로 접혔고, 0.5초 안에 펴졌어요.'
+    ],
+    why: '날개를 펴는 힘을 모터가 아니라 휜 판의 모양에서 얻을 수 있다는 것을 보여 줬어요. 다만 날개를 접을 때는 모터가 줄을 감아야 하고, 펴는 때는 사람이 무선으로 정했어요.' },
+
+  { id: 'beetle-passive-wing', type: '논문', title: 'Passive wing deployment and retraction in beetles and flapping microrobots',
+    titleKo: '근육으로 펴지 않아도 펴지는 딱정벌레와 날갯짓 로봇의 날개',
+    author: 'Hoang-Vu Phan, Hoon Cheol Park, Dario Floreano', when: '2024', level: 2,
+    journal: 'Nature 632권, 1067~1072쪽', doi: '10.1038/s41586-024-07755-9',
+    about: '장수풍뎅이가 뒷날개를 펴고 접는 모습을 고속 카메라로 찍고, 날갯짓으로 날개를 펴고 고무줄 같은 줄로 접는 18 g짜리 로봇을 만든 논문이에요.',
+    findings: [
+      '딱지날개가 열리자 뒷날개가 용수철처럼 조금 튀어나왔어요. 날갯짓을 시작하자 날개가 저절로 올라와 끝까지 펴졌어요.',
+      '떼어 낸 뒷날개를 날갯짓 기계에 붙여도, 첫 날갯짓에 저절로 올라왔어요.',
+      '접을 때는 딱지날개가 뒷날개를 밀어 넣었어요. 딱지날개가 없는 쪽의 뒷날개는 접히지 않았어요.'
+    ],
+    why: '딱정벌레가 가슴 근육으로 날개를 편다는 오랜 설명을 실험으로 다시 따져 보았어요. 다만 장수풍뎅이 한 종으로 한 실험이라, 다른 곤충도 그런지는 앞으로 살펴야 해요.' },
+
+  {
+    id: 'cat-visual-cortex',
+    type: '논문',
+    title: 'Receptive fields, binocular interaction and functional architecture in the cat\'s visual cortex',
+    titleKo: '고양이 시각 피질의 세포가 맡는 자리, 두 눈의 협력, 세포들의 배치',
+    author: 'David H. Hubel, Torsten N. Wiesel',
+    when: '1962',
+    level: 3,
+    journal: 'The Journal of Physiology 160권, 106~154쪽',
+    doi: '10.1113/jphysiol.1962.sp006837',
+    about: '마취한 고양이 40마리의 시각 피질에서 세포 하나하나가 눈앞의 어느 자리, 어떤 모양에 반응하는지 살핀 논문이에요.',
+    findings: [
+      '세포들은 둥근 점보다 가늘고 긴 빛, 밝기가 바뀌는 가장자리, 어두운 막대에 잘 반응했어요. 좋아하는 방향은 세포마다 달랐어요.',
+      '303개 세포 가운데 233개는 선의 방향과 자리가 모두 맞아야 잘 반응하는 단순 세포였어요. 복합 세포는 방향만 맞으면 제 창 안 어디에서든 반응했어요.',
+      '두 사람은 방향이 같은 단순 세포 여럿이 복합 세포 하나로 이어진다고 짐작했어요. 이 연결은 짐작일 뿐이니, 글자 그대로 받아들이지 말라고 적었어요.'
+    ],
+    why: '뇌는 눈에 맺힌 모습을 통째로 옮겨 받지 않고, 짧은 선부터 차례로 살핀다는 것을 보여 줬어요. 두 사람은 시각 연구로 1981년 노벨 생리의학상을 받았고, 이 생각은 사진을 알아보는 신경망으로 이어졌어요.'
+  },
+  {
+    id: 'neocognitron',
+    type: '논문',
+    title: 'Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position',
+    titleKo: '네오코그니트론: 자리를 옮겨도 모양을 알아보는 신경망',
+    author: 'Kunihiko Fukushima',
+    when: '1980',
+    level: 3,
+    journal: 'Biological Cybernetics 36권, 193~202쪽',
+    doi: '10.1007/bf00344251',
+    about: '고양이 뇌에서 찾은 단순 세포와 복합 세포의 구조를 본떠, 컴퓨터 안에 만든 신경망을 자세히 설명한 논문이에요.',
+    findings: [
+      '작은 특징을 찾는 층과, 자리가 조금 달라도 같은 것으로 치는 층을 번갈아 쌓았어요. 앞의 것은 단순 세포를, 뒤의 것은 복합 세포를 닮았어요.',
+      '0부터 4까지 숫자 다섯 개를 20번씩 보여 주자, 정답을 알려 주지 않아도 숫자를 구별하게 됐어요. 자리를 옮기거나 조금 일그러뜨린 숫자도 알아봤어요.',
+      '후쿠시마는 허블과 비셀이 생각한 차례가 실제 뇌와 꼭 맞지는 않는다고 함께 적었어요.'
+    ],
+    why: '뇌 연구에서 나온 생각이 컴퓨터 프로그램으로 옮겨 간 순간을 보여 줘요. 뒤에 나온 합성곱 신경망은 여기에 뿌리를 두고 있어요.'
+  },
+  {
+    id: 'deep-learning-review',
+    type: '논문',
+    title: 'Deep learning',
+    titleKo: '딥러닝: 여러 층으로 배우는 기계',
+    author: 'Yann LeCun, Yoshua Bengio, Geoffrey Hinton',
+    when: '2015',
+    level: 2,
+    journal: 'Nature 521권, 436~444쪽',
+    doi: '10.1038/nature14539',
+    about: '사진과 말소리를 알아보는 여러 층 신경망이 어떻게 일하고 어디에서 왔는지, 만든 사람들이 정리한 글이에요.',
+    findings: [
+      '사진을 보는 신경망의 첫 층은 어느 방향의 가장자리가 어디에 있는지를, 다음 층은 가장자리들이 모인 작은 모양을, 더 뒤의 층은 물건의 부분을 찾아요.',
+      '합성곱 층과 모으는 층은 단순 세포와 복합 세포에서 바로 영감을 받았다고 적었어요.',
+      '어떤 특징을 볼지는 사람이 정해 주지 않아요. 프로그램이 스스로 배우는데, 대개 사람이 정답을 붙여 준 자료로 배워요.'
+    ],
+    why: '뇌에서 빌린 것과 컴퓨터가 따로 배우는 것을 함께 알 수 있어요. ‘뇌를 그대로 베꼈다’는 말이 왜 지나친지 만든 사람들의 글로 확인할 수 있어요.'
+  },
+
+  {
+    id: 'tardigrade-cahs-gel',
+    type: '논문',
+    title: 'Stress-dependent cell stiffening by tardigrade tolerance proteins that reversibly form a filamentous network and gel',
+    titleKo: '물이 줄면 그물과 젤이 되었다가 다시 풀리는 물곰의 단백질',
+    author: 'Akihiro Tanaka 외 14명',
+    when: '2022',
+    level: 3,
+    journal: 'PLOS Biology 20권, e3001780',
+    doi: '10.1371/journal.pbio.3001780',
+    about: '물곰(Ramazzottius varieornatus)의 단백질을 사람 세포와 초파리 세포, 시험관에서 살핀 논문이에요. 물을 빼앗기는 것과 비슷한 상황을 만들어 단백질이 어떻게 모이는지 봤어요.',
+    findings: [
+      'CAHS라는 단백질은 평소에 흩어져 있다가, 세포에서 물이 빠져나가면 실처럼 이어져 그물이 됐어요. 원래대로 돌려놓자 몇 분 만에 다시 흩어졌어요.',
+      '이 단백질만 녹인 물에 단백질에서 물을 떼어 내는 약품을 넣자 [[젤]]로 굳었어요. 공기 중에 두자 몇 분 만에 풀렸는데, 약품이 날아갔기 때문으로 보여요.',
+      '이 단백질을 만드는 초파리 세포는 물을 빼앗길 때 더 단단했고, 덜 쪼그라들었고, 더 많이 살아남았어요.'
+    ],
+    why: '그물이 생겼다 풀렸다 하는 모습을 눈으로 보여 줬어요. 다만 물곰의 몸속이 아니라 다른 동물의 세포와 시험관에서 본 결과예요.'
+  },
+  {
+    id: 'tardigrade-tun-muscle',
+    type: '논문',
+    title: 'Desiccation Tolerance in the Tardigrade Richtersius coronifer Relies on Muscle Mediated Structural Reorganization',
+    titleKo: '물곰은 근육을 써서 몸을 움츠려야 마름을 견딘다',
+    author: 'Kenneth Agerlin Halberg, Aslak Jørgensen, Nadja Møbjerg',
+    when: '2013',
+    level: 2,
+    journal: 'PLOS ONE 8권, e85091',
+    doi: '10.1371/journal.pone.0085091',
+    about: '스웨덴의 이끼에서 모은 물곰이 마르며 통 모양이 되는 과정을 재고, 그 일에 힘이 드는지 시험한 논문이에요. 논문에는 Richtersius coronifer로 적혀 있지만, 2025년에 새 종 Richtersius ingemari로 나뉘었어요.',
+    findings: [
+      '마르면서 몸의 부피가 평균 87% 줄었어요.',
+      '에너지를 만드는 일을 약품으로 막으면 통 모양이 되지 못하고 납작하게 찌그러졌어요. 물을 부어도 살아난 것은 평균 2~4%뿐이었어요. 약품을 쓰지 않은 물곰은 97%가 살아났어요.',
+      '근육이 움직이지 못하게 하는 약품을 가장 많이 쓰고 말리자 한 마리도 살아나지 못했어요. 다만 이만큼이면 말리지 않은 물곰도 26%만 살아남았어요.'
+    ],
+    why: '마른다는 것은 그냥 당하는 일이 아니라, 살아 있는 동안 힘을 써서 해내는 일이라는 것을 보여 줬어요.'
+  },
+  {
+    id: 'tardigrade-120-years',
+    type: '논문',
+    title: 'Facts and fiction about long-term survival in tardigrades',
+    titleKo: '물곰이 오래 산다는 이야기, 어디까지 사실일까',
+    author: 'K. Ingemar Jönsson, Roberto Bertolani',
+    when: '2001',
+    level: 1,
+    journal: 'Journal of Zoology 255권, 121~123쪽',
+    doi: '10.1017/S0952836901001169',
+    about: '‘120년 된 이끼에서 물곰이 되살아났다’는 이야기가 어디서 왔는지 찾아간 세 쪽짜리 글이에요.',
+    findings: [
+      '이야기의 뿌리는 1948년에 이탈리아어로 발표된 논문 한 편이었어요.',
+      '원문에는 물에 적신 지 12일 뒤 한 마리가 아주 조금 떨었고, 그 뒤로는 움직임이 없었다고 적혀 있었어요.',
+      '두 연구자는 물곰이 백 년 넘게 버틴다는 증거는 없다고 했어요.'
+    ],
+    why: '널리 퍼진 이야기도 처음 쓴 글을 찾아 읽으면 다를 수 있어요. 짧고 재미있게 그 방법을 보여 주는 글이에요.'
+  },
+
+  { id: 'antifreeze-adsorption', type: '논문',
+    title: 'Adsorption inhibition as a mechanism of freezing resistance in polar fishes',
+    titleKo: '극지방 물고기가 얼지 않는 방법: 얼음에 달라붙어 자라지 못하게 막기',
+    author: 'James A. Raymond, Arthur L. DeVries', when: '1977', level: 3,
+    journal: 'PNAS 74권 6호, 2589~2593쪽', doi: '10.1073/pnas.74.6.2589',
+    about: '극지방 물고기의 핏속 단백질이 얼음 겉에 달라붙어 얼음이 자라는 것을 막는다는 설명을 내놓은 논문이에요.',
+    findings: [
+      '이 단백질은 얼음이 자라기 시작하는 온도를 낮추지만, 얼음이 녹는 온도는 거의 낮추지 않았어요. 물에 녹은 양으로 일하는 소금과 다른 점이에요.',
+      '단백질은 얼음 겉에 달라붙었어요. 연구진은 단백질 사이로 자라려는 얼음이 볼록하게 휘어서 더 자라기 어려워진다는 모형을 내놓았어요.',
+      '이런 단백질을 지닌 물고기는 주로 얼음이 많은 얕은 물에 살아요. 얼음이 없는 깊은 물에는 이 단백질이 없는 극지방 물고기도 있어요.'
+    ],
+    why: '얼지 않는 비밀이 ‘얼마나 많이 녹아 있느냐’가 아니라 ‘얼음에 달라붙느냐’에 있다는 생각을 보여 줬어요.' },
+
+  { id: 'antarctic-fish-ice', type: '논문',
+    title: 'Antifreeze protein-induced superheating of ice inside Antarctic notothenioid fishes inhibits melting during summer warming',
+    titleKo: '여름에도 잘 녹지 않는 남극 물고기 몸속의 얼음',
+    author: 'Paul A. Cziko, Arthur L. DeVries, Clive W. Evans, Chi-Hing Christina Cheng', when: '2014', level: 3,
+    journal: 'PNAS 111권 40호, 14583~14588쪽', doi: '10.1073/pnas.1410256111',
+    about: '남극 물고기의 몸속 얼음이 여름에 저절로 녹아 없어지는지, 물고기 실험과 10년 넘게 잰 바닷물 온도로 살핀 논문이에요.',
+    findings: [
+      '단백질이 달라붙은 얼음은 원래 녹아야 할 온도보다 따뜻해져도 잘 녹지 않았어요. 트레마토무스 베르나키 한 마리는 그보다 1 °C 넘게 따뜻한 물에서 하루를 지낸 뒤에도 몸속에 얼음이 남아 있었어요.',
+      '1999년부터 2012년까지 맥머도만의 한 곳(깊이 25~40 m)에서 잰 바닷물은 영하 1.96 °C에서 영하 0.10 °C 사이였어요. 여름에도 몸속 얼음을 확실히 없앨 만큼 따뜻해지지 않았어요.',
+      '여름인 1월, 얼음이 원래 녹아야 할 온도보다 따뜻해진 바다에서 잡은 물고기도 열에 아홉쯤은 몸속에 얼음이 있었어요.'
+    ],
+    why: '목숨을 지켜 주는 단백질 때문에 뜻밖의 일도 생긴다는 것을 보여 줬어요. 평생 쌓일지도 모르는 얼음이 몸에 해로운지는 아직 밝혀지지 않았어요.' },
+
+  { id: 'antifreeze-polypeptide', type: '논문',
+    title: 'An Ultrapotent, Ultraeconomical, Antifreeze Polypeptide',
+    titleKo: '적은 양으로 얼음이 커지는 것을 막는, 아미노산 두 가지로 만든 값싼 분자',
+    author: 'Thomas J. McPartlon, Charles T. Osborne, Ke Wang, Rachel E. Detwiler, Konrad Meister, Jessica R. Kramer', when: '2025', level: 3,
+    journal: 'Advanced Materials 38권 4호, e20504', doi: '10.1002/adma.202420504',
+    about: '극지방 물고기의 단백질을 본떠, 아미노산 두 가지만 이어 붙인 분자로 얼음 알갱이가 커지는 것을 막은 논문이에요.',
+    findings: [
+      '알라닌과 글루탐산이라는 두 아미노산만 이어 붙였는데, 사슬이 나선 모양으로 꼬여 북대서양 가자미의 단백질과 닮은 모양이 됐어요.',
+      '소금물 1 mL에 이 분자를 0.1 mg 넣자, 얼음을 40분 동안 자라게 해도 알갱이가 작게 남았어요. 넣지 않은 쪽은 크게 자랐어요.',
+      '파는 아이스크림을 녹여 이 분자를 넣고 다시 얼린 실험에서도 얼음 알갱이가 커지는 것을 막았어요. 실험실에서 기른 사람 세포에 독이 되지도 않았어요.'
+    ],
+    why: '물고기의 단백질을 그대로 쓰지 않고, 얼음 알갱이가 커지지 않게 하는 데 필요한 부분만 골라 흉내 낼 수 있다는 것을 보여 줬어요. 어는 온도를 낮추는 일까지 흉내 낸 것은 아니에요.' },
+
+  { id: 'volta-pile-letter', type: '논문',
+    title: 'On the Electricity Excited by the Mere Contact of Conducting Substances of Different Kinds. In a Letter from Mr. Alexander Volta, F. R. S. Professor of Natural Philosophy in the University of Pavia, to the Rt. Hon. Sir Joseph Banks, Bart. K. B. P. R. S.',
+    titleKo: '전기가 통하는 서로 다른 물질이 닿기만 해도 생기는 전기에 대하여',
+    author: 'Alessandro Volta', when: '1800', level: 3,
+    journal: 'Philosophical Transactions of the Royal Society of London 90권, 403~431쪽', doi: '10.1098/rstl.1800.0018',
+    about: '볼타가 1800년 3월 20일 영국 왕립학회 회장 조지프 뱅크스에게 쓴 편지예요. 프랑스어로 쓰였고, 같은 해 영어로 옮긴 글도 나왔어요.',
+    findings: [
+      '두 가지 금속 원반을 짝짓고, 짝 사이에 소금물에 적신 두꺼운 종이나 가죽을 끼워 기둥처럼 쌓는 방법을 그림과 함께 설명해요.',
+      '볼타는 스무 짝쯤 쌓은 기둥이, 힘이 다 빠진 전기가오리처럼 약한 충격을 되풀이해 줬다고 적었어요. 짝을 더 쌓을수록 충격이 세졌다고 해요.',
+      '이 장치가 전기가오리의 전기 기관과 바탕이 같고 모양도 닮았다며 “인공 전기 기관”이라는 이름을 붙였어요.'
+    ],
+    why: '볼타가 무엇을 본떴는지 그의 말로 확인할 수 있는 글이에요. 제목처럼 서로 다른 금속이 닿으면 아주 약한 전기가 생기기는 해요. 하지만 볼타의 생각과 달리, 전지에서 계속 흐르는 전기는 금속과 소금물 사이의 화학 반응에서 나와요.' },
+
+  { id: 'torpedo-organ-generator', type: '논문',
+    title: 'An electric generator using living Torpedo electric organs controlled by fluid pressure-based alternative nervous systems',
+    titleKo: '살아 있는 전기가오리의 전기 기관을 이용한 발전기',
+    author: 'Yo Tanaka, Shun-ichi Funano, Yohei Nishizawa, Norihiro Kamamichi, Masahiro Nishinaka, Takehiko Kitamori', when: '2016', level: 3,
+    journal: 'Scientific Reports 6권, 25899', doi: '10.1038/srep25899',
+    about: '일본에서 갓 잡은 전기가오리(Narke japonica)의 전기를 재고, 떼어 낸 전기 기관에 신경 대신 약물을 넣어 전기를 내게 한 논문이에요.',
+    findings: [
+      '연구진이 갓 잡은 가오리의 머리를 누르자 짧은 전기가 몇 분 동안 되풀이해 나왔어요. 가장 셀 때 약 19 V, 약 8 A였어요. 따라 하면 안 되는 실험이에요.',
+      '전기가오리의 기관은 세포를 1,000층쯤 쌓은 기둥이 500~1,000개 모인 것이라고 설명해요. 세포가 먹이에서 얻은 에너지로 이온을 옮겨 전기를 만들어요.',
+      '떼어 낸 기관에 신경이 쓰는 물질인 아세틸콜린을 넣자 전기가 나왔어요. 하루 보관한 뒤에도 약해지기는 했지만 전기가 나왔어요.'
+    ],
+    why: '우리나라 바다에도 사는 전기가오리의 전압을 직접 잰 논문이에요. 살아 있는 동물에게서 기관을 떼어 내는 실험이라, 동물 없이 같은 일을 하는 젤 전지 연구가 왜 필요한지도 생각하게 해요.' },
+
+  { id: 'torpedo-paper-gel', type: '논문',
+    title: 'Powering Electronic Devices from Salt Gradients in AA-Battery-Sized Stacks of Hydrogel-Infused Paper',
+    titleKo: '젤이 스며든 종이를 건전지 크기로 쌓아, 소금기 차이로 전자 기기 켜기',
+    author: 'Anirvan Guha 외 6명', when: '2021', level: 3,
+    journal: 'Advanced Materials 33권 31호, 2101757', doi: '10.1002/adma.202101757',
+    about: '전기가오리의 얇고 넓은 세포를 본떠, 소금기가 다른 젤이 스며든 종이를 쌓아 전지를 만든 논문이에요.',
+    findings: [
+      '얇은 종이에 젤이 스며들게 해서 쌓고 소금도 더 잘 녹는 종류로 바꾸자, 같은 넓이에서 내는 힘이 전기뱀장어를 본뜬 먼젓번 젤 전지의 67배가 됐어요.',
+      '여덟 층을 쌓으면 빨간 LED만 희미하게 켜졌어요. 열여섯 층을 쌓으면 빨강, 노랑, 초록 LED가 모두 켜졌고, 작은 컴퓨터 칩도 움직였어요.',
+      '젤이 맞닿으면 소금기가 섞이며 곧 힘을 잃어요. LED의 밝기는 5분 안에 90%가 줄었어요.'
+    ],
+    why: '전기뱀장어가 아니라 전기가오리를 본보기로 고른 까닭을 알려 줘요. 전자 기기를 켜려면 높은 전압만으로는 모자라고, 전류도 커야 하기 때문이에요.' },
+
+  {
+    id: 'leaf-photosynthesis', type: '논문',
+    title: 'Photosynthesis',
+    titleKo: '광합성을 처음부터 끝까지 풀어 쓴 글',
+    author: 'Matthew P. Johnson', when: '2016', level: 2,
+    journal: 'Essays in Biochemistry 60권, 255~273쪽',
+    doi: '10.1042/EBC20160016',
+    about: '학교 수업용 책자를 새로 고쳐 쓴 해설 논문이에요. 빛을 받는 첫 순간부터 당을 만드는 끝까지, 광합성을 차례대로 따라가요.',
+    findings: [
+      '빛을 받은 엽록소의 전자가 들떠 있는 시간은 10억분의 몇 초예요. 그사이에 넘겨지지 못하면 빛이나 열을 내고 제자리로 돌아가요.',
+      '색소 수백 개가 안테나처럼 빛을 받아, 그 에너지를 한 쌍의 엽록소로 보내요. 이 엽록소가 전자를 옆 분자에게 넘겨요.',
+      '전자를 내준 빈자리는 물에서 온 전자가 채워요. 산소는 이때 남는 거예요.'
+    ],
+    why: '‘전자를 얼른 넘긴다’는 이야기가 광합성 전체에서 어디쯤인지 보여 줘요. 누구나 무료로 읽을 수 있어요.'
+  },
+  {
+    id: 'leaf-vs-solar-cell', type: '논문',
+    title: 'Comparing Photosynthetic and Photovoltaic Efficiencies and Recognizing the Potential for Improvement',
+    titleKo: '광합성과 태양전지의 효율을 견주고, 더 나아질 길을 찾다',
+    author: 'Robert E. Blankenship 외 17명', when: '2011', level: 3,
+    journal: 'Science 332권, 805~809쪽',
+    doi: '10.1126/science.1200165',
+    about: '식물과 태양전지 가운데 어느 쪽이 햇빛을 더 잘 연료에 담는지, 과학자 18명이 같은 잣대로 견준 논문이에요.',
+    findings: [
+      '태양전지의 전기로 물을 쪼개 수소를 얻으면, 햇빛의 10~11%쯤을 수소에 담을 수 있다고 계산했어요.',
+      '농작물이 한 해 동안 몸에 담는 에너지는 보통 받은 햇빛의 1%를 넘지 않았어요. 한창 자랄 때는 3.5~4.3%까지 올라갔어요.',
+      '햇빛이 아주 셀 때 잎은 빨아들인 에너지의 80%까지 버려야 해요. 그러지 않으면 크게 상할 수 있어요.'
+    ],
+    why: '‘잎이 태양전지보다 낫다’는 말이 왜 헷갈리는지 풀어 줘요. 무엇을 얼마 동안 견주느냐에 따라 답이 달라져요.'
+  },
+  {
+    id: 'dye-cell-review', type: '논문',
+    title: 'Dye-sensitized solar cells strike back',
+    titleKo: '색소 태양전지의 반격',
+    author: 'Ana Belén Muñoz-García 외 10명', when: '2021', level: 3,
+    journal: 'Chemical Society Reviews 50권, 12450~12550쪽',
+    doi: '10.1039/d0cs01336f',
+    about: '색소 태양전지가 서른 돌을 맞은 해에, 지난 10년쯤의 연구를 정리한 긴 해설 논문이에요. 원리와 재료부터 연료를 만드는 전지, 회사들의 제품, 실제 건물에 단 모습까지 다뤄요.',
+    findings: [
+      '염료가 빛을 받으면, 전자는 1조분의 1초쯤이나 그보다 더 짧은 사이에 이산화타이타늄으로 넘어가요.',
+      '알갱이 하나는 20~30 [[nm]]예요. 이런 알갱이를 쌓으면, 알갱이 겉을 모두 더한 넓이가 바닥 넓이의 수백 배가 되기도 해요. 그래서 염료를 많이 붙일 수 있어요.',
+      '스위스텍 컨벤션 센터의 벽을 눈으로 살펴보니, 전해질이 새는 등 상한 전지가 많았어요.'
+    ],
+    why: '좋은 점만이 아니라 실제 건물에서 상한 모습과 그만둔 회사들까지 적었어요. 요즘 이 전지가 왜 작은 기기와 실내의 약한 빛에서 쓰임을 찾는지도 알 수 있어요.'
+  },
+
+  {
+    id: 'moth-eye-nipple-array',
+    type: '논문',
+    title: 'Light on the moth-eye corneal nipple array of butterflies',
+    titleKo: '나비 눈을 덮은 작은 돌기와 빛',
+    author: 'D. G. Stavenga, S. Foletti, G. Palasantzas, K. Arikawa',
+    when: '2006',
+    level: 3,
+    journal: 'Proceedings of the Royal Society B 273권, 661~667쪽',
+    doi: '10.1098/rspb.2005.3369',
+    about: '낮에 나는 나비 19종의 눈을 전자현미경으로 살피고, 겉면의 작은 돌기가 빛을 얼마나 덜 튕기게 하는지 계산한 논문이에요.',
+    findings: [
+      '돌기는 약 180~240 nm마다 하나씩 서 있었고, 종마다 비슷했어요. 하지만 높이는 0에서 230 nm까지 크게 달랐어요. 호랑나빗과의 눈에는 돌기가 거의 없었어요.',
+      '높이 50~250 nm인 돌기를 계산해 보니, 돌기가 높을수록 튕기는 빛이 대체로 줄었어요. 돌기의 자세한 모양은 덜 중요했어요.',
+      '돌기가 있어도 눈에 들어오는 빛은 96%에서 99% 남짓으로 조금 늘 뿐이에요. 연구진은 번들거림을 줄이는 것이 가장 그럴듯한 쓸모라고 보았어요. 다만 천적 눈에 덜 띈다는 직접 증거는 아직 없다고 적었어요.'
+    ],
+    why: '‘어두운 밤에 빛을 더 받으려는 눈’이라는 오래된 설명을 숫자로 다시 따졌어요. 돌기가 빛을 덜 튕기게 하는 까닭도 자세히 풀어요. 돌기가 빛의 물결보다 촘촘해서, 빛에게는 공기에서 눈으로 서서히 바뀌는 것과 같다는 설명이에요.'
+  },
+  {
+    id: 'moth-eye-function',
+    type: '논문',
+    title: 'Optical Modelling and Phylogenetic Analysis Provide Clues to the Likely Function of Corneal Nipple Arrays in Butterflies and Moths',
+    titleKo: '빛 계산과 친척 관계로 찾아본, 나방과 나비 눈 돌기의 쓸모',
+    author: 'Adrian Spalding, Katie Shanks, Jon Bennie, Ursula Potter, Richard ffrench-Constant',
+    when: '2019',
+    level: 3,
+    journal: 'Insects 10권, 262',
+    doi: '10.3390/insects10090262',
+    about: '나방과 나비 스무 종 남짓의 눈을 전자현미경으로 찍어 돌기 높이를 재고, 친척 관계와 밤낮 생활에 견주어 본 논문이에요. 빛이 얼마나 튕기는지는 컴퓨터로 계산했어요.',
+    findings: [
+      '밤에 나는 어리사과독나방의 눈에는 돌기가 없었고, 낮에 나는 호주의 나방 알키데스 조디아카(Alcides zodiaca)는 돌기가 길었어요.',
+      '친척 관계까지 따지면, 밤낮 생활과 돌기 높이 사이에 뚜렷한 관계가 없었어요. 살핀 종의 수가 적은 탓일 수도 있다고 해요. 다만 밤에 나는 종은 돌기 꼭대기가 더 넓었어요.',
+      '돌기는 나방과 나비의 오랜 역사에서 여러 번 생기고 사라졌어요.'
+    ],
+    why: '돌기가 왜 생겼는지는 아직 밝혀지지 않았다는 것을 보여 줘요. 빛을 더 받는다, 번들거림을 줄인다, 먼지가 덜 붙는다, 젖어도 잘 보인다는 여러 설명이 있어요. 이 논문은 빛이 덜 튕기는 것이 돌기가 길어지며 덤으로 생긴 일일 수 있다고 보았어요.'
+  },
+  {
+    id: 'moth-eye-solar-film',
+    type: '논문',
+    title: 'Moth-eye Structured Polydimethylsiloxane Films for High-Efficiency Perovskite Solar Cells',
+    titleKo: '태양전지가 빛을 더 받게 돕는 나방 눈 무늬 필름',
+    author: 'Min-cheol Kim, Segeun Jang, Jiwoo Choi, Seong Min Kang, Mansoo Choi',
+    when: '2019',
+    level: 3,
+    journal: 'Nano-Micro Letters 11권, 53',
+    doi: '10.1007/s40820-019-0284-y',
+    about: '서울대학교와 한밭대학교, 충남대학교 연구진이 나방 눈에서 배운 무늬를 투명한 필름에 찍어 태양전지에 붙여 본 논문이에요.',
+    findings: [
+      '크기 300 nm인 오목한 무늬를 붙이자, 앞 유리에서 튕기는 빛이 약 7.9%에서 4.3%로 줄었어요.',
+      '가장 좋은 전지는 빛을 전기로 바꾸는 비율이 19.66%에서 20.93%로 올랐어요.',
+      '무늬를 1,000 nm로 키우자 필름이 무지갯빛을 띠었어요. 빛이 여러 방향으로 갈라졌기 때문이에요.'
+    ],
+    why: '같은 모양이라도 크기가 달라지면 하는 일이 달라진다는 것을 보여 줘요. 돌기를 그대로 찍지 않고 오목하게 뒤집은 무늬도 튕기는 빛을 줄였어요.'
+  },
+
+  {
+    id: 'lobster-mirror-crystals',
+    type: '논문',
+    title: 'Optically functional isoxanthopterin crystals in the mirrored eyes of decapod crustaceans',
+    titleKo: '새우와 가재의 거울 눈 속, 빛을 튕기는 작은 결정',
+    author: 'Benjamin A. Palmer 외 11명',
+    when: '2018',
+    level: 3,
+    journal: 'PNAS 115권, 2299~2304쪽',
+    doi: '10.1073/pnas.1722531115',
+    about: '새우와 가재의 눈 속 거울이 무엇으로 되어 있는지, 살아 있을 때와 가까운 상태로 들여다본 논문이에요.',
+    findings: [
+      '네모난 대롱을 둘러싼 거울은 얇은 판 모양의 아주 작은 결정이 서너 겹 성기게 쌓인 층이었어요.',
+      '결정의 재료는 아이소잔토프테린이라는 물질이었어요. 계산해 보니 빛을 아주 크게 꺾었어요. 이런 물질은 빛도 잘 튕겨서 거울로 알맞아요.',
+      '빛을 느끼는 층 아래에도 같은 물질로 된 속이 빈 알갱이 층이 있어서, 흩어진 빛을 다시 돌려보냈어요.'
+    ],
+    why: '거울 눈의 모양뿐 아니라 재료까지 밝혀서, 동물이 물속에서 어떻게 거울을 짓는지 배울 실마리를 줬어요.'
+  },
+  {
+    id: 'lobster-eye-xray',
+    type: '논문',
+    title: 'Lobster eyes as X-ray telescopes',
+    titleKo: '엑스선 망원경으로 쓰는 바닷가재의 눈',
+    author: 'J. R. P. Angel',
+    when: '1979',
+    level: 3,
+    journal: 'The Astrophysical Journal 233권, 364~373쪽',
+    doi: '10.1086/157397',
+    about: '새우와 바닷가재의 눈을 본뜬 엑스선 망원경을 제안하고, 얼마나 잘 볼 수 있을지 계산한 논문이에요.',
+    findings: [
+      '네모난 대롱을 공 모양으로 늘어놓으면, 이웃한 두 벽에서 한 번씩 튕긴 빛이 반지름이 절반인 둥근 면에 모인다고 풀어 썼어요.',
+      '정면이 따로 없어서, 대롱으로 공을 더 많이 덮을수록 볼 수 있는 하늘이 넓어진다고 했어요. 대롱을 아주 작게 만들 수 있으면 이론으로는 아주 또렷하게 볼 수 있다고 계산했어요.',
+      '유리 네모 대롱 하나로 만든 모형으로, 두 불빛이 저마다 십자 줄이 있는 점으로 모이는 모습을 사진으로 보여 줬어요.'
+    ],
+    why: '밝혀진 지 몇 해 되지 않은 동물 눈의 원리를 하늘을 보는 기계로 옮겼어요. 이 논문은 지금의 ‘바닷가재 눈’ 망원경들의 출발점으로 꼽혀요.'
+  },
+  {
+    id: 'lexi-telescope',
+    type: '논문',
+    title: 'The Lunar Environment Heliophysics X-ray Imager (LEXI) Mission',
+    titleKo: '달에서 지구 둘레를 보는 엑스선 카메라, 렉시',
+    author: 'B. M. Walsh 외 25명',
+    when: '2024',
+    level: 3,
+    journal: 'Space Science Reviews 220권, 37',
+    doi: '10.1007/s11214-024-01063-4',
+    about: '달에 보낼 엑스선 카메라 렉시를 어떻게 만들고 시험했는지 적은 논문이에요. 달에 가기 전에 나왔고, 누구나 전체를 읽을 수 있어요.',
+    findings: [
+      '한 변이 4 cm인 유리판 아홉 장을 공의 한 부분처럼 붙였어요. 유리판에는 네모 구멍이 빼곡해요. 구멍의 너비는 20 µm이고, 길이는 그 50배예요.',
+      '한 변이 9.1도인 네모난 하늘을 한꺼번에 봐요. 시험에서 한 점은 0.2도쯤, 곧 보름달 너비의 5분의 2쯤으로 번져 보였어요.',
+      '두 벽에서 튕긴 빛은 가운데 점을, 한 벽에서만 튕긴 빛은 십자 모양의 팔을 만들었어요.'
+    ],
+    why: '바닷가재 눈의 원리로 만든 기계의 치수와 한계를 숫자로 볼 수 있어요. 한 점이 얼마나 번져 보이는지도 그대로 적었어요.'
+  }
 ];

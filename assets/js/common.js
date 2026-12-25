@@ -20,15 +20,18 @@
   };
 
   var tipSeq = 0;
-  // 숫자와 단위 사이(예: 5 cm, 1 m², 2 t)는 줄이 바뀌어도 떨어지지 않게 붙여요
-  var UNIT_GAP = /(\d) (?=(?:m²|m³|cm|mm|µm|nm|km|kg|mg|mL|MHz|kHz|Hz|dB|°C|kWh|kPa|MPa|GPa|Pa|mV|kV|V|mW|kW|W|N|m|g|L|t)(?![A-Za-z]))/g;
+  // 숫자와 단위 사이(예: 5 cm, 1 m², 20 [[µm]])는 줄이 바뀌어도 떨어지지 않게 붙여요
+  var UNIT_GAP = /(\d) (?=(?:\[\[)?(?:J\/m²|m²|m³|mbar|cm|mm|µm|nm|km|kg|mg|mL|MHz|kHz|Hz|dB|°C|kWh|kPa|MPa|GPa|Pa|µN|mV|kV|V|mW|kW|W|N|A|m|g|L|t)(?![A-Za-z]))/g;
+  // 닫는 괄호나 따옴표 뒤의 '는', '이에요' 같은 말이 다음 줄 첫머리로 혼자 떨어지지 않게, 보이지 않는 이음 글자(U+2060)를 넣어요
+  var CLOSE_GAP = /([)’”』」])(?=[가-힣])/g;
+  function glue(html) { return html.replace(UNIT_GAP, '$1\u00a0').replace(CLOSE_GAP, '$1\u2060'); }
   N.rich = function (text) {
-    return N.esc(text).replace(UNIT_GAP, '$1 ').replace(/\[\[(.+?)\]\]/g, function (_, term) {
+    return glue(N.esc(text)).replace(/\[\[(.+?)\]\]/g, function (_, term) {
       var def = N.glossary && N.glossary[term];
       if (!def) return term;
       var id = 'tip-' + (++tipSeq);
       return '<span class="term" tabindex="0" aria-describedby="' + id + '">' + term +
-        '<span class="term__tip" role="tooltip" id="' + id + '">' + N.esc(def).replace(UNIT_GAP, '$1 ') + '</span></span>';
+        '<span class="term__tip" role="tooltip" id="' + id + '">' + glue(N.esc(def)) + '</span></span>';
     });
   };
 
