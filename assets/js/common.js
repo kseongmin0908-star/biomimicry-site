@@ -419,15 +419,21 @@
       '</div>';
   }
 
-  /* 용어 풀이 말풍선이 화면 오른쪽 밖으로 나가면 왼쪽으로 펼쳐요 */
+  /* 용어 풀이 말풍선이 화면 밖으로 잘리지 않게 놓아요.
+     왼쪽이나 오른쪽으로 넘치면 넘친 만큼 옆으로 옮기고, 위가 좁으면 낱말 아래에 펼쳐요. */
+  var TIP_GAP = 8;
   function placeTip(e) {
     var term = e.target.closest && e.target.closest('.term');
-    if (!term) return;
-    term.classList.remove('term--flip');
-    var tip = term.querySelector('.term__tip');
-    if (tip && tip.getBoundingClientRect().right > document.documentElement.clientWidth - 8) {
-      term.classList.add('term--flip');
-    }
+    var tip = term && term.querySelector('.term__tip');
+    if (!tip) return;
+    term.classList.remove('term--below');
+    tip.style.left = '0px';
+    var r = tip.getBoundingClientRect();
+    if (!r.width) return; // 아직 펼쳐지지 않았어요
+    var last = document.documentElement.clientWidth - TIP_GAP - r.width;
+    var x = Math.max(TIP_GAP, Math.min(r.left, last));
+    tip.style.left = (x - r.left) + 'px';
+    if (r.top < TIP_GAP) term.classList.add('term--below');
   }
   document.addEventListener('mouseover', placeTip);
   document.addEventListener('focusin', placeTip);

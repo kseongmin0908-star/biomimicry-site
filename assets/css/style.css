@@ -135,7 +135,7 @@ p { margin: 0 0 1em; }
   pointer-events: none;
 }
 .term:hover .term__tip, .term:focus .term__tip { display: block; }
-.term--flip .term__tip { left: auto; right: 0; }
+.term--below .term__tip { bottom: auto; top: calc(100% + 8px); }
 
 /* ---------- 사진 ---------- */
 .photo { margin: 0; }
@@ -442,12 +442,12 @@ html.lightbox-open { overflow: hidden; }
   border: 1px solid var(--line); border-radius: 14px;
 }
 .diagram__head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.diagram__head .badge { flex: none; }
 .diagram__head h3 { font-size: 19px; margin: 0; }
 .diagram figcaption { font-size: 14px; color: var(--stone); margin-top: 12px; }
+/* 그림은 두 벌이에요. 넓은 화면은 가로로 긴 dg-wide, 휴대폰은 위아래로 쌓은 dg-half를 보여 줘요. */
 .dg { width: 100%; height: auto; display: block; overflow: visible; }
-.dg-scroll { overflow-x: auto; }
-.dg-scroll:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
-.dg-hint { display: none; }
+.dg-half { display: none; }
 .dg-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; font-size: 15px; }
 .dg-pair p { margin: 0; }
 .dg-pair b { margin-right: 4px; }
@@ -913,19 +913,21 @@ html.lightbox-open { overflow: hidden; }
   .case-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .toc { min-width: 0; position: sticky; top: 0; z-index: 4; background: var(--paper); padding: 8px 0; border-bottom: 1px solid var(--line); margin-inline: -24px; padding-inline: 24px; }
   .toc p { display: none; }
-  .toc ol { display: flex; gap: 4px; overflow-x: auto; }
+  .toc ol { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .toc ol::-webkit-scrollbar { display: none; }
   .toc a { border-left: 0; padding: 6px 10px; white-space: nowrap; border-radius: 6px; }
   .toc a.is-current { background: var(--moss-soft); }
-  .step { padding-top: 40px; padding-bottom: 32px; }
+  .step { padding-top: 40px; padding-bottom: 32px; scroll-margin-top: 36px; }
   .answers__list, .clist, .trio, .wisdom, .principles, .levels { grid-template-columns: 1fr 1fr; }
   .feature { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 680px) {
   body { font-size: 16px; }
-  .bar { flex-direction: column; align-items: flex-start; gap: 4px; padding-block: 12px; }
-  .nav { width: 100%; overflow-x: auto; margin-inline: -12px; }
-  .nav ul { width: max-content; }
+  .bar { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 10px 8px; }
+  .nav { margin-inline: -10px; }
+  .nav ul { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 2px; }
+  .nav a { padding: 7px 10px; }
   .ask { padding-top: 48px; }
   .answers__list, .clist, .trio, .wisdom, .principles, .levels { grid-template-columns: 1fr; }
   .findex a { grid-template-columns: 1fr; gap: 2px; }
@@ -933,12 +935,24 @@ html.lightbox-open { overflow: hidden; }
   .who-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "pic" "story"; grid-template-rows: auto; }
   .who-head--plain { grid-template-areas: "id" "story"; }
   .photo--person { max-width: 300px; margin: 4px 0 14px; }
-  .zoom__panel, .dg-pair { grid-template-columns: 1fr; }
+  .zoom__panel { grid-template-columns: 1fr; }
+  /* 크기 글은 사진 아래에도 나와서, 단추에는 이름만 남겨요 */
+  .zoom__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .zoom__tab { padding: 8px 8px 11px; line-height: 1.45; }
+  .zoom__tab b { font-size: 15px; }
+  .zoom__tab span { display: none; }
   .diagram { padding: 18px 16px 14px; }
-  .dg-scroll { margin-inline: -16px; padding: 0 16px 6px; }
-  .dg-scroll .dg { width: 600px; max-width: none; }
-  .dg-hint { display: block; font-size: 13px; color: var(--stone); margin: 4px 0 0; }
-  .books li { grid-template-columns: 1fr; gap: 6px; }
+  .dg-wide { display: none; }
+  .dg-half { display: block; order: 1; margin-inline: -16px; }
+  .dg-half .dg { max-width: 430px; margin-inline: auto; overflow: hidden; }
+  .dg-half .dg-divider { display: none; }
+  .dg-body, .dg-lotus-wrap { display: flex; flex-direction: column; }
+  .dg-pair { display: contents; } /* 설명을 저마다 자기 그림 아래에 놓아요 */
+  .dg-pair p { font-size: 15px; margin-top: 8px; order: 2; }
+  .dg-half--second { order: 3; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .dg-pair p:last-child, .dg-pair--apart p { order: 4; }
+  .dg-lotus-wrap .btn { order: 5; align-self: flex-start; }
+  .books li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .books .side { text-align: left; justify-items: start; }
   .foot { grid-template-columns: 1fr; }
   .step__title { font-size: 25px; }

@@ -123,14 +123,9 @@
   function how() {
     var make = N.diagrams && N.diagrams[c.how.diagram];
     dg = make ? make() : null;
-    // 좁은 화면에서는 그림 글자가 너무 작아지지 않게, 그림만 옆으로 밀어 볼 수 있게 감싸요.
-    var body = dg ? dg.html.replace(/<svg class="dg[\s\S]*?<\/svg>/g, function (svg) {
-      return '<div class="dg-scroll" tabindex="0" role="region" aria-label="설명 그림. 옆으로 밀어서 볼 수 있어요.">' + svg + '</div>' +
-        '<p class="dg-hint">그림을 옆으로 밀어 보세요.</p>';
-    }) : '';
     var figure = dg
       ? '<figure class="diagram" id="diagram"><div class="diagram__head"><span class="badge badge--diagram">설명 그림</span><h3>' +
-        N.esc(dg.title) + '</h3></div>' + body + '<figcaption>' + N.esc(dg.caption) + '</figcaption></figure>'
+        N.esc(dg.title) + '</h3></div><div class="dg-body">' + dg.html + '</div><figcaption>' + N.esc(dg.caption) + '</figcaption></figure>'
       : '';
     return figure +
       '<ol class="howsteps">' + c.how.steps.map(function (s) { return '<li>' + N.rich(s) + '</li>'; }).join('') + '</ol>' +
@@ -215,11 +210,19 @@
   function initToc() {
     if (!('IntersectionObserver' in window)) return;
     var links = {};
+    var strip = root.querySelector('.toc ol');
     Array.prototype.forEach.call(root.querySelectorAll('.toc a'), function (a) { links[a.hash.slice(1)] = a; });
+    // 휴대폰에서는 순서가 가로로 긴 띠예요. 지금 단계가 띠 가운데에 오도록 띠만 옮겨요. 페이지는 움직이지 않아요.
+    function center(a) {
+      if (strip.scrollWidth <= strip.clientWidth) return;
+      var s = strip.getBoundingClientRect(), r = a.getBoundingClientRect();
+      strip.scrollLeft += (r.left + r.width / 2) - (s.left + s.width / 2);
+    }
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         Object.keys(links).forEach(function (k) { links[k].classList.toggle('is-current', k === en.target.id); });
+        center(links[en.target.id]);
       });
     }, { rootMargin: '-20% 0px -70% 0px' });
     STEPS.forEach(function (s) { obs.observe(document.getElementById(s.id)); });

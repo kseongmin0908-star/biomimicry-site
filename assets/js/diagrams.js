@@ -3,6 +3,8 @@
  * 사진으로 보여줄 수 없는 원리를 직접 그린 SVG예요. AI로 만든 그림이 아니에요.
  * 각 그림은 { title, html, caption, init(root) } 를 돌려줘요.
  * 색: 이끼색 = 자연의 해법, 물총새색 = 사람의 적용
+ * 너비가 660인 그림은 가운데(330)를 비워 두고 그려요. 휴대폰에서는 가운데를 나눠 위아래로 쌓기 때문이에요.
+ * 그래서 설명 글에는 '왼쪽', '오른쪽' 대신 그림 속 이름을 써요.
  */
 (function () {
   'use strict';
@@ -28,10 +30,8 @@
     }
     bumps += ' V178 H370 Z';
 
-    var svg =
-      '<svg class="dg dg-lotus" viewBox="0 70 660 124" role="img" aria-labelledby="dg-lotus-t dg-lotus-d">' +
-      '<title id="dg-lotus-t">보통 잎과 연잎 위의 물방울</title>' +
-      '<desc id="dg-lotus-d">왼쪽 보통 잎에서는 물방울이 납작하게 퍼져 있고, 오른쪽 연잎에서는 물방울이 작은 돌기 끝에 공처럼 얹혀 있어요. 잎을 기울이면 연잎의 물방울만 굴러가며 먼지를 쓸어 가요.</desc>' +
+    var svg = svgBox('lotus', '0 70 660 124', '보통 잎과 연잎 위의 물방울',
+      '왼쪽 보통 잎에서는 물방울이 납작하게 퍼져 있고, 오른쪽 연잎에서는 물방울이 작은 돌기 끝에 공처럼 얹혀 있어요. 잎을 기울이면 연잎의 물방울만 굴러가며 먼지를 쓸어 가요.',
       // 보통 잎
       '<g class="leaf leaf--plain">' +
         '<rect class="dg-surface" x="20" y="160" width="270" height="18" rx="3"/>' +
@@ -47,8 +47,8 @@
           '<path class="dg-water" d="M457.7,159 A36,36 0 1,1 482.3,159 Z"/>' +
           circles([[462, 148], [474, 151], [468, 141], [478, 143]], 'dg-dirt dg-dirt--picked') +
         '</g>' +
-      '</g>' +
-      '</svg>';
+      '</g>',
+      { y: 64, h: 138 }); // 휴대폰에서는 기울인 잎 끝이 잘리지 않게 위아래를 조금 더 보여 줘요
 
     var html =
       '<div class="dg-lotus-wrap">' + svg +
@@ -62,7 +62,7 @@
     return {
       title: '물방울은 왜 연잎에서만 굴러갈까',
       html: html,
-      caption: '오른쪽 연잎 표면의 작은 점은 왁스 결정, 갈색 점은 먼지예요. 크기는 이해하기 쉽게 과장했어요.',
+      caption: '연잎 표면의 작은 점은 왁스 결정, 갈색 점은 먼지예요. 크기는 이해하기 쉽게 과장했어요.',
       init: function (root) {
         var btn = root.querySelector('[data-tilt]');
         var wrap = root.querySelector('.dg-lotus-wrap');
@@ -102,10 +102,8 @@
       }
       return s;
     }
-    var svg =
-      '<svg class="dg dg-burdock" viewBox="0 0 660 250" role="img" aria-labelledby="dg-bur-t dg-bur-d">' +
-      '<title id="dg-bur-t">우엉 열매의 갈고리와 벨크로</title>' +
-      '<desc id="dg-bur-d">왼쪽은 우엉 열매의 갈고리 가시가 동물 털의 고리에 걸린 모습, 오른쪽은 벨크로의 갈고리 면이 고리 면에 걸린 모습이에요.</desc>' +
+    var svg = svgBox('burdock', '0 0 660 250', '우엉 열매의 갈고리와 벨크로',
+      '왼쪽은 우엉 열매의 갈고리 가시가 동물 털의 고리에 걸린 모습, 오른쪽은 벨크로의 갈고리 면이 고리 면에 걸린 모습이에요.',
       // 자연
       '<path class="dg-fur-band" d="M20,30 h270 v16 h-270 Z"/>' +
       loops(30, 82, 37) +
@@ -120,8 +118,7 @@
       '<rect class="dg-strip" x="370" y="196" width="270" height="16" rx="3"/>' +
       '<text class="dg-label" x="370" y="22">고리 면</text>' +
       '<text class="dg-label" x="370" y="238">갈고리 면</text>' +
-      '<line class="dg-divider" x1="330" y1="20" x2="330" y2="230"/>' +
-      '</svg>';
+      divider(20, 230));
     return {
       title: '갈고리가 고리에 걸려요',
       html: svg + '<div class="dg-pair"><p><b class="is-nature">자연</b> 열매의 갈고리 가시가 털의 고리에 걸려요.</p><p><b class="is-human">사람</b> 벨크로는 갈고리 면과 고리 면 두 장으로 같은 일을 해요.</p></div>',
@@ -131,10 +128,27 @@
 
   /* ---------------------------------------------------------- 물총새와 신칸센 */
   N.diagrams.kingfisher = function () {
-    var svg =
-      '<svg class="dg dg-kingfisher" viewBox="0 0 660 320" role="img" aria-labelledby="dg-kf-t dg-kf-d">' +
-      '<title id="dg-kf-t">물총새 부리와 고속열차 앞모습</title>' +
-      '<desc id="dg-kf-d">맨 위는 끝에서부터 조금씩 굵어지는 물총새 부리예요. 가운데 예전 열차는 앞이 뭉툭해서 터널 앞에 강한 압력 파도가 생기고, 아래 500계는 앞이 길고 가늘어서 압력 파도가 약해요.</desc>' +
+    var about = '맨 위는 끝에서부터 조금씩 굵어지는 물총새 부리예요. 가운데 예전 열차는 앞이 뭉툭해서 터널 앞에 강한 압력 파도가 생기고, 아래 500계는 앞이 길고 가늘어서 압력 파도가 약해요.';
+    // 휴대폰: 열차의 뒷부분을 덜 그려서, 앞부분과 압력 파도와 터널이 한 화면에 들어오게 해요
+    var phone =
+      '<circle class="dg-bird" cx="46" cy="40" r="26"/>' +
+      '<path class="dg-bird-belly" d="M24,54 a26,26 0 0,0 44,0 Z"/>' +
+      '<circle class="dg-eye" cx="54" cy="33" r="3.5"/>' +
+      '<path class="dg-beak" d="M68,29 L216,42 L68,53 Z"/>' +
+      txt(16, 96, '물총새 부리: 끝에서부터 조금씩 굵어져요') +
+      '<rect class="dg-tunnel" x="268" y="128" width="72" height="76"/>' + txt(284, 171, '터널', 'dg-label--muted') +
+      '<rect class="dg-train" x="-10" y="146" width="120" height="44"/>' +
+      '<path class="dg-train" d="M110,146 C150,146 172,168 174,190 L110,190 Z"/>' +
+      '<path class="dg-wave dg-wave--strong" d="M192,134 Q210,168 192,202"/>' +
+      '<path class="dg-wave dg-wave--strong" d="M210,134 Q228,168 210,202"/>' +
+      '<path class="dg-wave dg-wave--strong" d="M228,134 Q246,168 228,202"/>' +
+      txt(16, 226, '예전 열차(0계): 앞이 짧고 뭉툭해서') + txt(16, 247, '공기가 한꺼번에 눌려요') +
+      '<rect class="dg-tunnel" x="268" y="276" width="72" height="76"/>' + txt(284, 319, '터널', 'dg-label--muted') +
+      '<rect class="dg-train dg-train--new" x="-10" y="294" width="30" height="44"/>' +
+      '<path class="dg-train dg-train--new" d="M20,294 C92,296 162,314 196,334 L196,338 L20,338 Z"/>' +
+      '<path class="dg-wave dg-wave--soft" d="M214,284 Q226,314 214,346"/>' +
+      txt(16, 374, '500계: 앞이 길고 조금씩 굵어져서') + txt(16, 395, '공기가 천천히 비켜나요');
+    var svg = svgBox('kingfisher', '0 0 660 320', '물총새 부리와 고속열차 앞모습', about,
       // 물총새
       '<circle class="dg-bird" cx="92" cy="58" r="26"/>' +
       '<path class="dg-bird-belly" d="M70,72 a26,26 0 0,0 44,0 Z"/>' +
@@ -156,8 +170,8 @@
       '<rect class="dg-train dg-train--new" x="20" y="244" width="130" height="44"/>' +
       '<path class="dg-train dg-train--new" d="M150,244 C222,246 292,264 326,284 L326,288 L150,288 Z"/>' +
       '<path class="dg-wave dg-wave--soft" d="M344,234 Q356,264 344,296"/>' +
-      '<text class="dg-label" x="20" y="316">500계: 앞이 길고 조금씩 굵어져서 공기가 천천히 비켜나요</text>' +
-      '</svg>';
+      '<text class="dg-label" x="20" y="316">500계: 앞이 길고 조금씩 굵어져서 공기가 천천히 비켜나요</text>',
+      { box: '0 0 330 404', body: phone, desc: about });
     return {
       title: '앞모습이 압력 파도를 바꿔요',
       html: svg,
@@ -192,12 +206,44 @@
       (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + s + '</text>';
   }
 
-  function svgBox(name, vb, title, desc, body) {
-    return '<svg class="dg dg-' + name + '" viewBox="' + vb + '" role="img" aria-labelledby="dg-' + name + '-t dg-' + name + '-d">' +
-      '<title id="dg-' + name + '-t">' + title + '</title><desc id="dg-' + name + '-d">' + desc + '</desc>' + body + '</svg>';
+  // 같은 그림을 한 페이지에 여러 번 넣을 때, 화살촉 같은 조각의 id가 겹치지 않게 꼬리표를 붙여요
+  function retag(body, tail) {
+    return body.replace(/\bid="(dg-[^"]+)"/g, 'id="$1' + tail + '"').replace(/url\(#(dg-[^)]+)\)/g, 'url(#$1' + tail + ')');
+  }
+  // 화면을 읽어 주는 설명도 쌓은 모양에 맞게 바꿔요: 왼쪽 → 위 그림, 오른쪽 → 아래 그림
+  function stackedDesc(desc) {
+    function name(side) { return side === '왼쪽' ? '위 그림' : '아래 그림'; }
+    return desc
+      .replace(/(왼쪽|오른쪽) (위|아래)는/g, function (_, a, b) { return name(a) + '의 ' + b + '쪽은'; })
+      .replace(/(왼쪽|오른쪽) /g, function (_, a) { return name(a) + '의 '; })
+      .replace(/왼쪽|오른쪽/g, name);
   }
 
-  function pair(a, b) { return '<div class="dg-pair"><p>' + a + '</p><p>' + b + '</p></div>'; }
+  // 그림 한 장을 두 가지로 만들어요. 화면 너비에 맞는 쪽만 CSS가 보여 줘요.
+  //   dg-wide: 가로로 긴 그림 하나 (컴퓨터)
+  //   dg-half: 가운데(330)를 나눠 위아래로 쌓은 두 장 (휴대폰)
+  // phone으로 휴대폰 그림을 바꿀 수 있어요.
+  //   { y, h }           나누되, 보여 줄 높이만 바꿔요
+  //   { box, body, desc } 나누지 않고, 따로 그린 그림 한 장을 써요
+  function svgBox(name, vb, title, desc, body, phone) {
+    function svg(tail, box, inner, about) {
+      var id = 'dg-' + name + tail;
+      return '<svg class="dg dg-' + name + '" viewBox="' + box + '"' + (about
+        ? ' role="img" aria-labelledby="' + id + '-t ' + id + '-d"><title id="' + id + '-t">' + title + '</title><desc id="' + id + '-d">' + about + '</desc>'
+        : ' aria-hidden="true">') + inner + '</svg>';
+    }
+    var wide = '<div class="dg-wide">' + svg('', vb, body, desc) + '</div>';
+    if (phone && phone.body) return wide + '<div class="dg-half">' + svg('-m', phone.box, retag(phone.body, '-m'), phone.desc) + '</div>';
+    var v = vb.split(' ').map(Number);
+    if (phone) { v[1] = phone.y; v[3] = phone.h; }
+    return wide +
+      '<div class="dg-half">' + svg('-a', '0 ' + v[1] + ' 330 ' + v[3], retag(body, '-a'), stackedDesc(desc)) + '</div>' +
+      '<div class="dg-half dg-half--second">' + svg('-b', '330 ' + v[1] + ' 330 ' + v[3], retag(body, '-b')) + '</div>';
+  }
+
+  // 그림 아래 두 설명. 휴대폰에서는 첫 설명이 위 그림 아래로, 둘째 설명이 아래 그림 아래로 들어가요.
+  // 두 설명이 두 그림과 하나씩 짝이 아닐 때는 apart를 켜서, 두 그림 뒤에 함께 둬요.
+  function pair(a, b, apart) { return '<div class="dg-pair' + (apart ? ' dg-pair--apart' : '') + '"><p>' + a + '</p><p>' + b + '</p></div>'; }
   function tag(s, kind) { return '<b' + (kind ? ' class="is-' + kind + '"' : '') + '>' + s + '</b> '; }
 
   var divider = function (y1, y2) { return '<line class="dg-divider" x1="330" y1="' + y1 + '" x2="330" y2="' + y2 + '"/>'; };
@@ -376,7 +422,7 @@
                 '<path class="dg-flow dg-flow--light" d="M375,' + y + ' H436" marker-end="' + mk + '"/>';
     });
     var svg = svgBox('humpback', '0 0 660 328', '매끈한 지느러미와 혹이 있는 지느러미 주변의 흐름',
-      '위쪽은 지느러미를 옆에서 본 모습이에요. 크게 기울였을 때 매끈한 지느러미에서는 흐름이 표면에서 떨어져 소용돌이가 되고, 혹이 있는 지느러미에서는 흐름이 표면을 따라가요. 아래쪽은 위에서 본 모습으로, 혹 사이 골짜기마다 작은 소용돌이가 뒤로 이어져요.',
+      '왼쪽은 매끈한 지느러미, 오른쪽은 혹이 있는 지느러미예요. 저마다 위에는 옆에서 본 모습, 아래에는 위에서 본 모습을 그렸어요. 크게 기울였을 때 매끈한 지느러미에서는 흐름이 표면에서 떨어져 소용돌이가 되고, 혹이 있는 지느러미에서는 흐름이 표면을 따라가요. 혹 사이 골짜기마다 작은 소용돌이가 뒤로 이어져요.',
       '<defs>' + marker('dg-ar-hb', 'dg-head') + '</defs>' +
       '<path class="dg-whale" transform="translate(80,96) rotate(-18)" d="' + foil + '"/>' +
       flow([[10, 88], [50, 88], [90, 76], [121, 60]]) +
@@ -396,7 +442,7 @@
       html: svg + pair(
         tag('매끈한 지느러미') + '너무 많이 기울이면 흐름이 표면에서 떨어져 나가 소용돌이가 되고, 들어 올리는 힘이 갑자기 줄어요. 이것이 실속이에요.',
         tag('혹이 있는 지느러미', 'nature') + '혹 사이 골짜기에서 생긴 작은 소용돌이가 바깥의 빠른 흐름을 표면 쪽으로 끌어와, 흐름이 떨어져 나가지 않아요.'),
-      caption: '위 두 그림은 지느러미를 옆에서, 아래 두 그림은 위에서 본 모습이에요. 흐름과 소용돌이는 단순하게 그렸어요.'
+      caption: '지느러미마다 위 그림은 옆에서, 아래 그림은 위에서 본 모습이에요. 흐름과 소용돌이는 단순하게 그렸어요.'
     };
   };
 
@@ -465,7 +511,7 @@
         txt(p.x + W / 2, 214, p.note, p.kind === 'hex' ? 'dg-label--nature' : 'dg-label--muted', 'middle');
     });
     var svg = svgBox('honeycomb', '0 0 660 224', '같은 넓이의 방을 네 가지 모양으로 나눈 모습',
-      '왼쪽부터 원, 정삼각형, 정사각형, 정육각형으로 같은 넓이의 방을 빽빽하게 늘어놓았어요. 원 사이에는 빈틈이 생겨요. 방 하나의 둘레는 정사각형을 100으로 놓았을 때 정삼각형 114, 정육각형 93으로, 정육각형이 가장 짧아요.',
+      '원, 정삼각형, 정사각형, 정육각형 차례로 같은 넓이의 방을 빽빽하게 늘어놓았어요. 원 사이에는 빈틈이 생겨요. 방 하나의 둘레는 정사각형을 100으로 놓았을 때 정삼각형 114, 정육각형 93으로, 정육각형이 가장 짧아요.',
       '<defs>' + defs + '</defs>' + body);
     return {
       title: '같은 넓이, 가장 짧은 벽',
@@ -503,8 +549,8 @@
       title: '가운데를 비우고, 얇은 벽은 버팀대로',
       html: svg + pair(
         tag('자연', 'nature') + '새는 힘을 거의 받지 않는 뼈 한가운데를 비우고, 재료를 바깥쪽 벽으로 모았어요. 얇아진 벽은 가는 버팀대가 받쳐요.',
-        tag('사람', 'human') + '자전거 뼈대와 비행기 날개는 속이 빈 관으로, 철교와 크레인은 삼각형 버팀대로 같은 일을 해요.'),
-      caption: '왼쪽 두 단면은 넓이, 곧 재료의 양이 같아요. 관의 바깥 지름은 막대의 1.6배예요. 굵을수록 덜 휘는 정도가 빠르게 커져서, 같은 재료로 약 4배 덜 휘어요.'
+        tag('사람', 'human') + '자전거 뼈대와 비행기 날개는 속이 빈 관으로, 철교와 크레인은 삼각형 버팀대로 같은 일을 해요.', true),
+      caption: '막대와 관의 두 단면은 넓이, 곧 재료의 양이 같아요. 관의 바깥 지름은 막대의 1.6배예요. 굵을수록 덜 휘는 정도가 빠르게 커져서, 같은 재료로 약 4배 덜 휘어요.'
     };
   };
 
@@ -534,7 +580,7 @@
       rays += '<path class="dg-sunray" d="M' + pt([272 + c * 18, 56 + s * 18]) + ' L' + pt([272 + c * 25, 56 + s * 25]) + '"/>';
     }
     var svg = svgBox('termite', '0 0 660 300', '낮과 밤에 흰개미집 속 공기가 도는 방향',
-      '왼쪽 낮에는 바깥쪽 벽의 가는 통로에서 데워진 공기가 올라가고, 가운데 굴뚝으로 내려와요. 오른쪽 밤에는 흐름이 거꾸로 바뀌어 바깥쪽 통로로 내려가고 가운데 굴뚝으로 올라가요.',
+      '왼쪽은 낮이에요. 바깥쪽 벽의 가는 통로에서 데워진 공기가 올라가고, 가운데 굴뚝으로 내려와요. 오른쪽은 밤이에요. 흐름이 거꾸로 바뀌어, 바깥쪽 통로로 내려가고 가운데 굴뚝으로 올라가요.',
       '<defs>' + marker('dg-ar-tm-warm', 'dg-head dg-head--warm') + marker('dg-ar-tm-cool', 'dg-head dg-head--cool') + '</defs>' +
       '<rect class="dg-ground" x="0" y="250" width="660" height="48"/>' +
       mound(180, true) + mound(500, false) +
@@ -602,19 +648,18 @@
     var inset = 'M465,150 H473';
     for (var i = 0; i < 4; i++) inset += ' a14,14 0 0,1 28,0 H' + (513 + i * 40);
     inset += ' V185 H465 Z';
-    var svg = svgBox('beetle', '0 0 660 280', '안개 쬐기 자세를 한 딱정벌레와 등의 돌기',
-      '왼쪽에서 바람을 타고 안개 방울이 날아와요. 모래 언덕 꼭대기의 딱정벌레는 머리를 낮추고 등을 바람 쪽으로 세웠어요. 등에 맺힌 물방울이 점점 커지며 입 쪽으로 굴러 내려와요. 오른쪽 동그라미는 2001년 논문이 설명한 등의 돌기를 크게 그린 모습으로, 돌기 꼭대기마다 물방울이 맺혀 있어요.',
-      '<defs>' + marker('dg-ar-bt', 'dg-head') + '<clipPath id="dg-bt-clip"><circle cx="545" cy="105" r="75"/></clipPath></defs>' +
-      '<path class="dg-sand" d="M0,250 C120,240 230,222 330,214 C430,222 540,238 660,250 V280 H0 Z"/>' +
-      [110, 145, 180].map(function (y) { return '<path class="dg-flow dg-flow--light" d="M18,' + y + ' H78" marker-end="url(#dg-ar-bt)"/>'; }).join('') +
-      fog.map(function (p) { return '<circle class="dg-fog" cx="' + p[0] + '" cy="' + p[1] + '" r="2.2"/>'; }).join('') +
-      txt(18, 86, '바다에서 밀려온 안개', 'dg-label--muted') +
+    var defs = '<defs>' + marker('dg-ar-bt', 'dg-head') + '<clipPath id="dg-bt-clip"><circle cx="545" cy="105" r="75"/></clipPath></defs>';
+    function winds(x1, x2) {
+      return [110, 145, 180].map(function (y) { return '<path class="dg-flow dg-flow--light" d="M' + x1 + ',' + y + ' H' + x2 + '" marker-end="url(#dg-ar-bt)"/>'; }).join('');
+    }
+    function mist(list) { return list.map(function (p) { return '<circle class="dg-fog" cx="' + p[0] + '" cy="' + p[1] + '" r="2.2"/>'; }).join(''); }
+    var beetle =
       '<path class="dg-beetle-leg" d="M317,184 L296,203 L268,219 M340,172 L348,196 L330,216 M359,157 L386,180 L398,219 M270,180 L256,170"/>' +
       '<ellipse class="dg-beetle" cx="330" cy="150" rx="55" ry="24" transform="rotate(-35 330 150)"/>' +
       '<circle class="dg-beetle" cx="276" cy="186" r="11"/>' +
       drops.map(function (d) { return '<circle class="dg-water" cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '"/>'; }).join('') +
-      '<path class="dg-flow" d="M338,92 L279,129" marker-end="url(#dg-ar-bt)"/>' + txt(300, 74, '입으로 굴러와요') +
-      '<path class="dg-leader" d="M470,104 L362,108"/>' +
+      '<path class="dg-flow" d="M338,92 L279,129" marker-end="url(#dg-ar-bt)"/>' + txt(300, 74, '입으로 굴러와요');
+    var closeup =
       '<g clip-path="url(#dg-bt-clip)"><rect class="dg-insetbg" x="470" y="30" width="150" height="150"/>' +
         '<path class="dg-beetle" d="' + inset + '"/>' +
         '<path class="dg-waxline" d="M465,150 H473 M501,150 H513 M541,150 H553 M581,150 H593 M621,150 H630"/>' +
@@ -622,8 +667,27 @@
           return '<circle class="dg-water" cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '"/>';
         }).join('') +
       '</g><circle class="dg-frame" cx="545" cy="105" r="75"/>' +
-      txt(545, 202, '등의 돌기 (2001년 논문)', null, 'middle') + txt(545, 222, '꼭대기에 물방울이 맺혀요', 'dg-label--muted', 'middle') +
-      txt(18, 268, '머리를 낮추고 등을 바람 쪽으로 세운 자세'));
+      txt(545, 202, '등의 돌기 (2001년 논문)', null, 'middle') + txt(545, 222, '꼭대기에 물방울이 맺혀요', 'dg-label--muted', 'middle');
+    var about = '왼쪽에서 바람을 타고 안개 방울이 날아와요. 모래 언덕 꼭대기의 딱정벌레는 머리를 낮추고 등을 바람 쪽으로 세웠어요. 등에 맺힌 물방울이 점점 커지며 입 쪽으로 굴러 내려와요. 오른쪽 동그라미는 2001년 논문이 설명한 등의 돌기를 크게 그린 모습으로, 돌기 꼭대기마다 물방울이 맺혀 있어요.';
+    // 휴대폰: 딱정벌레를 왼쪽으로 당기고, 크게 그린 등의 돌기를 아래로 내려요
+    var phone = defs +
+      '<path class="dg-sand" d="M0,250 C90,241 180,222 252,214 C285,217 310,222 330,227 V292 H0 Z"/>' +
+      winds(10, 42) +
+      mist([[60, 104], [78, 130], [66, 162], [98, 106], [108, 150], [88, 190], [126, 122], [138, 168], [152, 100], [162, 138], [150, 202], [176, 118], [182, 164]]) +
+      txt(16, 86, '바다에서 밀려온 안개', 'dg-label--muted') +
+      '<g transform="translate(-82,0)">' + beetle + '</g>' +
+      txt(16, 275, '머리를 낮추고 등을 바람 쪽으로 세운 자세') +
+      '<g transform="translate(-380,290)">' + closeup + '</g>';
+    var svg = svgBox('beetle', '0 0 660 280', '안개 쬐기 자세를 한 딱정벌레와 등의 돌기', about,
+      defs +
+      '<path class="dg-sand" d="M0,250 C120,240 230,222 330,214 C430,222 540,238 660,250 V280 H0 Z"/>' +
+      winds(18, 78) + mist(fog) +
+      txt(18, 86, '바다에서 밀려온 안개', 'dg-label--muted') +
+      beetle +
+      '<path class="dg-leader" d="M470,104 L362,108"/>' +
+      closeup +
+      txt(18, 268, '머리를 낮추고 등을 바람 쪽으로 세운 자세'),
+      { box: '0 56 330 468', body: phone, desc: about.replace('오른쪽 동그라미', '아래 동그라미') });
     return {
       title: '등에 맺힌 안개가 입으로 굴러와요',
       html: svg,
@@ -633,33 +697,47 @@
 
   /* ---------------------------------------------------------- 선인장 가시 */
   N.diagrams.cactus = function () {
-    function half(x) { return 20 * (620 - x) / 570; }
-    var grooves = '', barbs = '', hairs = '';
-    [-0.5, 0, 0.5].forEach(function (k) {
-      grooves += '<path class="dg-groove" d="M150,' + r1(130 + k * half(150)) + ' L520,' + r1(130 + k * half(520)) + '"/>';
-    });
-    for (var x = 545; x <= 605; x += 12) {
-      var h = half(x);
-      barbs += '<path class="dg-barb" d="M' + x + ',' + r1(130 - h) + ' l-7,-5 M' + x + ',' + r1(130 + h) + ' l-7,5"/>';
-    }
-    for (var i = 0; i < 6; i++) {
-      var tx = 56 + i * 6;
-      hairs += '<path class="dg-trichome" d="M' + tx + ',108 q-4,-8 2,-14 M' + tx + ',152 q-4,8 2,14"/>';
+    // 줄기에 붙은 가시 하나. 뿌리(root)에서 끝(tip)까지 가늘어지고, 홈은 g1에서 g2까지, 미늘은 b1부터 있어요.
+    function spine(root, tip, g1, g2, b1, drops) {
+      function half(x) { return 20 * (tip - x) / (tip - root); }
+      var s = '<rect class="dg-stem" x="0" y="44" width="' + (root + 2) + '" height="132" rx="6"/>';
+      for (var i = 0; i < 6; i++) {
+        var tx = root + 6 + i * 6;
+        s += '<path class="dg-trichome" d="M' + tx + ',108 q-4,-8 2,-14 M' + tx + ',152 q-4,8 2,14"/>';
+      }
+      s += '<path class="dg-spine" d="M' + root + ',110 L' + tip + ',130 L' + root + ',150 Z"/>';
+      [-0.5, 0, 0.5].forEach(function (k) {
+        s += '<path class="dg-groove" d="M' + g1 + ',' + r1(130 + k * half(g1)) + ' L' + g2 + ',' + r1(130 + k * half(g2)) + '"/>';
+      });
+      for (var x = b1; x <= tip - 12; x += 12) {
+        var h = half(x);
+        s += '<path class="dg-barb" d="M' + x + ',' + r1(130 - h) + ' l-7,-5 M' + x + ',' + r1(130 + h) + ' l-7,5"/>';
+      }
+      return s + drops.map(function (d) {
+        return '<circle class="dg-water dg-water--clear" cx="' + d[0] + '" cy="130" r="' + d[1] + '"/>';
+      }).join('');
     }
     function bracket(x1, x2) { return '<path class="dg-bracket" d="M' + x1 + ',180 V186 H' + x2 + ' V180"/>'; }
-    var svg = svgBox('cactus', '0 0 660 240', '원뿔 모양 선인장 가시 위에서 물방울이 움직이는 모습',
-      '왼쪽 줄기에 붙은 원뿔 모양 가시를 옆에서 본 모습이에요. 뾰족한 끝에는 작은 물방울이, 굵은 뿌리 쪽으로 갈수록 큰 물방울이 맺혀 있고, 물방울은 굵은 쪽으로 움직여요. 가시는 끝의 미늘, 가운데의 홈, 뿌리의 솜털 세 부분으로 나뉘어요.',
-      '<defs>' + marker('dg-ar-ct', 'dg-head') + '</defs>' +
-      '<rect class="dg-stem" x="0" y="44" width="52" height="132" rx="6"/>' + hairs +
-      '<path class="dg-spine" d="M50,110 L620,130 L50,150 Z"/>' + grooves + barbs +
-      [[580, 6], [480, 10], [360, 15], [220, 23]].map(function (d) {
-        return '<circle class="dg-water dg-water--clear" cx="' + d[0] + '" cy="130" r="' + d[1] + '"/>';
-      }).join('') +
+    var defs = '<defs>' + marker('dg-ar-ct', 'dg-head') + '</defs>';
+    var about = '왼쪽 줄기에 붙은 원뿔 모양 가시를 옆에서 본 모습이에요. 뾰족한 끝에는 작은 물방울이, 굵은 뿌리 쪽으로 갈수록 큰 물방울이 맺혀 있고, 물방울은 굵은 쪽으로 움직여요. 가시는 끝의 미늘, 가운데의 홈, 뿌리의 솜털 세 부분으로 나뉘어요.';
+    // 휴대폰: 가시를 짧게 그리고, 세 부분이 하는 일은 그림 아래에 차례로 적어요
+    var phone = defs +
+      spine(30, 318, 96, 252, 268, [[298, 5], [246, 9], [184, 14], [108, 21]]) +
+      '<path class="dg-flow" d="M300,74 H72" marker-end="url(#dg-ar-ct)"/>' + txt(186, 60, '물방울이 굵은 쪽으로 움직여요', null, 'middle') +
+      bracket(32, 84) + bracket(92, 252) + bracket(260, 318) +
+      txt(32, 208, '뿌리', 'dg-label--strong') + txt(172, 208, '가운데', 'dg-label--strong', 'middle') + txt(318, 208, '끝', 'dg-label--strong', 'end') +
+      txt(16, 242, '뿌리: 솜털이 물을 빨아들여요', 'dg-label--muted') +
+      txt(16, 264, '가운데: 뿌리 쪽으로 넓어지는 홈', 'dg-label--muted') +
+      txt(16, 286, '끝: 미늘이 안개를 붙잡아요', 'dg-label--muted');
+    var svg = svgBox('cactus', '0 0 660 240', '원뿔 모양 선인장 가시 위에서 물방울이 움직이는 모습', about,
+      defs +
+      spine(50, 620, 150, 520, 545, [[580, 6], [480, 10], [360, 15], [220, 23]]) +
       '<path class="dg-flow" d="M570,74 H110" marker-end="url(#dg-ar-ct)"/>' + txt(340, 62, '물방울이 굵은 쪽으로 움직여요', null, 'middle') +
       bracket(52, 140) + bracket(150, 520) + bracket(530, 620) +
       txt(52, 208, '뿌리', 'dg-label--strong') + txt(52, 228, '솜털이 물을 빨아들여요', 'dg-label--muted') +
       txt(335, 208, '가운데', 'dg-label--strong', 'middle') + txt(335, 228, '뿌리 쪽으로 넓어지는 홈', 'dg-label--muted', 'middle') +
-      txt(620, 208, '끝', 'dg-label--strong', 'end') + txt(620, 228, '미늘이 안개를 붙잡아요', 'dg-label--muted', 'end'));
+      txt(620, 208, '끝', 'dg-label--strong', 'end') + txt(620, 228, '미늘이 안개를 붙잡아요', 'dg-label--muted', 'end'),
+      { box: '0 40 330 256', body: phone, desc: about });
     return {
       title: '원뿔 가시가 물방울을 뿌리 쪽으로 보내요',
       html: svg + pair(
@@ -1000,7 +1078,7 @@
       title: '앞 새의 날개 끝 바깥에서 올라가는 공기를 타요',
       html: svg + pair(
         tag('앞 새') + '날개가 몸을 들어 올리는 동안 날개 아래의 공기가 날개 끝을 돌아 위로 말려 올라가요. 날개 바로 뒤는 공기가 내려가고, 날개 끝 바깥은 올라가요.',
-        tag('뒤 새', 'nature') + '비스듬히 뒤에서, 자기 날개 끝이 앞 새의 날개 끝과 맞닿거나 살짝 겹치게 자리를 잡아요. 그러면 앞 새 쪽 날개 끝이 올라가는 공기에 얹혀, 날갯짓을 덜 해도 몸이 떠 있어요.'),
+        tag('뒤 새', 'nature') + '비스듬히 뒤에서, 자기 날개 끝이 앞 새의 날개 끝과 맞닿거나 살짝 겹치게 자리를 잡아요. 그러면 앞 새 쪽 날개 끝이 올라가는 공기에 얹혀, 날갯짓을 덜 해도 몸이 떠 있어요.', true),
       caption: '새와 공기의 흐름은 단순하게 그렸어요. 실제로는 날갯짓에 따라 소용돌이도 물결치듯 오르내려요. 붉은볼따오기 연구에서 뒤 새는 앞 새보다 조금 늦게 날개를 쳐서, 앞 새의 날개 끝이 지나간 길을 따라갔어요.'
     };
   };
@@ -1122,7 +1200,7 @@
       '<path class="dg-flow dg-flow--pull" d="M420,60 Q440,86 456,106" marker-end="url(#dg-ar-dn-n)"/>' +
       '<path class="dg-flow dg-flow--pull" d="M570,60 Q550,86 534,106" marker-end="url(#dg-ar-dn-n)"/>';
     var svg = svgBox('dognose', '0 0 660 290', '개가 냄새를 맡을 때 콧구멍 둘레의 공기 흐름',
-      '개의 코를 위에서 내려다본 모습이에요. 왼쪽 들이쉴 때는 콧구멍 앞 1~2 cm 안의 공기가 사방에서 콧구멍으로 빨려 들어가요. 오른쪽 내쉴 때는 숨이 콧구멍 옆의 틈으로 빠져 옆과 아래로 뿜어지고, 이 바람이 앞쪽의 공기를 코 쪽으로 끌어와요.',
+      '개의 코를 위에서 내려다본 모습이에요. 왼쪽은 들이쉴 때예요. 콧구멍 앞 1~2 cm 안의 공기가 사방에서 콧구멍으로 빨려 들어가요. 오른쪽은 내쉴 때예요. 숨이 콧구멍 옆의 틈으로 빠져 옆과 아래로 뿜어지고, 이 바람이 앞쪽의 공기를 코 쪽으로 끌어와요.',
       '<defs>' + marker('dg-ar-dn-n', 'dg-head dg-head--nature') + marker('dg-ar-dn-w', 'dg-head dg-head--warm') +
       '<marker id="dg-ar-dn-s" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path class="dg-head dg-head--pale" d="M0,0 L10,5 L0,10 Z"/></marker></defs>' +
       nose(165) + inhale + nose(495) + exhale +
@@ -1221,8 +1299,8 @@
       title: '같은 재료를 잎맥으로 모으면',
       html: svg + pair(
         tag('두께가 고른 판') + '같은 양의 재료를 판 전체에 고르게 펴면 어디나 두께가 같아요. 한가운데를 누르면 크게 휘어요.',
-        tag('빅토리아수련 잎', 'nature') + '판은 약 1 mm로 얇게 두고, 재료를 아래쪽 잎맥으로 모았어요. 잎맥은 가운데에서 가장 깊고, 가장자리로 갈수록 얕아지며 여러 갈래로 나뉘어요. 눌린 잎을 물의 부력이 아래에서 함께 밀어 올려요.'),
-      caption: '왼쪽은 판과 잎을 한가운데로 잘라 옆에서 본 모습이에요. 잎은 굵은 잎맥을 따라 잘랐어요. 판과 잎맥의 두께, 휘는 정도는 알아보기 쉽게 크게 그렸어요. ‘5~10배’는 2022년 연구에서 물에 띄운 잎(반지름 약 41 cm)을 눌러 잰 값과, 같은 양의 재료로 만든 두께가 고른 판을 계산한 값을 견준 거예요. 오른쪽은 2022년 연구진이 잰 크루지아나빅토리아수련 잎을 바탕으로 잎맥이 갈라지는 방식만 단순하게 그렸고, 실제 잎맥은 더 여러 번 갈라져요.'
+        tag('빅토리아수련 잎', 'nature') + '판은 약 1 mm로 얇게 두고, 재료를 아래쪽 잎맥으로 모았어요. 잎맥은 가운데에서 가장 깊고, 가장자리로 갈수록 얕아지며 여러 갈래로 나뉘어요. 눌린 잎을 물의 부력이 아래에서 함께 밀어 올려요.', true),
+      caption: '눌린 판과 잎은 한가운데로 잘라 옆에서 본 모습이에요. 잎은 굵은 잎맥을 따라 잘랐어요. 판과 잎맥의 두께, 휘는 정도는 알아보기 쉽게 크게 그렸어요. ‘5~10배’는 2022년 연구에서 물에 띄운 잎(반지름 약 41 cm)을 눌러 잰 값과, 같은 양의 재료로 만든 두께가 고른 판을 계산한 값을 견준 거예요. 아래에서 본 잎맥은 2022년 연구진이 잰 크루지아나빅토리아수련 잎을 바탕으로 잎맥이 갈라지는 방식만 단순하게 그렸고, 실제 잎맥은 더 여러 번 갈라져요.'
     };
   };
 
@@ -1445,7 +1523,7 @@
       html: svg + pair(
         tag('물에 잠긴 잎', 'nature') + '왁스로 덮인 털이 물을 튕겨, 물이 털 사이로 스며들지 못해요. 왁스가 없는 털 끝(노란 점)은 물 표면을 살짝 붙들고, 털 사이에 갇힌 공기는 눌리면 되밀어 내며 공기층을 지켜요.',
         tag('물이 흐를 때') + '맨 바닥에서는 바닥에 닿은 물이 멈춰 있어서, 그 위의 물도 끌려 느려져요. 공기층이 있으면 물이 공기 위로 미끄러져 덜 붙잡히고, 그만큼 마찰이 줄어요.'),
-      caption: '살비니아 잎 윗면을 옆에서 자른 단순한 그림이에요. 실제 털은 높이가 2 mm 남짓이고 훨씬 빽빽해요. 2020년 연구에 따르면 털 끝이 물 표면을 붙드는 힘은 공기층을 지키는 힘의 약 1%이고, 연구진은 나머지를 갇힌 공기가 용수철처럼 버티는 힘으로 보았어요. 오른쪽 화살표는 물의 빠르기를 나타내고, 공기층 위의 차이는 알아보기 쉽게 과장했어요.'
+      caption: '살비니아 잎 윗면을 옆에서 자른 단순한 그림이에요. 실제 털은 높이가 2 mm 남짓이고 훨씬 빽빽해요. 2020년 연구에 따르면 털 끝이 물 표면을 붙드는 힘은 공기층을 지키는 힘의 약 1%이고, 연구진은 나머지를 갇힌 공기가 용수철처럼 버티는 힘으로 보았어요. 화살표는 물의 빠르기를 나타내고, 공기층 위의 차이는 알아보기 쉽게 과장했어요.'
     };
   };
 
