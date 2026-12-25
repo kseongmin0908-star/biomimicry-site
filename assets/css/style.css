@@ -828,7 +828,10 @@ html.lightbox-open { overflow: hidden; }
 .outside h3 { margin-top: 0; }
 .outside ol { padding-left: 22px; }
 .outside li { margin-bottom: 8px; }
-.tip { font-size: 15px; color: var(--stone); padding-left: 14px; border-left: 3px solid var(--line); }
+.tip { margin: 0 0 1em; font-size: 15px; color: var(--stone); padding-left: 14px; border-left: 3px solid var(--line); }
+.tip p { margin: 0; }
+.tip p + p { margin-top: 8px; }
+.outside__guides { font-size: 14px; color: var(--stone); padding-left: 17px; margin-top: -4px; }
 .think { margin-top: 32px; padding: 24px 26px; background: var(--pollen-soft); border-radius: 14px; }
 .think p:first-child { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
 .think p:last-child { font-family: var(--serif); font-size: 21px; margin: 0; }

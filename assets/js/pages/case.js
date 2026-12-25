@@ -221,8 +221,22 @@
     var o = c.outside;
     return '<div class="outside"><h3>' + N.esc(o.title) + '</h3>' +
       '<ol>' + o.steps.map(function (s) { return '<li>' + N.rich(s) + '</li>'; }).join('') + '</ol>' +
-      (o.tip ? '<p class="tip">' + N.rich(o.tip) + '</p>' : '') + '</div>' +
+      tips(o.tip) + guides(o.guides) + '</div>' +
       '<div class="think"><p>생각해 보기</p><p>' + N.rich(c.think) + '</p></div>' + asked();
+  }
+
+  // 팁이 길면 배열로 나눠 적어요. 한 줄기로 이어 보이게 한 상자에 담아요
+  function tips(t) {
+    if (!t) return '';
+    return '<div class="tip">' + [].concat(t).map(function (p) { return '<p>' + N.rich(p) + '</p>'; }).join('') + '</div>';
+  }
+
+  // 안전 약속이 나온 기관의 안내와, 활동의 근거가 된 자료로 이어 줘요
+  function guides(list) {
+    if (!list) return '';
+    return '<p class="outside__guides">안전 안내와 자료: ' + list.map(function (g) {
+      return '<a href="' + N.esc(g.url) + '" target="_blank" rel="noopener">' + N.esc(g.title) + '</a>';
+    }).join(', ') + '</p>';
   }
 
   // 이 사례를 보고 떠오른 질문이 질문 노트에 있으면 이어 줘요
