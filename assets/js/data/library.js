@@ -1521,5 +1521,490 @@ NATURE.library = [
       '추를 떨어뜨리자, 틀에 부은 것과 층을 돌리지 않은 것은 여러 조각으로 깨졌어요. 돌려 찍은 것은 두 가지 모두 조각나지 않았어요.'
     ],
     why: '찍는 길만 바꿔도, 잘 깨지는 재료가 충격을 더 견딜 수 있다는 것을 보여 줬어요. 아직 손바닥만 한 덩어리로 한 시험이에요.'
+  },
+
+    {
+      id: 'pitcher-aquaplaning',
+      type: '논문',
+      title: 'Insect aquaplaning: Nepenthes pitcher plants capture prey with the peristome, a fully wettable water-lubricated anisotropic surface',
+      titleKo: '곤충의 수막현상: 물에 젖은 입구 테두리로 먹이를 잡는 벌레잡이통풀',
+      author: 'Holger F. Bohn, Walter Federle',
+      when: '2004',
+      level: 2,
+      journal: 'PNAS 101권, 14138~14143쪽',
+      doi: '10.1073/pnas.0405885101',
+      about: '벌레잡이통풀의 입구 테두리가 젖었을 때만 미끄러워진다는 것을, 보르네오섬 브루나이의 네펜테스 비칼카라타에서 보여 준 논문이에요.',
+      findings: [
+        '테두리가 말라 있을 때는 개미가 지나가도 거의 빠지지 않았어요. 물에 적시자 대부분 빠졌어요.',
+        '테두리에는 밭이랑처럼 솟은 줄이 통 안쪽으로 촘촘하게 뻗어 있어요. 물방울은 그 위에서 1초에 약 20 mm의 빠르기로 얇게 퍼졌어요.',
+        '물막은 개미의 말랑한 발바닥이 붙는 것을 막았어요. 발톱이 버티는 힘은 물막이 아니라 방향에 따라 달라져서, 통 안쪽으로 끌 때 더 약했어요.'
+      ],
+      why: '벌레를 끈끈하게 붙잡는 대신, 발이 붙지 못하게 해서 잡는 함정이 있다는 것을 보여 줬어요.'
+    },
+    {
+      id: 'pitcher-resting-trap',
+      type: '논문',
+      title: 'How to catch more prey with less effective traps: explaining the evolution of temporarily inactive traps in carnivorous pitcher plants',
+      titleKo: '덜 잡는 함정으로 더 많이 잡기: 벌레잡이통풀의 함정이 가끔 쉬는 까닭',
+      author: 'Ulrike Bauer, Walter Federle, Hannes Seidel, T. Ulmar Grafe, Christos C. Ioannou',
+      when: '2015',
+      level: 2,
+      journal: 'Proceedings of the Royal Society B 282권, 20142675',
+      doi: '10.1098/rspb.2014.2675',
+      about: '테두리가 말라 함정이 쉬는 시간이 식물에게 손해인지, 브루나이의 네펜테스 라플레시아나로 알아본 논문이에요.',
+      findings: [
+        '한 그루마다 통을 둘씩 짝지어, 한쪽 테두리만 물로 늘 적셔 뒀어요. 8일 뒤에는 서로 바꿔, 모두 16일 동안 견줬어요.',
+        '그냥 둔 통에는 개미가 모두 339마리, 늘 적셔 둔 통에는 136마리 빠졌어요. 떼로 빠진 몇 번이 이 차이를 만들었어요.',
+        '개미가 아닌 먹이는 거꾸로였어요. 그냥 둔 통에는 151마리, 늘 적셔 둔 통에는 223마리가 빠졌어요.'
+      ],
+      why: '함정이 쉬는 시간이 손해만은 아니라는 것을 숲에서 세어 보여 줬어요. 어떤 먹이를 노리느냐에 따라 좋은 함정도 달라져요.'
+    },
+    {
+      id: 'slips-nature-2011',
+      type: '논문',
+      title: 'Bioinspired self-repairing slippery surfaces with pressure-stable omniphobicity',
+      titleKo: '자연을 본뜬, 스스로 되살아나고 눌러도 버티는 미끄러운 표면',
+      author: 'Tak-Sing Wong 외 6명',
+      when: '2011',
+      level: 3,
+      journal: 'Nature 477권, 443~447쪽',
+      doi: '10.1038/nature10447',
+      about: '벌레잡이통풀처럼 액체를 붙잡아 두어, 무엇이든 잘 달라붙지 않게 한 표면을 발표한 논문이에요. 연구 팀은 이 표면을 SLIPS라고 불렀어요.',
+      findings: [
+        '아주 작은 구멍이 많은 재료에 기름을 스며들게 해서, 겉에 매끈한 기름막을 붙잡아 두었어요.',
+        '물과 원유, 피가 달라붙지 않고 흘러내렸어요. 얼음도 덜 붙었어요.',
+        '흠이 나면 1초 안에 다시 미끄러워졌고, 약 680기압까지 눌러도 버텼어요.'
+      ],
+      why: '틈에 공기를 붙잡는 연잎 방식과 다른 길을 열었어요. 변기에 뿌리는 막도 이 생각을 이어받았어요.'
+    },
+
+  { id: 'reaumur-wasps', type: '논문', title: 'Histoire des Guespes',
+    titleKo: '말벌 이야기',
+    author: '르네 앙투안 페르숄 드 레오뮈르', when: '1719', level: 3,
+    journal: '프랑스 과학 아카데미 논문집 1719년 권, 230~277쪽',
+    url: 'https://archive.org/details/histoiredelacad19acad',
+    about: '프랑스 학자 레오뮈르가 땅속 말벌집을 유리 벌통에 옮겨 놓고, 말벌이 집 짓는 모습을 들여다보며 쓴 글이에요. 1719년 11월에 발표했어요. 말벌이 나무를 긁는 모습은 그 뒤에야 보았고, 1721년에 파리에서 책으로 찍을 때 그 이야기를 더했어요. 이 책을 인터넷 아카이브에서 프랑스어로 무료로 볼 수 있어요.',
+    findings: [
+      '말벌은 반죽 공을 종이 가장자리에 눌러 붙이고, 뒷걸음질하며 띠로 늘여 놓았어요. 그러고는 네 번, 많아야 다섯 번 되짚으며 얇게 폈어요.',
+      '띠의 너비는 2 mm쯤이고 색이 저마다 달랐어요. 말벌이 물고 온 반죽 공의 색도 저마다 달랐어요.',
+      '집의 겉껍질은 아주 얇은 종이를 여러 겹 두른 것이고, 겹 사이는 비어 있었어요.'
+    ],
+    why: '눈으로 본 것을 차례대로 꼼꼼히 적은 글이라, 300년이 지난 지금 읽어도 말벌이 일하는 모습이 그려져요. 1721년에 책으로 찍을 때는 나무로 종이를 만들어 보자고도 권했어요. 다만 그가 본 땅속 말벌이 오늘날의 어느 종인지는 적혀 있지 않아요.' },
+
+  { id: 'schaeffer-paper', type: '책', title: 'Versuche und Muster ohne alle Lumpen oder doch mit einem geringen Zusatze derselben Papier zu machen',
+    titleKo: '낡은 천 없이, 또는 조금만 섞어 종이를 만드는 시험과 견본',
+    author: '야코프 크리스티안 셰퍼', when: '1765', level: 3,
+    url: 'https://archive.org/details/djacobchristian1scha',
+    about: '독일의 목사이자 자연학자인 셰퍼가 낡은 천 대신 여러 식물로 종이를 만들어 보고 쓴 책의 첫 권이에요. 시험마다 만든 종이가 한 장씩 묶여 있어요. 인터넷 아카이브에서 독일어로 무료로 볼 수 있어요.',
+    findings: [
+      '첫 견본은 포플러 솜털, 둘째 견본은 말벌집, 셋째 견본은 톱밥으로 만든 종이예요.',
+      '셰퍼는 말벌집이 없었다면 자기도, 다른 누구도 나무로 종이를 만들 생각을 하지 못했을 것이라고 적었어요.',
+      '말벌집은 바깥 껍질만 골라 찧었고, 낡은 천은 조금도 섞지 않았다고 적었어요.'
+    ],
+    why: '글만이 아니라 그때 만든 종이도 함께 남아서, 뒷사람이 다시 확인할 수 있었어요. 셰퍼는 견본 대부분에 낡은 천을 조금, 흔히 20분의 1쯤 섞었다고 스스로 밝혔어요. 그런데 1898년에 현미경으로 살펴보니 어떤 견본에는 꽤 많이 섞여 있었어요. 독일박물관은 일꾼이 셰퍼 몰래 넣은 것 같다고 설명해요.' },
+
+  { id: 'aerial-am', type: '논문', title: 'Aerial additive manufacturing with multiple autonomous robots',
+    titleKo: '스스로 나는 로봇 여러 대가 함께 쌓는 3D 프린팅',
+    author: 'Ketao Zhang 외 26명', when: '2022', level: 3,
+    journal: 'Nature 609권, 709~717쪽', doi: '10.1038/s41586-022-04988-4',
+    about: '말벌처럼 날아다니며 함께 짓는 동물에서 실마리를 얻어, 드론 여러 대가 일을 나눠 맡아 재료를 쌓는 방법을 시험한 논문이에요.',
+    findings: [
+      '드론 한 대가 거품 재료를 72번 실어 날라 높이 2.05 m의 기둥을 쌓았어요. 그동안 다른 드론은 층마다 모양을 쟀어요.',
+      '드론 두 대는 시멘트 반죽을 28층으로 쌓아 높이 18 cm의 둥근 벽을 만들었어요. 정한 자리에서 5 mm 넘게 벗어나지 않았어요.',
+      '실험실 밖에서 쓰려면 위치를 알아내는 장치를 바꾸고, 재료와 전지를 저절로 갈아 주는 장치도 있어야 한다고 연구진은 적었어요.'
+    ],
+    why: '큰 기계를 세우기 어려운 높고 외진 곳에서도 언젠가 드론으로 짓거나 고칠 수 있을지 살펴본 연구예요. 말벌의 종이를 본뜬 것이 아니라, 날아다니며 일을 나누는 방식을 본떴어요.' },
+
+  { id: 'coral-gap-imaging', type: '논문',
+    title: 'Live Tissue Imaging Shows Reef Corals Elevate pH under Their Calcifying Tissue Relative to Seawater',
+    titleKo: '살아 있는 산호에서 들여다본, 돌을 짓는 살 밑의 물',
+    author: 'Alexander Venn, Eric Tambutté, Michael Holcomb, Denis Allemand, Sylvie Tambutté', when: '2011', level: 3,
+    journal: 'PLOS ONE 6권, e20013', doi: '10.1371/journal.pone.0020013',
+    about: '돌산호 한 종(Stylophora pistillata)을 유리판 위에서 키우고, 유리 밑에서 현미경으로 들여다보며 돌이 생기는 살 밑의 물을 잰 모나코 과학 센터 연구 팀의 논문이에요.',
+    findings: [
+      '살은 대개 돌의 결정과 유리에 닿아 있었고, 군데군데 2~10 µm 떠서 틈을 만들었어요.',
+      '틈 속 물의 [[pH]]는 둘레의 바닷물보다 밝을 때 0.5쯤, 어두울 때 0.2쯤 높았어요. 신맛 성분이 더 적다는 뜻이에요.',
+      '결정이 살과 완전히 떨어진 채 틈 속에 따로 놓인 모습은 한 번도 보이지 않았어요.'
+    ],
+    why: '산호의 살과 돌에 가려 보기 어려웠던 좁은 틈을, 살아 있는 산호에서 바로 들여다보며 쟀어요.' },
+
+  { id: 'coral-gap-chemistry', type: '논문',
+    title: 'Full in vivo characterization of carbonate chemistry at the site of calcification in corals',
+    titleKo: '살아 있는 산호에서 돌이 생기는 자리의 물을 여러 가지로 재 보기',
+    author: 'Duygu S. Sevilgen 외 6명', when: '2019', level: 3,
+    journal: 'Science Advances 5권, eaau7447', doi: '10.1126/sciadv.aau7447',
+    about: '돌산호 한 종(Stylophora pistillata)에서 살 밑의 틈에 아주 가는 센서를 넣어, 그곳의 물이 바닷물과 어떻게 다른지 잰 논문이에요.',
+    findings: [
+      '틈 속 물의 [[pH]]는 바닷물보다 평균 0.4쯤 높았어요. 밝을 때와 어두울 때가 거의 같아서, 2011년 논문과는 달랐어요.',
+      '석회의 재료인 칼슘 [[이온]]과 탄산 이온도 바닷물보다 틈 속에 더 많았어요.',
+      '그래서 석회가 굳기 쉬운 정도가 바닷물의 네 배쯤이었어요.'
+    ],
+    why: '따로따로 재던 값들을 한 종의 산호에서 함께 재어, 산호가 틈 속의 물을 얼마나 바꾸는지 보여 줬어요. 연구 팀은 다른 종에서는 값이 다를 수 있다고 적었어요.' },
+
+  { id: 'coral-reef-carbon', type: '논문',
+    title: 'Declining coral calcification to enhance twenty-first-century ocean carbon uptake by gigatonnes',
+    titleKo: '산호가 돌을 덜 짓게 되면 바다가 빨아들이는 이산화탄소는 얼마나 달라질까',
+    author: 'Lester Kwiatkowski 외 6명', when: '2025', level: 3,
+    journal: 'PNAS 122권, e2501562122', doi: '10.1073/pnas.2501562122',
+    about: '바다가 뜨거워져 산호초가 돌을 덜 짓게 될 때, 바다가 빨아들이는 이산화탄소가 얼마나 달라지는지 컴퓨터로 계산한 논문이에요.',
+    findings: [
+      '지금까지의 연구를 모아, 산호초는 돌을 많이 짓기 때문에 이산화탄소를 거두기보다 내놓는 쪽이었다고 정리했어요.',
+      '산호초의 돌 짓기가 줄면, 이번 세기 중반에 바다가 해마다 이산화탄소를 5억 톤쯤 더 빨아들일 수 있다고 계산했어요.',
+      '지금 산호초가 돌을 얼마나 짓는지 확실하지 않아서, 계산한 값의 폭이 넓어요.'
+    ],
+    why: '산호의 돌 짓기가 이산화탄소를 없애는 일이라는 흔한 이야기를 다시 생각하게 해요. 산호초가 사라져도 좋다는 뜻은 아니에요. 뜨거워지는 바다에서 산호초가 약해진다는 것도 함께 말하는 논문이에요.' },
+
+  {
+    id: 'white-beetle-2007', type: '논문',
+    title: 'Brilliant Whiteness in Ultrathin Beetle Scales',
+    titleKo: '아주 얇은 딱정벌레 비늘의 눈부신 흰색',
+    author: 'Pete Vukusic, Benny Hallam, Joe Noyes', when: '2007', level: 2,
+    journal: 'Science 315권, 348쪽', doi: '10.1126/science.1134666',
+    about: '흰 딱정벌레의 비늘이 그렇게 얇은데도 왜 하얀지 알린 한 쪽짜리 논문이에요.',
+    findings: [
+      '동물의 빛깔은 대개 색소나 가지런한 구조에서 나와요. 흰색은 달라요. 눈에 보이는 모든 색의 빛을 흩어야 해요.',
+      '이 딱정벌레의 흰색은 비늘 속에 있는 아주 작은 입체 짜임에서 나와요.',
+      '이 논문에서 비늘의 두께는 5 µm밖에 안 돼요. 그런데도 아주 하얗고 밝아요.'
+    ],
+    why: '흰 물감 없이도 얇고 하얀 재료를 만들 수 있을지 묻게 한 논문이에요. 뒤에 나온 비늘 연구들이 이 논문을 인용해요.'
+  },
+  {
+    id: 'white-beetle-scattering', type: '논문',
+    title: 'Bright-White Beetle Scales Optimise Multiple Scattering of Light',
+    titleKo: '빛을 여러 번 흩어 하얘지는 딱정벌레 비늘',
+    author: 'Matteo Burresi 외 7명', when: '2014', level: 3,
+    journal: 'Scientific Reports 4권, 6075', doi: '10.1038/srep06075',
+    about: '흰 딱정벌레 두 종류의 비늘에 아주 짧은 빛을 쏘아, 빛이 비늘 속에서 얼마나 자주 흩어지는지 잰 논문이에요.',
+    findings: [
+      '이 논문에서 키포킬루스 비늘의 두께는 8 µm쯤이에요. 그런데도 빛의 70% 넘게 되돌려 보내요.',
+      '빛은 비늘 속 실 사이에서 여러 번 흩어진 뒤에 나와요. 연구진은 실이 대체로 비늘의 납작한 면과 나란히 누워 있어서, 얇아도 빛을 잘 되돌린다고 봐요.',
+      '같은 일을 종이보다 훨씬 적은 재료로 해내요. 연구진은 날아다니는 곤충에게 중요한 점이라고 봐요.'
+    ],
+    why: '비늘이 하얀 까닭을 재어서 보여 준 논문이에요. 이 페이지의 비늘 속 사진도 여기에서 왔어요.'
+  },
+  {
+    id: 'white-beetle-foam-film', type: '논문',
+    title: 'Bio-inspired, large scale, highly-scattering films for nanoparticle-alternative white surfaces',
+    titleKo: '딱정벌레를 본떠 거품으로 하얗게 만든 플라스틱 막',
+    author: 'Julia Syurik 외 7명', when: '2017', level: 3,
+    journal: 'Scientific Reports 7권, 46637', doi: '10.1038/srep46637',
+    about: '독일 카를스루에 공과대학교 연구진이 투명한 플라스틱 막에 이산화탄소로 아주 작은 구멍을 내어 하얗게 만든 논문이에요.',
+    findings: [
+      '투명하던 막은 구멍이 생기자 하얗게 바뀌었어요.',
+      '구멍 난 층의 두께가 9 µm이면 빛의 57%를, 60 µm쯤이면 90%를 되돌려 보냈어요.',
+      '딱정벌레 비늘만큼 하얘지려면 막이 20 µm쯤 되어야 했어요.'
+    ],
+    why: '흰 가루를 넣지 않고 짜임만 바꿔도 하얘진다는 것을 보여 줘요. 이때의 막은 딱정벌레 비늘보다 두꺼워야 했다는 것도 솔직하게 적었어요.'
+  },
+
+  {
+    id: 'seal-trail-following',
+    type: '논문',
+    title: 'Hydrodynamic Trail-Following in Harbor Seals (Phoca vitulina)',
+    titleKo: '물에 남은 흔적을 따라가는 잔점박이물범',
+    author: 'Guido Dehnhardt, Björn Mauck, Wolf Hanke, Horst Bleckmann',
+    when: '2001',
+    level: 2,
+    journal: 'Science 293권, 102~104쪽',
+    doi: '10.1126/science.1060514',
+    about: '눈을 가린 잔점박이물범이 앞서 지나간 작은 잠수함을 수염으로 찾아갈 수 있는지 시험한 논문이에요. 독일 쾰른의 동물원에서 물범 헨리와 닉이 함께했어요.',
+    findings: [
+      '눈을 가린 헨리는 326번 가운데 256번, 닉은 45번 가운데 37번 잠수함을 찾아냈어요.',
+      '잠수함이 도중에 방향을 바꾸면, 물범은 지름길로 가지 않고 같은 자리에서 방향을 바꿨어요.',
+      '스타킹으로 만든 덮개로 헨리의 수염을 가리자, 30번 가운데 한 번도 잠수함을 찾지 못했어요.'
+    ],
+    why: '물범이 가까이 있는 물체만 수염으로 느끼지 않고, 멀리 간 물체가 물에 남긴 흔적도 따라갈 수 있다는 것을 보여 줬어요.'
+  },
+  {
+    id: 'seal-fin-direction',
+    type: '논문',
+    title: 'Hydrodynamic determination of the moving direction of an artificial fin by a harbour seal (Phoca vitulina)',
+    titleKo: '지느러미가 지나간 방향을 알아맞히는 잔점박이물범',
+    author: 'Sven Wieskotten, Guido Dehnhardt, Björn Mauck, Lars Miersch, Wolf Hanke',
+    when: '2010',
+    level: 3,
+    journal: 'Journal of Experimental Biology 213권, 2194~2200쪽',
+    doi: '10.1242/jeb.041699',
+    about: '플라스틱 지느러미가 물속을 지나간 뒤, 눈을 가린 물범 헨리가 그 방향을 얼마나 오래 알아볼 수 있는지 시험한 논문이에요.',
+    findings: [
+      '지느러미가 지나가고 5초 뒤에는 94%, 20초 뒤에는 88%, 35초 뒤에는 71%를 맞혔어요. 40초 뒤부터는 찍는 것과 다르지 않았어요.',
+      '수염을 덮개로 가리면 헨리는 시험을 치르지 못했어요.',
+      '물살을 재 보니, 소용돌이가 놓인 모양과 두 소용돌이 사이의 빠른 물살이 지느러미가 간 방향에 따라 달랐어요. 연구진은 헨리가 이 둘을 썼을 수 있다고 보았어요.'
+    ],
+    why: '흔적이 있는지뿐 아니라, 흔적을 남긴 물체가 어느 쪽으로 갔는지도 물범이 알아낼 수 있다는 것을 보여 줬어요.'
+  },
+  {
+    id: 'whisker-angle-vibration',
+    type: '논문',
+    title: 'Effect of Angle on Flow-Induced Vibrations of Pinniped Vibrissae',
+    titleKo: '물범과 바다사자의 수염은 방향에 따라 어떻게 떨릴까',
+    author: 'Christin T. Murphy, William C. Eberhardt, Benton H. Calhoun, Kenneth A. Mann, David A. Mann',
+    when: '2013',
+    level: 3,
+    journal: 'PLOS ONE 8권, e69872',
+    doi: '10.1371/journal.pone.0069872',
+    about: '물결 모양 수염과 매끈한 수염을 흐르는 물에 세우고, 얼마나 떨리는지 레이저로 잰 논문이에요. 누구나 끝까지 읽을 수 있어요.',
+    findings: [
+      '물결 모양 수염과 매끈한 수염은 떨리는 횟수도, 움직이는 속도도 비슷했어요.',
+      '모양보다 방향이 중요했어요. 납작한 면으로 물살을 받은 수염은 얇은 모서리로 받은 수염보다 떨리는 횟수가 적었지만, 한 번에 훨씬 크게 흔들렸어요.',
+      '2010년의 다른 연구와 결과가 달랐어요. 연구진은 수염을 세운 방향이 달랐기 때문일 수 있다고 적었어요.'
+    ],
+    why: '물결 모양이 떨림을 막는다는 설명을 그대로 믿기 전에, 수염이 놓인 방향도 함께 봐야 한다는 것을 알려 줬어요.'
+  },
+
+    {
+      id: 'dorgan-burrowing-2023',
+      type: '논문',
+      title: 'Fundamentals of burrowing in soft animals and robots',
+      titleKo: '말랑한 동물과 로봇이 굴을 파고 지나가는 기본 원리',
+      author: 'Kelly M. Dorgan, Kathryn A. Daltorio',
+      when: '2023',
+      level: 3,
+      journal: 'Frontiers in Robotics and AI 10권, 1057876',
+      doi: '10.3389/frobt.2023.1057876',
+      about: '지렁이와 갯지렁이 같은 말랑한 동물이 굴을 내고 지나가는 방법을 모아, 로봇과 견준 글이에요.',
+      findings: [
+        '지렁이가 기어갈 때 굵은 마디는 벽을 눌러 버티고, 가는 마디는 움직여요. 굵은 곳은 물결처럼 머리에서 꼬리 쪽으로 옮겨 가요.',
+        '지렁이의 마디 사이에는 칸막이가 있어, 속의 액체가 옆 마디로 흘러가지 않아요. 그래서 꼬리를 잃어도 앞쪽 마디는 계속 움직일 수 있어요.',
+        '지렁이를 닮은 로봇은 대부분 바닥을 기거나 이미 있는 굴을 지나가고, 흙을 밀어내 자리를 만드는 문제는 아직 풀지 못했어요.'
+      ],
+      why: '생물학자와 로봇 공학자가 함께 써서, 동물이 이미 푼 문제와 로봇이 아직 못 푼 문제를 나란히 볼 수 있어요.'
+    },
+    {
+      id: 'quillin-earthworm-force-2000',
+      type: '논문',
+      title: 'Ontogenetic scaling of burrowing forces in the earthworm Lumbricus terrestris',
+      titleKo: '지렁이가 자라는 동안 달라지는 굴 파는 힘',
+      author: 'Kim J. Quillin',
+      when: '2000',
+      level: 2,
+      journal: 'Journal of Experimental Biology 203권, 2757~2770쪽',
+      doi: '10.1242/jeb.203.18.2757',
+      about: '갓 깨어난 새끼부터 다 자란 지렁이까지, 유럽 지렁이가 굴 벽과 막힌 굴 끝을 미는 힘을 잰 논문이에요.',
+      findings: [
+        '무게가 0.012 g인 새끼부터 8.9 g인 다 자란 지렁이까지 재었어요.',
+        '굴을 넓히거나 더 길게 파려고 미는 힘은, 보통 때 굴을 기어가며 벽을 눌러 버티는 힘의 거의 10배였어요.',
+        '새끼는 제 몸무게의 500배를 밀 수 있었고, 다 자란 큰 지렁이는 10배만 밀 수 있었어요. 힘 자체는 큰 지렁이가 더 셌지만, 그 차이는 계산으로 내다본 것보다 작았어요.'
+      ],
+      why: '몸무게가 수백 배 늘어도 힘은 그만큼 늘지 않는다는 것을 재어 보여 줬어요. 작은 지렁이가 제 몸에 견주어 힘이 센 까닭을 알려 줘요.'
+    },
+    {
+      id: 'das-earthworm-robot-2023',
+      type: '논문',
+      title: 'An earthworm-like modular soft robot for locomotion in multi-terrain environments',
+      titleKo: '여러 곳을 지나가는, 지렁이를 닮은 소프트 로봇',
+      author: 'Riddhi Das, Saravana Prashanth Murali Babu, Francesco Visentin, Stefano Palagi, Barbara Mazzolai',
+      when: '2023',
+      level: 2,
+      journal: 'Scientific Reports 13권, 1571',
+      doi: '10.1038/s41598-023-28873-w',
+      about: '젤을 채워 부피가 거의 그대로인 칸 다섯 개를 이어, 지렁이처럼 기어가는 로봇을 만든 논문이에요.',
+      findings: [
+        '칸 속의 주름관을 공기로 늘이면 칸이 가늘고 길어지고, 공기를 빼내면 굵고 짧아져요.',
+        '평평한 바닥에서는 1초에 1.35 mm를 갔어요. 강모를 본뜬 조각을 떼면 0.5 mm로 느려졌어요.',
+        '플라스틱 알갱이 속에서는 깊이 묻힐수록 느려졌어요. 지름 6 cm인 관 속에서는 1초에 0.65 mm를 갔어요.'
+      ],
+      why: '부피가 그대로인 마디와 강모라는 지렁이의 두 가지 비결을, 로봇에 옮겨 하나씩 시험해 봤어요.'
+    },
+
+  {
+    id: 'maple-seed-vortex',
+    type: '논문',
+    title: 'Leading-Edge Vortices Elevate Lift of Autorotating Plant Seeds',
+    titleKo: '날개 앞쪽의 소용돌이로 떠받치는 힘을 키우는, 저절로 도는 씨앗',
+    author: 'David Lentink, William B. Dickson, Johan L. van Leeuwen, Michael H. Dickinson',
+    when: '2009',
+    level: 3,
+    journal: 'Science 324권, 1438~1440쪽',
+    doi: '10.1126/science.1174196',
+    about: '단풍나무 씨앗이 어떻게 그렇게 천천히 내려오는지 밝힌 논문이에요. 크게 만든 모형 씨앗을 기름 속에서 돌리고, 진짜 씨앗은 연기가 흐르는 바람 속에 띄워 살펴봤어요.',
+    findings: [
+      '도는 날개의 앞쪽 가장자리 위에 작은 소용돌이가 생겼고, 떨어져 나가지 않았어요. 그만큼 씨앗을 떠받치는 힘이 커졌어요.',
+      '날개 넓이에 견준 무게가 같다고 치면, 이 소용돌이 덕분에 단풍나무 씨앗은 돌지 않는 여러 씨앗보다 공중에 훨씬 오래 머물러요.',
+      '한자리에 떠서 나는 곤충과 박쥐도 같은 방법으로 큰 힘을 얻어요.'
+    ],
+    why: '엔진도 근육도 없는 씨앗이, 한자리에 떠 있는 곤충이나 박쥐와 같은 방법을 쓴다는 것을 보여 줬어요.'
+  },
+  {
+    id: 'maple-seed-korea',
+    type: '논문',
+    title: '자동회전 비행을 하는 단풍나무 씨앗의 항공역학적 특성',
+    titleKo: '저절로 돌며 내려오는 단풍나무 씨앗과 그 둘레의 공기',
+    author: '손명환',
+    when: '2016',
+    level: 3,
+    journal: '한국항공우주학회지 44권 10호, 843~852쪽',
+    doi: '10.5139/JKSAS.2016.44.10.843',
+    about: '우리나라에서도 자라는 단풍나무(Acer palmatum)의 씨앗을 고속 카메라로 찍고, 둘레의 공기 흐름을 컴퓨터로 계산한 우리말 논문이에요. 누구나 끝까지 읽을 수 있어요.',
+    findings: [
+      '씨앗은 1초에 1.26 m씩 내려오면서 21바퀴쯤 돌았어요. 날개는 19도쯤 들려 있었어요.',
+      '날개 안쪽의 앞부분에 작은 소용돌이가 생겨, 날개 위쪽의 공기 압력이 크게 낮아졌어요.',
+      '계산한 흐름은 다른 연구 팀이 로봇으로 잰 결과와 잘 맞았어요.'
+    ],
+    why: '외국의 다른 단풍나무가 아니라, 우리 곁의 단풍나무 씨앗이 어떻게 내려오는지 숫자로 보여 줬어요.'
+  },
+  {
+    id: 'maple-seed-damage',
+    type: '논문',
+    title: 'Maple samara flight is robust to morphological perturbation and united by a classic drag model',
+    titleKo: '무게가 바뀌고 날개가 잘려도 잘 도는 단풍나무 씨앗',
+    author: 'Breanna M. Schaeffer, Spencer S. Truman, Tadd T. Truscott, Andrew K. Dickerson',
+    when: '2024',
+    level: 2,
+    journal: 'Communications Biology 7권, 248',
+    doi: '10.1038/s42003-024-05913-3',
+    about: '단풍나무 무리 여덟 종의 씨앗이 바람 속에서 어떻게 도는지 잰 논문이에요. 네 종은 무거운 끝을 깎아 내거나 그 위에 왁스를 입혀 무게를 바꿔 봤어요. 날개 뒤쪽을 조금씩 잘라 내는 시험도 했어요. 누구나 끝까지 읽을 수 있어요.',
+    findings: [
+      '무게를 70%까지 늘리거나 줄여도, 도는 동안에는 내려오는 빠르기가 15% 안에서만 달라졌어요. 다만 씨앗이 가장 큰 종은 30%쯤만 무거워져도 돌지 못했어요.',
+      '날개의 얇은 뒤쪽을 잘라 낼수록 조금씩 빨리 내려왔어요. 그래도 계속 돌다가, 넓이가 20~40% 줄었을 때쯤에는 고르게 돌지 못했어요.',
+      '앞쪽 가장자리는 자르지 않았어요. 앞쪽까지 잘라 낸 다른 연구에서는 씨앗이 훨씬 빨리 떨어졌어요.'
+    ],
+    why: '벌레가 먹거나 우박에 맞아 날개가 조금 상해도, 씨앗이 제 할 일을 할 수 있다는 뜻이에요.'
+  },
+
+  { id: 'woodpecker-hammer-head', type: '논문', title: 'Woodpeckers minimize cranial absorption of shocks',
+    titleKo: '충격을 되도록 흡수하지 않는 딱따구리의 머리',
+    author: 'Sam Van Wassenbergh 외 5명', when: '2022', level: 3,
+    journal: 'Current Biology 32권, 3189~3194쪽', doi: '10.1016/j.cub.2022.05.052',
+    about: '딱따구리의 머리가 정말 충격을 흡수하는지, [[고속 카메라]] 영상과 컴퓨터 계산으로 확인한 논문이에요.',
+    findings: [
+      '딱따구리 세 종 여섯 마리가 나무를 쪼는 장면 109개를 살펴봤어요. 눈은 부리만큼, 또는 부리보다 더 갑자기 멈췄어요.',
+      '계산해 보니, 머리가 충격을 흡수하면 나무를 더 얕게 파게 됐어요. 같은 깊이로 파도록 맞추면 뇌를 지키는 이점도 없었어요.',
+      '가장 세게 쪼는 순간에도 뇌가 받는 압력은 사람이 뇌진탕을 입는 압력의 39~60%라고 계산했어요.'
+    ],
+    why: '재 보지 않고 믿어 온 이야기가 맞는지, 살아 있는 새를 찍어 따져 봤어요. 자연을 본뜨기 전에 먼저 재 보는 일이 왜 중요한지 보여 줘요.' },
+
+  { id: 'woodpecker-small-brain', type: '논문', title: 'Why woodpeckers don’t get concussions',
+    titleKo: '딱따구리가 뇌진탕을 입지 않는 까닭',
+    author: 'Sam Van Wassenbergh, Maja Mielke', when: '2024', level: 2,
+    journal: 'Physics Today 77권 1호, 54~55쪽', doi: '10.1063/PT.3.5385',
+    about: '2022년 논문을 쓴 연구자 두 사람이 누구나 읽을 수 있게 쉽게 풀어 쓴 두 쪽짜리 글이에요.',
+    findings: [
+      '딱따구리의 머리가 가장 갑자기 멈출 때는 머리 무게의 400배쯤 되는 힘이 걸렸어요. 사람은 135배쯤이면 뇌진탕을 입을 수 있다고 어림했어요.',
+      '뇌가 받는 압력은 뇌의 앞뒤 길이에 비례해요. 딱따구리 뇌의 길이는 사람 뇌의 7분의 1쯤이에요.',
+      '쿠션 이야기는 1976년에 이미 의심하는 글이 나왔지만, 기사와 방송, 동물원 안내판을 타고 퍼졌어요.'
+    ],
+    why: '증거 없는 이야기가 어떻게 상식처럼 퍼지는지도 함께 들려줘요.' },
+
+  { id: 'woodpecker-brain-marks', type: '논문', title: 'Tau accumulations in the brains of woodpeckers',
+    titleKo: '딱따구리의 뇌에 쌓인 타우 단백질',
+    author: 'George Farah, Donald Siwek, Peter Cummings', when: '2018', level: 3,
+    journal: 'PLOS ONE 13권, e0191526', doi: '10.1371/journal.pone.0191526',
+    about: '박물관에 보존된 딱따구리의 뇌에 다친 흔적이 있는지 살핀 논문이에요.',
+    findings: [
+      '딱따구리 열 마리와 나무를 쪼지 않는 새 다섯 마리의 뇌를 물들여 견주었어요.',
+      '은으로 물들이자 딱따구리 여덟 마리의 뇌에서 자국이 보였고, 쪼지 않는 새에서는 보이지 않았어요.',
+      '딱따구리 열 마리 가운데 세 마리는 다른 방법으로도 살폈어요. 그중 두 마리에서 타우 단백질이 쌓인 자리가 나왔어요. 타우는 머리를 자주 다친 사람의 뇌에서도 쌓인 채 발견되는 단백질이에요.'
+    ],
+    why: '연구진은 이 자국이 새에게 해로운지는 모른다고 적었어요. ‘딱따구리는 뇌를 다치지 않는다’고 딱 잘라 말할 수 없는 까닭이에요.' },
+
+    {
+      id: 'manta-ricochet',
+      type: '논문',
+      title: 'Manta rays feed using ricochet separation, a novel nonclogging filtration mechanism',
+      titleKo: '먹이를 튕겨서 거르는 만타가오리: 잘 막히지 않는 새로운 방식',
+      author: 'Raj V. Divi, James A. Strother, E. W. Misty Paig-Tran',
+      when: '2018',
+      level: 2,
+      journal: 'Science Advances 4권, eaat9533',
+      doi: '10.1126/sciadv.aat9533',
+      about: '만타가오리의 거름망을 본떠 3D 프린터로 모형을 만들고, 물과 알갱이가 그 위를 어떻게 지나가는지 살펴본 논문이에요.',
+      findings: [
+        '틈보다 작은 알갱이를 흘렸는데도, 거름망의 빗살이 물을 맞는 방향에 따라 19% 또는 62%가 걸러졌어요. 막힌 곳은 보이지 않았어요.',
+        '틈마다 작은 소용돌이가 갇혀 돌았고, 물은 그 둘레를 돌아 틈으로 빠졌어요.',
+        '계산해 보니 알갱이는 빗살 끝에 부딪혀, 틈에서 먼 빠른 물살로 튕겨 돌아갔어요.'
+      ],
+      why: '거름망이 막히지 않고도 거를 수 있다는 것을 보여 줘서, 세탁기 필터 같은 연구의 본보기가 됐어요.'
+    },
+    {
+      id: 'mobula-balance',
+      type: '논문',
+      title: 'Permeability–selectivity trade-off for a universal leaky channel inspired by mobula filters',
+      titleKo: '쥐가오리 무리의 거름망에서 본 물 빼기와 거르기의 줄다리기',
+      author: 'Xinyu Mao, Irmgard Bischofberger, Anette E. Hosoi',
+      when: '2024',
+      level: 3,
+      journal: 'PNAS 121권, e2410018121',
+      doi: '10.1073/pnas.2410018121',
+      about: '비스듬한 판을 늘어놓은 통로에 물을 흘리는 실험과 계산으로, 거름망이 먹기와 숨쉬기를 어떻게 함께 해내는지 따져 본 논문이에요.',
+      findings: [
+        '틈으로 빠지는 물이 많을수록 숨쉬기에는 좋지만, 작은 먹이도 더 많이 새어 나가요.',
+        '물이 빨라지자 틈 어귀에 소용돌이가 생겼고, 그때 더 작은 알갱이까지 걸러졌어요.',
+        '계산해 보니 만타가오리를 비롯한 쥐가오리 무리 열 종은 모두 숨도 쉬고 먹이도 거를 수 있는 범위에 들었어요.'
+      ],
+      why: '잘 거르는 것만으로 좋은 거름망이 되지는 않아요. 물이 얼마나 잘 빠지는지도 함께 보아야 한다는 것을 알려 줘요.'
+    },
+    {
+      id: 'mobula-filters-2025',
+      type: '논문',
+      title: 'Form and Function in Mobulids: A Comparative Analysis of Filter Morphology With Bioinspiration Applications',
+      titleKo: '쥐가오리 무리 일곱 종의 거름망 견주어 보기',
+      author: 'J. B. Teeple, S. R. Kahane-Rapport, K. E. Cohen, L. Hamann, J. A. Strother, E. W. M. Paig-Tran',
+      when: '2025',
+      level: 3,
+      journal: 'Integrative and Comparative Biology 65권, 1576~1600쪽',
+      doi: '10.1093/icb/icaf142',
+      about: '만타가오리를 비롯한 쥐가오리 무리 일곱 종의 표본을 엑스선 촬영과 가까이서 찍은 사진으로 살펴, 거름망이 어떻게 닮고 다른지 견준 논문이에요.',
+      findings: [
+        '예전에는 이 무리가 먹이를 체로 치듯 거르거나 끈끈한 곳에 붙여 거른다고 널리 믿었어요. 지금은 거름망이 거의 막히지 않는다는 점을 들어 체와는 다르다고 봐요.',
+        '틈의 크기는 종마다 달랐지만, 비스듬한 빗살이 줄지어 있는 기본 모양은 비슷했어요.',
+        '살아 있는 가오리의 입속에서 물이 정확히 어떻게 흐르는지는 아직 분명하지 않아요.'
+      ],
+      why: '아는 것과 모르는 것을 나누어 적었어요. 거름망을 본뜨려는 사람이 어디부터 살펴야 할지 알려 줘요.'
+    },
+
+  {
+    id: 'dung-beetle-milky-way',
+    type: '논문',
+    title: 'Dung Beetles Use the Milky Way for Orientation',
+    titleKo: '은하수를 보고 방향을 잡는 소똥구리',
+    author: 'Marie Dacke, Emily Baird, Marcus Byrne, Clarke H. Scholtz, Eric J. Warrant',
+    when: '2013',
+    level: 2,
+    journal: 'Current Biology 23권, 298~300쪽',
+    doi: '10.1016/j.cub.2012.12.034',
+    about: '아프리카에서 밤에 일하는 소똥구리가 별빛만 있는 밤에도 똑바로 가는지 들판과 천체 투영관에서 시험한 논문이에요. 2025년 8월에 이 논문을 바로잡는 한 쪽짜리 글이 나왔는데 읽지 못해서, 여기에는 요약에 적힌 결과를 숫자 없이 옮겼어요. 2025년 12월에는 유럽 숲의 똥 먹는 딱정벌레를 비슷하게 시험한 논문(Kaunath 외 3명)도 나왔어요.',
+    findings: [
+      '별이 보이는 밤에는 공을 굴리며 곧은길로 갔어요.',
+      '구름이 하늘을 덮자 똑바로 가지 못했어요.',
+      '천체 투영관에서는 별이 가득한 하늘에서나 은하수만 있는 하늘에서나 똑같이 방향을 잘 잡았어요.'
+    ],
+    why: '작은 곤충도 별 하나가 아니라 은하수 전체를 길잡이로 삼을 수 있다는 것을 보여 줬어요.'
+  },
+  {
+    id: 'dung-beetle-dance',
+    type: '논문',
+    title: 'The Dung Beetle Dance: An Orientation Behaviour?',
+    titleKo: '소똥구리의 춤은 방향을 잡는 몸짓일까',
+    author: 'Emily Baird, Marcus J. Byrne, Jochen Smolka, Eric J. Warrant, Marie Dacke',
+    when: '2012',
+    level: 2,
+    journal: 'PLOS ONE 7권, e30211',
+    doi: '10.1371/journal.pone.0030211',
+    about: '낮에 일하는 소똥구리가 공 위에 올라가 빙 도는 까닭을 남아프리카공화국의 농장에서 알아본 논문이에요. 누구나 끝까지 읽을 수 있고, 춤추는 영상도 있어요.',
+    findings: [
+      '공을 굴리기 전에 31마리 가운데 19마리가 공 위에서 춤을 췄어요.',
+      '굴리던 길에서 벗어나게 하면 춤을 더 자주 췄어요. 거울로 해의 위치가 달라 보이게 하자 32마리 가운데 19마리가 춤을 췄어요.',
+      '소똥구리는 정해진 곳을 찾아가는 것이 아니라, 똥 무더기에서 되도록 곧장 멀어지려 한다고 연구진은 설명해요.'
+    ],
+    why: '공 위의 춤이 방향을 잡고, 잃은 방향을 되찾는 몸짓으로 보인다는 것을 여러 시험으로 알려 줬어요.'
+  },
+  {
+    id: 'milky-way-camera',
+    type: '논문',
+    title: 'A Deep Learning Biomimetic Milky Way Compass',
+    titleKo: '은하수를 나침반으로 쓰는 카메라',
+    author: 'Yiting Tao 외 7명',
+    when: '2024',
+    level: 3,
+    journal: 'Biomimetics 9권, 620',
+    doi: '10.3390/biomimetics9100620',
+    about: '자동차 지붕의 카메라로 찍은 밤하늘 사진에서 은하수를 찾고, 차가 얼마나 돌았는지 잰 논문이에요. 누구나 끝까지 읽을 수 있어요.',
+    findings: [
+      '2023년 7월 호주 남부의 불빛이 드문 시골길을 세 시간쯤 달리며 하늘을 찍었어요.',
+      'GPS로 잰 방향과 견주자 곧은길에서는 잘 맞았고, 모퉁이에서는 5~10° 어긋나기도 했어요.',
+      '차가 돌 때의 흔들림이나 전깃줄 때문에 방향을 재지 못한 사진도 있었어요.'
+    ],
+    why: '소똥구리가 쓰는 길잡이를 사람의 기계도 읽을 수 있는지, 실제 밤길에서 시험했어요.'
   }
 ];

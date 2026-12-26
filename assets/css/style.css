@@ -882,6 +882,150 @@ circle.dg-tg-halo { fill: #ECE5D6; }
 .dg-ms-crack { fill: none; stroke: #C4562E; stroke-linecap: round; }
 .dg-ms-view { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
 
+.dg-pp-inside { fill: #EEF3EA; }
+.dg-pp-wall { fill: none; stroke: var(--moss); stroke-width: 5; stroke-linecap: round; }
+.dg-pp-lid { stroke: var(--moss); stroke-width: 2; stroke-linejoin: round; }
+.dg-pp-lip { fill: none; stroke: var(--moss-deep); stroke-width: 7; stroke-linecap: round; }
+.dg-pp-back { fill: none; stroke: #7FA487; stroke-width: 7; }
+.dg-pp-ridge { fill: none; stroke: var(--moss-deep); stroke-width: 1.2; }
+.dg-pp-film { fill: none; stroke: #6DB5CE; stroke-width: 6; stroke-linecap: round; }
+.dg-pp-beam { fill: none; stroke: var(--pollen); stroke-width: 1.5; }
+.dg-pp-leg { stroke-width: 1.6; }
+.dg-pp-shin { fill: none; stroke: #3B3A34; stroke-width: 18; stroke-linecap: round; }
+.dg-pp-toe { fill: none; stroke: #3B3A34; stroke-width: 13; stroke-linecap: round; }
+.dg-pp-pad { fill: #8C7A62; stroke: #3B3A34; stroke-width: 1.5; }
+/* 말벌집: 종이 띠와 흙 띠, 말벌 */
+.dg-wn-old { fill: #CFCABD; stroke: #8F897B; stroke-width: 1.5; stroke-linejoin: round; }
+.dg-wn-grain { fill: none; stroke: #ABA594; stroke-width: 1.2; stroke-linecap: round; }
+.dg-wn-fresh { fill: #C58B55; }
+.dg-wn-fiber { fill: none; stroke: #8A5B31; stroke-width: 1.4; stroke-linecap: round; }
+.dg-wn-fiber--thin { stroke-width: 1; opacity: .45; }
+.dg-wn-pulp { fill: #8D6239; }
+.dg-wn-pulpline { fill: none; stroke: #C39A6B; stroke-width: 1.3; stroke-linecap: round; }
+.dg-wn-strip--a { fill: #EFE2C6; }
+.dg-wn-strip--b { fill: #CFA06A; }
+.dg-wn-strip--c { fill: #BCAE96; }
+.dg-wn-strip--d { fill: #E2C69B; }
+.dg-wn-strip--e { fill: #A98359; }
+.dg-wn-wet { fill: #6E4A29; stroke: var(--pollen); stroke-width: 3; stroke-linejoin: round; }
+.dg-wn-earth { fill: #CDB08A; stroke: #A98A62; stroke-width: 1; }
+.dg-wn-earth--b { fill: #C3A37B; }
+.dg-wn-mud { fill: #7D5A3A; }
+.dg-wn-shine { fill: none; stroke: #B28F6A; stroke-width: 2.4; stroke-linecap: round; }
+.dg-wn-dark { fill: #2F2B26; }
+.dg-wn-yellow { fill: #E9C443; }
+.dg-wn-band { fill: none; stroke: #2F2B26; stroke-width: 5; }
+.dg-wn-feeler { fill: none; stroke: #2F2B26; stroke-width: 2; stroke-linecap: round; }
+.dg-wn-leg { fill: none; stroke: #C98F1B; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.dg-wn-leg--far { stroke: #8F6A22; stroke-width: 2; }
+.dg-wn-wing { fill: #FFFFFF; fill-opacity: .8; stroke: #8F897B; stroke-width: 1.2; stroke-linejoin: round; }
+.dg-wn-larva { fill: #F6EFDD; stroke: #B7A284; stroke-width: 1.2; }
+.dg-wn-room { fill: #FFFFFF; stroke: var(--moss); stroke-width: 2.2; stroke-linejoin: round; }
+.dg-wn-wall { fill: none; stroke: #C3A37B; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.dg-wn-wall--in { stroke-width: 7; }
+.dg-wn-arm { fill: none; stroke: #8CA3AD; stroke-width: 2.4; stroke-linejoin: round; }
+.dg-wn-nozzle { fill: var(--sea-soft); stroke: var(--sea); stroke-width: 2; stroke-linejoin: round; }
+.dg-wn-dot { fill: var(--stone); }
+.dg-cr-zoom { fill: none; stroke: var(--pollen); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.dg-cr-old { fill: #F6F1E4; stroke: #9A8E76; stroke-width: 1.4; stroke-linejoin: round; }
+.dg-cr-new { fill: var(--pollen); stroke: #9A8E76; stroke-width: 1.2; stroke-linejoin: round; }
+.dg-cr-gap { fill: #F2F8FA; }
+.dg-cr-armedge { fill: none; stroke: #A9705C; stroke-width: 8; stroke-linecap: round; }
+.dg-cr-arm { fill: none; stroke: #E2B4A2; stroke-width: 5.4; stroke-linecap: round; }
+.dg-cr-tip { fill: #FFF8F2; }
+.dg-cr-mouth { fill: #C98F7B; stroke: #A9705C; stroke-width: 1.2; }
+.dg-cr-stuff { fill: #FFFFFF; stroke: #6F6654; stroke-width: 1.4; }
+.dg-cr-sour { fill: #D9822B; }
+.dg-cr-grain { fill: #E6CFA2; stroke: #A98F5B; stroke-width: 1.4; stroke-linejoin: round; }
+.dg-cr-germ { fill: var(--moss); stroke: #FFFFFF; stroke-width: 1; }
+.dg-cr-tile { fill: #F1EADB; stroke: #9A8E76; stroke-width: 1.4; stroke-linejoin: round; }
+.dg-cr-speck { fill: #D8BF8C; }
+.dg-cr-speck--dark { fill: #A39A86; }
+.dg-cr-speck--pale { fill: #FFFFFF; }
+/* 흰 딱정벌레 */
+.dg-wb-glass { fill: #DCEBEE; stroke: #7F8E88; stroke-width: 1.1; }
+.dg-wb-thread { fill: none; stroke: #7F8E88; stroke-width: 7; stroke-linecap: round; }
+.dg-wb-thread--in { stroke: #DCEBEE; stroke-width: 4.8; }
+.dg-wb-thread--far { stroke: #E3EBEB; stroke-width: 5; }
+.dg-wb-halo { fill: none; stroke: #fff; stroke-width: 5.6; stroke-opacity: .8; stroke-linejoin: round; }
+.dg-wb-light { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.dg-wb-light--r { stroke: #C4562E; }
+.dg-wb-light--g { stroke: #4F9A52; }
+.dg-wb-light--b { stroke: #2F6FB3; }
+.dg-wb-head { fill: #4F9A52; }
+.dg-wb-dot { fill: var(--ink); }
+.dg-sw-way { fill: none; stroke: #5B94B5; stroke-width: 2; stroke-dasharray: 3 4; }
+.dg-sw-trail { fill: none; stroke: #C9930F; stroke-width: 2; stroke-linecap: round; }
+.dg-sw-own { fill: none; stroke: #3F73A8; stroke-width: 1.9; stroke-linecap: round; }
+.dg-sw-own--small { stroke-width: 1.3; }
+.dg-sw-head { fill: #7F8C83; }
+.dg-sw-mask { fill: #fff; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.dg-sw-tail { fill: none; stroke: #8F9BA1; stroke-width: 4; stroke-linecap: round; }
+.dg-ew-soil { fill: #B99A78; }
+.dg-ew-grain { fill: #A08264; }
+.dg-ew-tunnel { fill: #F4EADB; }
+.dg-ew-pipe { fill: #B4BEC0; }
+.dg-ew-bore { fill: #F1F5F5; }
+.dg-ew-seg { stroke: #7A4A3A; stroke-width: 1.4; stroke-linejoin: round; }
+.dg-ew-bag { stroke: var(--sea); stroke-width: 1.8; stroke-linejoin: round; }
+.dg-ew-reach { fill: #EFC9BA; }
+.dg-ew-reach--human { fill: #D3E5EB; }
+.dg-ew-hold { fill: var(--pollen); }
+.dg-ew-bristle { fill: none; stroke: #5A3527; stroke-width: 1.5; stroke-linecap: round; }
+.dg-ew-ring { fill: var(--sea); }
+.dg-ew-post { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.dg-ew-pin { fill: var(--ink); }
+.dg-mp-wing { fill: #CFE0CD; stroke: var(--moss); stroke-width: 1.2; stroke-linejoin: round; }
+.dg-mp-vein { fill: none; stroke: var(--moss); stroke-width: .9; stroke-linecap: round; opacity: .75; }
+.dg-mp-edge { fill: none; stroke: var(--moss-deep); stroke-width: 2.8; stroke-linecap: round; }
+.dg-mp-nut { fill: var(--moss-deep); }
+.dg-mp-path { fill: none; stroke: #C9930F; stroke-width: 1.7; stroke-dasharray: 5 5; stroke-linecap: round; }
+.dg-mp-plate { fill: #8DB58F; stroke: var(--moss-deep); stroke-width: 1.4; stroke-linejoin: round; }
+.dg-mp-whirl { stroke: #C9930F; stroke-width: 2.2; }
+.dg-mp-board { fill: #EAF4F7; stroke: var(--sea); stroke-width: 1.3; stroke-linejoin: round; }
+.dg-mp-strap { fill: #5D7480; }
+.dg-mp-side { fill: #0E586B; }
+.dg-mp-prop { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.dg-mp-prop--on { fill: var(--sea); fill-opacity: .22; stroke: var(--sea); stroke-width: 1; stroke-opacity: .6; }
+.dg-mp-hub { fill: var(--ink); }
+.dg-mp-cut { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+/* 딱따구리 */
+.dg-wp-face { fill: #fff; stroke: #3B3A34; stroke-width: 1.6; stroke-linejoin: round; }
+.dg-wp-cap { fill: #2B2B28; }
+.dg-wp-red { fill: #C4392E; }
+.dg-wp-beak { fill: #6F7A78; stroke: #3B3A34; stroke-width: 1.2; stroke-linejoin: round; }
+.dg-wp-ok { fill: none; stroke: var(--moss); stroke-width: 3.4; }
+.dg-wp-no { fill: none; stroke: var(--stone); stroke-width: 3.4; stroke-linecap: round; }
+.dg-wp-brain { fill: #F6E3DB; }
+.dg-mr-path { fill: none; stroke: #8C6D12; stroke-width: 2.2; stroke-dasharray: 6 5; stroke-linecap: round; }
+.dg-mr-head { fill: #8C6D12; }
+.dg-mr-water { fill: var(--sea); font-weight: 700; }
+.dg-mr-bowl { fill: #F0F3F4; }
+.dg-mr-mesh { fill: none; stroke: #D5DEE3; stroke-width: 1; }
+.dg-db-sky { fill: #26314A; }
+.dg-db-band { fill: none; stroke-opacity: .42; }
+.dg-db-dim { stop-color: #DCE5FA; stop-opacity: .38; }
+.dg-db-lit { stop-color: #F1F4FF; stop-opacity: 1; }
+.dg-db-star { fill: #F8FAFF; }
+.dg-db-streak { fill: none; stroke: #F4F6FB; stroke-width: 1.8; stroke-opacity: .5; stroke-linecap: round; stroke-linejoin: round; }
+.dg-db-angle { fill: none; stroke: #FFD45C; stroke-width: 3; stroke-linecap: round; }
+.dg-db-angle--dash { stroke-width: 2.4; stroke-dasharray: 5 6; }
+.dg-db-wedge { fill: #FFD45C; fill-opacity: .32; }
+.dg-db-tip { fill: #FFD45C; }
+.dg-db-cloudy { fill: #7A8591; }
+.dg-db-cloud { fill: #B4BCC5; }
+.dg-db-ball { fill: #8F6A45; stroke: #5E4227; stroke-width: 1.2; }
+.dg-db-dung { fill: #6E5034; }
+.dg-db-crumb { fill: none; stroke: #A98659; stroke-width: 1.8; stroke-linecap: round; }
+.dg-db-leg { stroke-width: 2; }
+.dg-db-seam { fill: none; stroke: #6F6F68; stroke-width: 1; }
+.dg-db-road { fill: #BCC4CA; }
+.dg-db-lane { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 12 9; }
+.dg-db-tyre { fill: #33393D; }
+.dg-db-car { fill: var(--sea); }
+.dg-db-glass { fill: #D6EAF0; }
+.dg-db-point { fill: none; stroke: var(--stone); stroke-width: 1.4; stroke-linecap: round; }
+
 /* 연잎 기울이기: 사용자가 버튼을 눌렀을 때만 움직여요 */
 .dg-lotus .leaf { transform-box: fill-box; transform-origin: center; transition: transform .6s ease; }
 .dg-lotus .drop { transition: transform 1.3s cubic-bezier(.55, 0, .85, .6) .45s; }
@@ -1177,7 +1321,7 @@ a.kin__row:hover b { text-decoration: underline; text-decoration-color: var(--mo
   .nav { margin-inline: -10px; }
   .nav ul { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 2px; }
   .nav a { padding: 7px 10px; }
-  /* 질문이 19개라, 좁은 화면에서는 몇 개만 먼저 보이고 여백도 줄여 첫 화면에 '자연이 찾은 답'이 들어오게 해요 */
+  /* 질문이 21개라, 좁은 화면에서는 몇 개만 먼저 보이고 여백도 줄여 첫 화면에 '자연이 찾은 답'이 들어오게 해요 */
   .ask { padding-top: 32px; }
   .ask__lead { margin-top: 20px; }
   .ask__choices { margin: 18px -8px 0; gap: 2px 0; }

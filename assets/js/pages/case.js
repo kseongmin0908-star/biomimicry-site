@@ -79,7 +79,7 @@
     var lv = N.levels[c.level];
     return '<div class="glance">' +
       '<dl class="case-meta">' +
-        '<div><dt>생물</dt><dd>' + N.esc(c.organism) + (c.sciName ? (/^[A-Z][a-z]+(formes|idae|inae|oidea|aceae|ales|eae|ptera|poda|acea|odea|idea)$/.test(c.sciName) ? ' ' + N.esc(c.sciName) : ' <i>' + N.esc(c.sciName) + '</i>') : '') + '</dd></div>' +
+        '<div><dt>생물</dt><dd>' + N.esc(c.organism) + (c.sciName ? (/^[A-Z][a-z]+(formes|idae|inae|oidea|aceae|ales|eae|ptera|poda|acea|odea|idea|ractinia)$/.test(c.sciName) ? ' ' + N.esc(c.sciName) : ' <i>' + N.esc(c.sciName) + '</i>') : '') + '</dd></div>' +
         '<div><dt>무리</dt><dd>' + N.esc(c.group) + '</dd></div>' +
         (lv ? '<div><dt>흉내 낸 수준</dt><dd>' + lv.name + '<span class="muted" style="font-weight:400">, ' + lv.text + '</span></dd></div>' : '') +
       '</dl>' +
@@ -176,7 +176,7 @@
   /* ------------------------------------------------------------ 6. 논문과 사람 */
   function paperCard(b) {
     var link = N.bookLink(b);
-    var label = b.type === '특허' ? '특허의 핵심' : '이 논문이 밝힌 것';
+    var label = b.type === '특허' ? '특허의 핵심' : b.type === '책' ? '이 책이 밝힌 것' : '이 논문이 밝힌 것';
     return '<article class="paper">' +
       '<div class="paper__top"><span class="badge badge--type">' + N.esc(b.type) + '</span>' + N.level(b.level) + '</div>' +
       '<h3>' + N.esc(b.titleKo) + '</h3>' +
