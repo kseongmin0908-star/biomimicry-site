@@ -49,10 +49,7 @@
   });
 
   // case.html?id=lotus#how 처럼 들어왔을 때, 내용이 그려진 뒤 그 단계로 이동
-  if (location.hash) {
-    var target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
-  }
+  if (location.hash) N.arriveAt(document.getElementById(location.hash.slice(1)));
 
   function stepTitle(s, n) {
     return '<h2 class="step__title" id="t-' + s.id + '"><span class="step__n" aria-hidden="true">' + n + '</span>' + s.title + '</h2>';

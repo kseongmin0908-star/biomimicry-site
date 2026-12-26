@@ -62,23 +62,30 @@
   }
 
   // 주소에 질문 이름이 있으면 그 질문을 펼쳐요
-  function openFromHash() {
+  function openFromHash(e) {
     var d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!d || !d.classList.contains('q')) return;
     d.open = true;
-    d.scrollIntoView();
+    if (e) d.scrollIntoView(); // 이 페이지 안에서 다른 질문의 링크를 눌렀어요
+    else N.arriveAt(d);
   }
   window.addEventListener('hashchange', openFromHash);
+  // 다녀오거나 새로 고쳤으면 펼쳐 두었던 질문을 모두 다시 펼쳐요. 글의 길이가 같아야 읽던 자리로 돌아올 수 있어요
+  var kept = N.reopened && history.state && history.state.open || [];
+  kept.forEach(function (id) { var d = document.getElementById(id); if (d) d.open = true; });
   openFromHash();
 
-  // 펼친 질문을 주소에 적어 둬요. 다른 이야기를 읽고 뒤로 돌아와도 그 질문이 펼쳐져 있어요
+  // 펼친 질문을 주소와 방문 기록에 적어 둬요. 다른 이야기를 읽고 뒤로 돌아와도 그 질문들이 펼쳐져 있어요
   root.addEventListener('click', function (e) {
     var s = e.target.closest && e.target.closest('.q > summary');
     if (!s) return;
     var d = s.parentNode, name = '#' + d.id; // 누른 순간에는 아직 바뀌기 전이에요
-    if (d.open && location.hash !== name) return;
+    var open = N.questions.map(function (q) { return q.id; }).filter(function (id) {
+      return id === d.id ? !d.open : document.getElementById(id).open;
+    });
+    var url = !d.open ? name : location.hash === name ? location.pathname + location.search : location.href;
     try {
-      history.replaceState(null, '', d.open ? location.pathname + location.search : name);
+      history.replaceState({ open: open }, '', url);
     } catch (err) { /* 적지 못해도 읽는 데는 문제없어요 */ }
   });
 

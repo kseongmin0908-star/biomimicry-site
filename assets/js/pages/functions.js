@@ -33,8 +33,5 @@
   }).join('');
 
   // 다른 페이지에서 #기능 으로 들어왔을 때, 내용이 그려진 뒤 그 자리로 이동
-  if (location.hash) {
-    var target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
-  }
+  if (location.hash) N.arriveAt(document.getElementById(location.hash.slice(1)));
 })();

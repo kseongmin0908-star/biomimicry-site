@@ -18,8 +18,5 @@
     return '<li id="' + p.id + '"><h3>' + N.esc(p.name) + '</h3><p>' + N.esc(p.text) + '</p><p class="ex">' + ex + '</p></li>';
   }).join('');
 
-  if (location.hash) {
-    var target = document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
-  }
+  if (location.hash) N.arriveAt(document.getElementById(location.hash.slice(1)));
 })();

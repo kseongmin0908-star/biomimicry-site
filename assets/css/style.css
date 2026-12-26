@@ -300,6 +300,7 @@ html.lightbox-open { overflow: hidden; }
 }
 .ask__choices button:hover { background: var(--paper-deep); color: var(--ink); }
 .ask__choices button[aria-pressed="true"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px var(--pollen); border-radius: 0; }
+.ask__more { display: none; } /* 넓은 화면에서는 질문이 모두 보여서 필요 없어요 */
 
 .answers { margin-top: 40px; }
 .answers__title { font-size: 15px; font-family: var(--sans); font-weight: 600; color: var(--moss-deep); margin-bottom: 16px; }
@@ -862,6 +863,25 @@ circle.dg-tg-halo { fill: #ECE5D6; }
 .dg-me-weak { stroke-width: 1.8; stroke-linejoin: round; }
 .dg-me-bump { fill: #8DB58F; fill-opacity: .55; stroke: var(--moss); stroke-width: 1.6; stroke-linejoin: round; }
 
+.dg-dl-hair { fill: none; stroke: var(--moss); stroke-width: 1.2; stroke-linecap: round; opacity: .85; }
+.dg-dl-hair--top { stroke-width: .45; }
+.dg-dl-stalk { fill: none; stroke: #A08A6C; stroke-width: 2; stroke-linecap: round; }
+.dg-dl-bubble { fill: var(--pollen-soft); fill-opacity: .6; stroke: #C9930F; stroke-width: 1.4; stroke-dasharray: 4 4; }
+.dg-dl-whirl { fill: none; stroke: #C9930F; stroke-width: 1.9; }
+.dg-dl-thin { stroke-width: 1.6; stroke-dasharray: 4 4; }
+.dg-dl-disc { fill: #D3D9D1; stroke: var(--stone); stroke-width: 1.5; }
+.dg-dl-mass { fill: var(--moss); }
+.dg-ms-layer { fill: #E3EEDF; stroke: var(--moss-deep); stroke-width: 1; }
+.dg-ms-layer-side { fill: #6E9A74; }
+.dg-ms-cap { fill: #A9C6A9; stroke: var(--moss-deep); stroke-width: 1; }
+.dg-ms-cap-side { fill: var(--moss-deep); }
+.dg-ms-wave { fill: none; stroke: var(--moss-deep); stroke-width: 1.6; }
+.dg-ms-plate { fill: #DCEDF2; stroke: var(--sea); stroke-width: 1; }
+.dg-ms-plate-side { fill: #5E9DB2; }
+.dg-ms-fiber { fill: none; stroke: var(--sea); stroke-width: 1.6; stroke-linecap: round; }
+.dg-ms-crack { fill: none; stroke: #C4562E; stroke-linecap: round; }
+.dg-ms-view { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+
 /* 연잎 기울이기: 사용자가 버튼을 눌렀을 때만 움직여요 */
 .dg-lotus .leaf { transform-box: fill-box; transform-origin: center; transition: transform .6s ease; }
 .dg-lotus .drop { transition: transform 1.3s cubic-bezier(.55, 0, .85, .6) .45s; }
@@ -1157,11 +1177,14 @@ a.kin__row:hover b { text-decoration: underline; text-decoration-color: var(--mo
   .nav { margin-inline: -10px; }
   .nav ul { display: grid; grid-template-columns: repeat(3, max-content); gap: 0 2px; }
   .nav a { padding: 7px 10px; }
-  /* 질문이 17개라, 좁은 화면에서는 여백을 줄여 첫 화면에서 '자연이 찾은 답'까지 보이게 해요 */
+  /* 질문이 19개라, 좁은 화면에서는 몇 개만 먼저 보이고 여백도 줄여 첫 화면에 '자연이 찾은 답'이 들어오게 해요 */
   .ask { padding-top: 32px; }
   .ask__lead { margin-top: 20px; }
   .ask__choices { margin: 18px -8px 0; gap: 2px 0; }
   .ask__choices button { font-size: 15px; padding: 7px 8px; }
+  .ask__choices:not(.is-open) .ask__rest:not(.is-now) { display: none; }
+  .ask__more { display: block; }
+  .ask__more button { color: var(--moss-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
   .answers { margin-top: 28px; }
   .case-head { padding-block: 24px 32px; }
   .crumb { margin-bottom: 8px; }

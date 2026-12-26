@@ -57,6 +57,14 @@
   };
   N.caseUrl = function (id) { return 'case.html?id=' + encodeURIComponent(id); };
 
+  // 뒤로 가기나 새로 고침으로 다시 열린 페이지인가요? 그때는 브라우저가 읽던 자리를 되찾아 줘요.
+  // 다만 크롬은 글의 높이를 재기 전이면 읽던 자리 대신 주소의 #이름 자리로 가서, 글을 다 그린 뒤 높이를 한 번 재게 해요.
+  var opened = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  N.reopened = !!opened && (opened.type === 'back_forward' || opened.type === 'reload');
+  if (N.reopened) document.addEventListener('DOMContentLoaded', function () { return document.documentElement.scrollHeight; });
+  // 주소에 #이름이 있는 페이지를 처음 열 때, 글을 다 그린 뒤 그 자리(el)로 가요.
+  N.arriveAt = function (el) { if (el && !N.reopened) el.scrollIntoView(); };
+
   /* ---------- 사진 ---------- */
   // p: { src, size: [원본 가로, 세로], alt, caption, credit, license, licenseUrl, sourceUrl, focus, want, source }
   //   focus: 사진을 잘라 보여줄 때 살릴 위치 (예: 'center 30%')
@@ -108,7 +116,7 @@
   // 닫기 단추, Esc 키, 사진 둘레의 빈 곳, 휴대폰의 뒤로 가기로 닫아요.
   var lb = null;
   var view = { w: 0, h: 0, fit: 1, zoom: 1, canZoom: false, zoomed: false };
-  var lbTrigger = null, lbToken = 0, lbActive = false, lbPushed = false, lbSkipPop = false;
+  var lbTrigger = null, lbSeat = null, lbUrl = '', lbToken = 0, lbActive = false, lbPushed = false, lbSkipPop = false;
   var lbDrag = null, lbNoClick = false, lbOpenedAt = 0, lbToggledAt = 0, lbDownOn = null;
 
   function clamp01(n) { return Math.min(1, Math.max(0, n)); }
@@ -288,6 +296,11 @@
     lbOpenedAt = Date.now();
     var img = lb.img, token = ++lbToken;
     lbTrigger = fig.querySelector('.photo__zoom');
+    // 사진에서 화면 한가운데에 가장 가까운 곳(part)과, 그곳이 보이던 높이(high)를 기억해요
+    var box = src.getBoundingClientRect(), tall = document.documentElement.clientHeight;
+    lbSeat = { part: clamp01((tall / 2 - box.top) / (box.height || 1)) };
+    lbSeat.high = (box.top + lbSeat.part * box.height) / tall;
+    lbUrl = location.href;
     view.w = view.h = 0;
     view.zoomed = view.canZoom = false;
     img.removeAttribute('style');
@@ -296,6 +309,8 @@
     lb.text.textContent = '';
     var fc = fig.querySelector('figcaption');
     if (fc) Array.prototype.forEach.call(fc.childNodes, function (n) { lb.text.appendChild(n.cloneNode(true)); });
+    // 이 설명 칸은 넘치는 것을 잘라서, 낱말 풀이 말풍선이 보이지 않아요. 여기서는 낱말만 남기고, 풀이는 원래 페이지에서 보여 줘요.
+    Array.prototype.forEach.call(lb.text.querySelectorAll('.term'), function (t) { t.parentNode.replaceChild(t.firstChild, t); });
     lb.cap.hidden = !lb.text.textContent.trim();
     lb.dlg.classList.remove('is-ready', 'is-zoomed', 'can-zoom', 'is-dragging');
     lb.zoomBtn.hidden = true;
@@ -323,7 +338,7 @@
 
   function lbPush() {
     try {
-      history.pushState({ naturePhoto: true }, '');
+      history.pushState(history.state, ''); // 적어 둔 것(펼친 질문)도 그대로 옮겨 적어요
       lbPushed = true;
     } catch (err) {
       lbPushed = false;
@@ -349,8 +364,17 @@
       lbSkipPop = true;
       history.back();
     }
-    if (lbTrigger && lbTrigger.isConnected) lbTrigger.focus({ preventScroll: true });
-    lbTrigger = null;
+    lbReseat();
+    lbTrigger.focus({ preventScroll: true });
+  }
+
+  // 누른 사진을 창을 열기 전에 보이던 높이에 다시 놓아, 읽던 자리로 돌아오게 해요.
+  // 사진을 보는 동안 휴대폰을 돌렸거나, 브라우저가 화면을 주소의 #이름 자리로 옮겼을 때 필요해요.
+  function lbReseat() {
+    if (!lbTrigger.isConnected) return;
+    var box = lbTrigger.previousElementSibling.getBoundingClientRect(); // 단추 바로 앞의 사진
+    var gap = box.top + lbSeat.part * box.height - lbSeat.high * document.documentElement.clientHeight;
+    window.scrollBy({ top: Math.abs(gap) > 1 ? gap : 0, behavior: 'instant' }); // 0이어도 불러서, 미끄러지기 시작한 화면을 멈춰요
   }
 
   if (HAS_DIALOG) {
@@ -364,13 +388,22 @@
     window.addEventListener('popstate', function () {
       if (lbSkipPop) {
         lbSkipPop = false;
-        if (lbActive && !lbPushed) lbPush();
-        return;
-      }
-      if (lbActive) {
+        if (lbActive && !lbPushed) lbPush(); // 닫자마자 다시 열었어요
+      } else if (lbActive) {
         lbPushed = false;
         lbClose();
-      }
+      } else return; // 사진 창과 상관없는 이동이에요
+      // 주소에 #이름이 있으면 크롬은 이 알림 바로 뒤에 화면을 그 자리로 옮기고 초점도 지워요.
+      // 미끄러지지 않고 한 번에 옮기게 해 두고, 다음 화면이 그려지기 전에 모두 되돌려요.
+      // 사진을 아직 다 받지 못했으면 크롬은 그 자리로 거듭 가려고 하는데, 미끄러지기 전에 되돌려 놓으면 그만둬요.
+      var root = document.documentElement;
+      root.style.scrollBehavior = 'auto';
+      requestAnimationFrame(function () {
+        var here = location.href === lbUrl; // 아니면 그사이 다른 #이름으로 갔어요
+        if (here) lbReseat();
+        root.style.scrollBehavior = '';
+        if (here && document.activeElement === document.body) (lbActive ? lb.closeBtn : lbTrigger).focus({ preventScroll: true });
+      });
     });
     window.addEventListener('resize', function () {
       if (!lb || !lb.dlg.open || !view.w) return;
@@ -460,4 +493,9 @@
   var f = document.getElementById('site-footer');
   if (h) h.innerHTML = header(page);
   if (f) f.innerHTML = footer();
+
+  // 주소에 #이름이 있으면 그 자리에서 열려요. 여는 동안에는 미끄러지지 않고 바로 가요.
+  // 미끄러지는 사이에 글꼴이 도착하면 줄이 다시 나뉘어 엉뚱한 곳에 멈춰요. 다 열리면 전처럼 부드럽게 움직여요.
+  document.documentElement.style.scrollBehavior = 'auto';
+  window.addEventListener('load', function () { document.documentElement.style.scrollBehavior = ''; });
 })();

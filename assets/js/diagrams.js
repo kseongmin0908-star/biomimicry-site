@@ -2719,4 +2719,162 @@
       caption: '알아보기 쉽게 대롱 수를 크게 줄였고, 한 점에 모이는 빛만 그렸어요. 큰 그림은 납작하게 자른 모습이라, 빛이 튕기는 두 벽 가운데 하나만 보여요. 엑스선이 벽과 이루는 각도는 크게, 유리판의 구멍은 짧고 굵게 그렸어요. 실제로는 각도가 1도 안팎이고, 구멍은 길이가 너비의 수십 배예요.'
     };
   };
+
+  /* ---------------------------------------------------------- 민들레 */
+  N.diagrams.dandelion = function () {
+    // 옆모습도, 위에서 본 모습도, 구멍 없는 원반도 모두 1 mm를 9 px로 그려요.
+    var K = 9, cx = 165, cy = 234, i;
+    // 옆에서 본 갓털. 털마다 둘레 방향(az)과 위로 들린 각도(el)를 정해 옆모습으로 옮겨요. 얕은 그릇 모양이 돼요.
+    var side = '', len = 6.95 * K;
+    [[6, 13, 0], [18, 13, 7], [30, 11, 0], [42, 9, 10]].forEach(function (ring) {
+      for (i = 0; i < ring[1]; i++) {
+        var az = (ring[2] + 180 * i / (ring[1] - 1) * (1 - ring[2] / 90)) * Math.PI / 180, el = ring[0] * Math.PI / 180;
+        side += 'M' + cx + ',' + cy + ' L' + pt([cx + len * Math.cos(el) * Math.cos(az), cy - len * Math.sin(el)]) + ' ';
+      }
+    });
+    // 위에서 본 갓털. 너비 13.8 mm, 털 100가닥
+    var top = '', tx = 424, dx = 566, ty = 144;
+    for (i = 0; i < 100; i++) {
+      var a = i * 3.6 * Math.PI / 180, r = K * (i % 2 ? 6.9 : 6.5);
+      top += 'M' + tx + ',' + ty + ' L' + pt([tx + r * Math.cos(a), ty + r * Math.sin(a)]) + ' ';
+    }
+    // 고리를 세로로 자른 소용돌이 하나. 바깥쪽은 위로, 안쪽은 아래로 돌아요. s는 1(한쪽) 또는 -1(다른 쪽)
+    function whirl(x, y, rx, ry, s) {
+      function p(px, py) { return pt([x + s * px, y + py]); }
+      var sweep = s > 0 ? 1 : 0, arc = ' A' + rx + ',' + ry + ' 0 0,' + sweep + ' ';
+      return '<path class="dg-dl-whirl" d="M' + p(0, ry) + arc + p(-rx, 0) + '" marker-end="url(#dg-ar-dandelion-ring)"/>' +
+        '<path class="dg-dl-whirl" d="M' + p(-rx, 0) + arc + p(0, -ry) + '"/>' +
+        '<path class="dg-dl-whirl" d="M' + p(0, -ry) + arc + p(rx, 0) + '" marker-end="url(#dg-ar-dandelion-ring)"/>' +
+        '<path class="dg-dl-whirl" d="M' + p(rx, 0) + arc + p(0, ry) + '"/>';
+    }
+    function air(d, thin) {
+      return '<path class="dg-flow dg-flow--cool' + (thin ? ' dg-dl-thin' : '') + '" d="' + d + '" marker-end="url(#dg-ar-dandelion-air)"/>';
+    }
+    var left =
+      // 둘레로 돌아가는 공기. 털 사이로 조금 새어 나오는 공기는 갓털 위에 겹쳐 그려요
+      air('M106,374 C100,330 81,282 81,236 C81,184 108,152 110,96') + air('M224,374 C230,330 249,282 249,236 C249,184 222,152 220,96') +
+      // 씨앗
+      '<path class="dg-dl-stalk" d="M165,234 C166,262 163,290 165,314"/>' +
+      '<path class="dg-pc-seed" d="M165,311 C171,317 171,332 165.5,346 L164.5,346 C159,332 159,317 165,311 Z"/>' +
+      arrowLine(165, 354, 165, 380, 'dg-flow', 'dg-ar-dandelion-fall') +
+      '<path class="dg-dl-hair" d="' + side + '"/>' +
+      air('M140,374 C146,320 149,240 129,186', true) + air('M190,374 C184,320 181,240 201,186', true) +
+      // 공기 고리
+      '<path class="dg-dl-bubble" d="M165,81 C187,92 204,114 204,136 C204,160 187,176 165,181 C143,176 126,160 126,136 C126,114 143,92 165,81 Z"/>' +
+      whirl(146, 134, 12, 33, 1) + whirl(184, 134, 12, 33, -1);
+    var right =
+      '<path class="dg-dl-hair dg-dl-hair--top" d="' + top + '"/><circle class="dg-dl-disc" cx="' + dx + '" cy="' + ty + '" r="38.7"/>' +
+      '<circle class="dg-dl-mass" cx="' + tx + '" cy="342" r="18"/><circle class="dg-dl-disc" cx="' + dx + '" cy="342" r="38.7"/>';
+    var svg = svgBox('dandelion', '0 0 660 410', '떨어지는 민들레 씨앗과, 같은 빠르기로 떨어지는 구멍 없는 원반',
+      '왼쪽은 떨어지는 민들레 씨앗을 옆에서 본 모습이에요. 자루 끝에 가는 털이 얕은 그릇처럼 펼쳐져 있어요. 아래에서 온 공기는 둘레로 많이 돌아가고, 털 사이로는 조금만 새어 나와요. 갓털 위에는 갓털에 닿지 않는 공기 고리가 떠 있어요. 고리의 바깥쪽은 올라가고 안쪽은 내려와요. 오른쪽은 위에서 본 모습이에요. 너비 13.8 mm인 갓털과 너비 8.6 mm인 구멍 없는 원반은 같은 무게를 달면 같은 빠르기로 떨어져요. 털이 덮은 넓이를 모두 모으면 원반 넓이의 4분의 1이 안 돼요.',
+      '<defs>' + marker('dg-ar-dandelion-air', 'dg-head--cool') + marker('dg-ar-dandelion-ring', 'dg-head--sun') + marker('dg-ar-dandelion-fall', 'dg-head') + '</defs>' +
+      left + right +
+      txt(20, 30, '옆에서 본 모습', 'dg-label--big') +
+      txt(165, 68, '공기 고리를 자른 모습', 'dg-label--pigment', 'middle') +
+      txt(20, 196, '둘레로') + txt(20, 216, '많이') +
+      txt(98, 262, '갓털', 'dg-label--nature') +
+      txt(192, 306, '조금만') +
+      txt(109, 338, '씨앗', 'dg-label--strong') +
+      txt(106, 402, '공기', 'dg-label--muted', 'middle') + txt(165, 402, '떨어져요', 'dg-label--strong', 'middle') + txt(224, 402, '공기', 'dg-label--muted', 'middle') +
+      txt(350, 30, '위에서 본 모습', 'dg-label--big') +
+      txt(495, 64, '같은 무게를 달고 같은 빠르기로 떨어져요', 'dg-label--strong', 'middle') +
+      txt(507, 151, '=', 'dg-label--big', 'middle') +
+      txt(tx, 230, '갓털', 'dg-label--nature', 'middle') + txt(tx, 250, '너비 13.8 mm', 'dg-label--muted', 'middle') +
+      txt(dx, 230, '구멍 없는 원반', 'dg-label--strong', 'middle') + txt(dx, 250, '너비 8.6 mm', 'dg-label--muted', 'middle') +
+      txt(495, 290, '덮은 넓이만 모아 보면', 'dg-label--strong', 'middle') +
+      txt(tx, 400, '털 전부', 'dg-label--nature', 'middle') + txt(dx, 400, '원반', 'dg-label--strong', 'middle') +
+      divider(14, 404));
+    return {
+      title: '빈틈이 92%인데도 공기가 잘 지나가지 못해요',
+      html: svg + pair(
+        tag('빈틈투성이 갓털', 'nature') + '떨어지는 씨앗에서 보면, 공기가 아래에서 위로 스쳐 가요. 가는 털 사이로는 조금만 새어 나오고, 많은 공기가 둘레로 돌아가요. 갓털 위에는 닿지 않는 공기 고리가 함께 따라와요.',
+        tag('구멍 없는 원반과 견주면') + '계산해 보면 같은 무게를 달았을 때 떨어지는 빠르기가 같아요. 그런데 털이 덮은 넓이를 다 모아도 원반의 4분의 1이 안 돼요.'),
+      caption: '공기 고리는 눈에 보이지 않아요. 도넛 같은 고리를 세로로 자른 모습이라 소용돌이가 둘로 보여요. 털은 모두 실제보다 굵게 그렸고, 옆모습에서는 개수도 줄였어요. 갓털과 원반의 크기는 서로 같은 비율이에요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 공작갯가재 */
+  // 섬유층을 한 장씩 떼어 놓고 비스듬히 내려다본 그림이에요.
+  // deg는 위에서 봤을 때 섬유가 누운 방향이에요 (0 = 가로, 90 = 앞뒤)
+  N.diagrams.mantisshrimp = function () {
+    var RX = 74, RY = 30, STEP = 55, TH = 7;
+    function at(cx, cy, deg, u, v) {
+      var a = deg * Math.PI / 180;
+      return [cx + RX * (u * Math.cos(a) - v * Math.sin(a)), cy - RY * (u * Math.sin(a) + v * Math.cos(a))];
+    }
+    function line(cls, a, b, w) {
+      return '<path class="' + cls + '" d="M' + pt(a) + ' L' + pt(b) + '"' + (w ? ' stroke-width="' + w + '"' : '') + '/>';
+    }
+    // 온전한 층. crack이 있으면 섬유를 따라 그만큼 금이 가요
+    function whole(cx, cy, th, cls, inside) {
+      return '<path class="' + cls + '-side" d="M' + (cx - RX) + ',' + cy + ' v' + th + ' a' + RX + ',' + RY + ' 0 0,0 ' + (2 * RX) + ',0 v-' + th + ' Z"/>' +
+        '<ellipse class="' + cls + '" cx="' + cx + '" cy="' + cy + '" rx="' + RX + '" ry="' + RY + '"/>' + inside;
+    }
+    function turned(cx, cy, deg, crack, w) {
+      var s = '', v, h;
+      for (v = -0.9; v < 1; v += 0.2) {
+        h = Math.sqrt(1 - v * v);
+        s += line('dg-hairline', at(cx, cy, deg, -h, v), at(cx, cy, deg, h, v));
+      }
+      if (crack) s += line('dg-ms-crack', at(cx, cy, deg, -crack, 0), at(cx, cy, deg, crack, 0), w);
+      return whole(cx, cy, TH, 'dg-ms-layer', s);
+    }
+    // 섬유를 따라 끝에서 끝까지 쪼개진 층. 금이 앞쪽 옆면까지 이어져요
+    function split(cx, cy) {
+      var s = '', v, h, a = at(cx, cy, 60, -1, 0);
+      for (v = -0.9; v < 1; v += 0.2) {
+        h = Math.sqrt(1 - v * v);
+        s += line('dg-ms-fiber', at(cx, cy, 60, -h, v), at(cx, cy, 60, h, v));
+      }
+      return whole(cx, cy, TH, 'dg-ms-plate', s + line('dg-ms-crack', a, at(cx, cy, 60, 1, 0), 5) + line('dg-ms-crack', a, [a[0], a[1] + TH], 5));
+    }
+    var i, plate = '', club = '', y0 = 122;
+    for (i = 5; i >= 0; i--) plate += split(110, y0 + STEP * i);
+    var layers = [[60, 0.84, 5], [30, 0.68, 4.4], [0, 0.5, 3.8], [-30, 0.28, 3.2], [-60, 0, 0]];
+    for (i = 4; i >= 0; i--) club += turned(440, y0 + STEP * (i + 1), layers[i][0], layers[i][1], layers[i][2]);
+    club += whole(440, y0 - 8, 16, 'dg-ms-cap',
+      [[-16, 44], [-5, 62], [6, 62], [17, 44]].map(function (w) {
+        return '<path class="dg-ms-wave" d="' + wavePath(440 - w[1], y0 - 8 + w[0], 2 * w[1], 3, 24, 0) + '"/>';
+      }).join(''));
+
+    // 위에서 본 금의 길
+    function above(cx, cy, r, lines) {
+      return '<circle class="dg-ms-view" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' + lines.map(function (l) {
+        var a = l[0] * Math.PI / 180, c = l[1] * r * Math.cos(a), s = l[1] * r * Math.sin(a);
+        return line('dg-ms-crack', [cx - c, cy + s], [cx + c, cy - s], l[2]);
+      }).join('');
+    }
+    var hit = 'dg-ar-mantisshrimp-hit';
+    var svg = svgBox('mantisshrimp', '0 0 660 450',
+      '한 방향으로 쌓은 층과 조금씩 돌려 쌓은 층에서 금이 가는 길',
+      '왼쪽은 섬유를 모두 한 방향으로 놓은 판이에요. 금이 섬유 사이로 곧장 내려가 판이 두 쪽으로 쪼개졌어요. 오른쪽은 공작갯가재의 주먹 속이에요. 단단한 바깥층 아래에서 시작된 금이 층마다 섬유를 따라 방향을 틀며 점점 짧아지고, 맨 아래층까지는 가지 못해요.',
+      '<defs>' + marker(hit, 'dg-head') + '</defs>' +
+      txt(20, 28, '모두 한 방향으로 쌓은 판', 'dg-label--big dg-label--human') +
+      arrowLine(110, 46, 110, 82, 'dg-flow', hit) + txt(122, 68, '충격') +
+      plate +
+      txt(194, 122, '섬유층 한 겹', 'dg-label--muted') +
+      txt(254, 184, '위에서 본 금', 'dg-label--muted', 'middle') +
+      above(254, 242, 42, [[60, 0.98, 5]]) +
+      txt(254, 308, '곧은길', 'dg-label--strong', 'middle') +
+      '<path class="dg-leader" d="M220,386 L120,400"/>' +
+      txt(254, 382, '끝까지', '', 'middle') + txt(254, 402, '쪼개져요', '', 'middle') +
+      divider(20, 438) +
+      txt(350, 28, '조금씩 돌려 쌓은 주먹 속', 'dg-label--big dg-label--nature') +
+      arrowLine(440, 46, 440, 74, 'dg-flow', hit) + txt(452, 66, '충격') +
+      club +
+      txt(524, 122, '단단한 바깥층', 'dg-label--muted') +
+      txt(584, 184, '위에서 본 금', 'dg-label--muted', 'middle') +
+      above(584, 242, 42, [[-30, 0.3, 3.2], [0, 0.52, 3.8], [30, 0.72, 4.4], [60, 0.9, 5]]) +
+      '<path class="dg-flow" d="' + arcPath(584, 242, 50, -52, 20) + '" marker-end="url(#' + hit + ')"/>' +
+      txt(584, 308, '빙 도는 길', 'dg-label--strong', 'middle') +
+      '<path class="dg-leader" d="M546,366 L468,344"/>' +
+      txt(584, 372, '끝까지', '', 'middle') + txt(584, 392, '못 가요', '', 'middle'));
+    return {
+      title: '조금씩 돌려 쌓으면 금이 곧게 뻗지 못해요',
+      html: svg + pair(
+        tag('모두 한 방향으로 쌓은 판', 'human') + '금이 섬유 사이로 곧장 지나가요. 2014년에 발표한 시험에서, 이렇게 쌓은 탄소 섬유 판은 두 쪽으로 쪼개졌어요.',
+        tag('조금씩 돌려 쌓은 주먹 속', 'nature') + '금이 섬유 사이로 가려면 층마다 방향을 틀어야 해요. 빙 돌며 에너지를 잃고 멈춰요.'),
+      caption: '가는 줄은 섬유, 굵고 붉은 줄은 금이에요. 층은 떼어 놓고 그렸고, 금이 짧아지는 것은 에너지를 잃는다는 표시예요. 진짜 주먹은 층이 훨씬 얇고 많으며, 한 층에 1.6~6.2도쯤만 돌아가요. 그림에서는 알아보기 쉽게 30도씩 돌렸어요.'
+    };
+  };
 })();

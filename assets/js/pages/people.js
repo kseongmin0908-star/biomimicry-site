@@ -139,5 +139,5 @@
     if (target) target.scrollIntoView();
   }
   window.addEventListener('hashchange', goToHash);
-  goToHash();
+  if (location.hash) N.arriveAt(document.getElementById(location.hash.slice(1)));
 })();

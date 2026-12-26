@@ -10,9 +10,19 @@
   var answers = document.getElementById('answers');
   var current = 0;
 
+  // 좁은 화면에서는 앞의 질문 몇 개와 지금 고른 질문만 보여서, 자연이 찾은 답이 첫 화면에 들어와요 (넓은 화면에서는 모두 보여요)
+  var FIRST = 6;
+  var moreText = '다른 질문 더 보기';
   choices.innerHTML = N.functions.map(function (f, i) {
-    return '<li><button type="button" data-i="' + i + '" aria-pressed="false">' + N.esc(f.blank) + '</button></li>';
-  }).join('');
+    return '<li' + (i < FIRST ? '' : ' class="ask__rest"') + '><button type="button" data-i="' + i + '" aria-pressed="false">' + N.esc(f.blank) + '</button></li>';
+  }).join('') + '<li class="ask__more"><button type="button" aria-expanded="false">' + moreText + '</button></li>';
+  var more = choices.querySelector('.ask__more button');
+
+  function unfold(open) {
+    choices.classList.toggle('is-open', open);
+    more.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? '질문 접기' : moreText;
+  }
 
   function answerItem(c) {
     if (N.isReady(c)) {
@@ -34,8 +44,10 @@
       word.classList.add('is-changing');
     }
     blank.setAttribute('aria-label', '다음 질문으로 바꾸기. 지금 질문은 ' + f.question);
-    Array.prototype.forEach.call(choices.querySelectorAll('button'), function (b) {
-      b.setAttribute('aria-pressed', String(Number(b.dataset.i) === i));
+    Array.prototype.forEach.call(choices.querySelectorAll('[data-i]'), function (b) {
+      var on = Number(b.dataset.i) === i;
+      b.setAttribute('aria-pressed', String(on));
+      b.parentNode.classList.toggle('is-now', on);
     });
     var list = N.casesFor(f.id).slice(0, 3);
     answers.innerHTML =
@@ -47,7 +59,16 @@
   blank.addEventListener('click', function () { show((current + 1) % N.functions.length, true); });
   choices.addEventListener('click', function (e) {
     var b = e.target.closest('button');
-    if (b) show(Number(b.dataset.i), true);
+    if (!b) return;
+    if (b === more) {
+      var open = !choices.classList.contains('is-open');
+      unfold(open);
+      // 새로 보이는 질문은 이 단추보다 앞에 놓여요. 키보드나 화면 낭독기로도 놓치지 않게, 그 첫 질문으로 옮겨 가요
+      if (open) choices.querySelector('.ask__rest:not(.is-now) button').focus({ preventScroll: true });
+      return;
+    }
+    show(Number(b.dataset.i), true);
+    unfold(false); // 질문을 고르면 다시 접어서, 바로 아래에 답이 보이게 해요
   });
   show(0, false);
 
