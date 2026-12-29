@@ -23,6 +23,32 @@ NATURE.library = [
     author: '다시 웬트워스 톰프슨', when: '1917', level: 3,
     about: '생물의 모양이 물리 법칙과 수학으로 설명된다는 것을 보여 준 고전이에요.' },
 
+  { id: 'bird-bone-struts', type: '논문',
+    title: 'Reinforcements in avian wing bones: Experiments, analysis, and modeling',
+    titleKo: '새의 날개뼈 속 버팀대: 실험과 분석, 모형',
+    author: 'Ekaterina Novitskaya 외 5명', when: '2017', level: 3,
+    journal: 'Journal of the Mechanical Behavior of Biomedical Materials 76권, 85~96쪽', doi: '10.1016/j.jmbbm.2017.07.020',
+    about: '큰 새의 날개뼈 속 버팀대가 어디에 있고 무슨 일을 하는지 알아본 논문이에요.',
+    findings: [
+      '칠면조독수리와 캘리포니아콘도르의 날개뼈 속을 살펴보니, 버팀대는 뼈의 양 끝 쪽에 많고 가운데 토막에서는 사라졌어요.',
+      '속이 빈 관과 속에 버팀대를 넣은 관을 3D 프린터로 만들어 옆에서 눌러 보니, 버팀대가 있는 관이 2배쯤 되는 힘까지 버텼어요.',
+      '비틀 때는 버팀대가 있는 관과 없는 관이 비슷했어요. 연구자들은 뼈가 휠 때 단면이 납작해지는 것을 버팀대가 막는다고 봤어요.'
+    ],
+    why: '얇은 벽을 버팀대가 받친다는 설명을 모형으로 눌러 보며 확인했어요. 눌러 본 것은 플라스틱 관이라서, 진짜 뼈에서 얼마나 돕는지는 이 값과 다를 수 있어요.' },
+
+  { id: 'comb-angles', type: '논문',
+    title: 'Honeybee comb geometry emerges from local redistribution of angular space by worker construction activity',
+    titleKo: '벌집 방의 모양은 일벌들이 이웃한 방과 자리를 다시 나누면서 잡힌다',
+    author: 'Vincent Gallo, Alice D. Bridges, Joseph L. Woodgate, Lars Chittka', when: '2026', level: 2,
+    journal: 'npj Entomology 1권, 5', doi: '10.1038/s44434-026-00004-2',
+    about: '꿀벌이 처음부터 반듯한 육각형을 짓는지, 지으면서 고쳐 가는지 알아본 논문이에요.',
+    findings: [
+      '방은 처음에 고르지 않았어요. 벽은 휘어 있고 각도도 제각각이었어요.',
+      '밀랍 벽에 붙여 짓게 하면 두 방 사이의 벽은 90도에 가깝게 섰어요. 벌들이 그 밀랍 벽을 깎아 내고 방 셋이 만나게 되면, 각도는 120도 가까이로 바뀌었어요.',
+      '따로 지어 내려오던 두 벌집 판이 만난 곳은 방의 크기와 각도가 들쭉날쭉했지만, 벌들이 계속 고치면서 고르게 되어 갔어요.'
+    ],
+    why: '육각형을 미리 알고 재지 않아도, 이웃과 자리를 나누며 고쳐 가는 것만으로 육각형이 나올 수 있다는 것을 보여 줘요. 영국의 꿀벌 세 무리로 한 실험이에요.' },
+
   { id: 'biomimicry-book', type: '책', title: 'Biomimicry: Innovation Inspired by Nature', titleKo: '생체모방: 자연에서 얻은 혁신',
     author: '재닌 베니어스', when: '1997', level: 1,
     about: '자연을 모델, 척도, 스승으로 보자고 제안하며 생체모방이라는 말을 널리 알린 책이에요. 이 사이트의 자연의 원칙도 이 책에서 왔어요.' },
@@ -51,6 +77,19 @@ NATURE.library = [
       '연구진은 이 현상을 “연잎 효과”라고 불렀어요. 바르틀로트가 1992년에 처음 쓴 이 이름은 이 논문으로 널리 알려졌어요.'
     ],
     why: '“매끈해야 깨끗하다”는 상식을 뒤집었어요. 거칠수록 깨끗할 수 있다는 발견이 수많은 자가 세정 기술로 이어졌어요.' },
+
+  { id: 'lotus-leaf-2011', type: '논문',
+    title: 'Superhydrophobicity in perfection: the outstanding properties of the lotus leaf',
+    titleKo: '물 튕기기의 본보기: 연잎의 뛰어난 성질',
+    author: 'Hans J. Ensikat 외 3명', when: '2011', level: 3,
+    journal: 'Beilstein Journal of Nanotechnology 2권, 152~161쪽', doi: '10.3762/bjnano.2.19',
+    about: '연잎을 토란잎과 콜라비잎처럼 물을 튕기는 다른 잎들과 견주어, 연잎이 물을 오래도록 잘 튕기는 까닭을 찾은 논문이에요.',
+    findings: [
+      '접촉각은 연잎 163°, 토란잎 165°, 콜라비잎 161°로 비슷했어요. 하지만 잎이 물방울을 붙드는 힘은 연잎이 대체로 더 약했어요.',
+      '연잎은 돌기가 1 mm²에 약 3,400개로 견준 잎 가운데 가장 빽빽했어요. 돌기 끝도 가늘어서 물에 닿는 넓이가 아주 작았어요.',
+      '손가락으로 문지르자 연잎은 돌기 끝의 왁스만 벗겨지고 물을 계속 튕겼어요. 돌기가 없는 콜라비잎은 왁스가 망가져 접촉각이 160°에서 약 130°로 떨어졌어요.'
+    ],
+    why: '돌기가 물방울을 받칠 뿐 아니라 무른 왁스까지 지켜 준다는 것을 보여 줘요. 거친 구조가 두 겹인 까닭을 알 수 있어요.' },
 
   { id: 'velcro-patent', type: '특허',
     title: 'Velvet type fabric and method of producing same',
@@ -142,18 +181,18 @@ NATURE.library = [
       '털 한 가닥도 두 표면에서 똑같이 붙었어요. 그래서 물기가 아니라 [[반데르발스 힘]]으로 붙는다고 결론 내렸어요.',
       '털끝을 흉내 낸 인공 구조를 서로 다른 두 재료로 만들었더니 둘 다 예상대로 붙었어요. 재료보다 끝의 크기와 모양이 중요하다는 뜻이에요.'
     ],
-    why: '붙는 힘이 재료의 화학이 아니라 모양에서 나온다는 것을 보여, 여러 재료로 게코 접착을 만들 수 있는 길을 열었어요.' },
+    why: '붙는 힘이 재료의 화학보다 모양에서 나온다는 것을 보여, 여러 재료로 게코 접착을 만들 수 있는 길을 열었어요.' },
 
   { id: 'mussel-dopa', type: '논문',
     title: 'Polyphenolic substance of Mytilus edulis: novel adhesive containing L-dopa and hydroxyproline',
     titleKo: '홍합의 접착 물질: 도파가 들어 있는 새로운 접착제',
     author: 'J. Herbert Waite, Marvin L. Tanzer', when: '1981', level: 3,
     journal: 'Science 212권, 1038~1040쪽', doi: '10.1126/science.212.4498.1038',
-    about: '홍합 족사 끝의 접착판에 도파가 많다는 것을 밝히고, 접착 단백질을 처음 뽑아낸 논문이에요.',
+    about: '홍합 족사 끝의 접착판에 도파가 많다는 것을 밝히고, 도파가 든 단백질을 처음 뽑아낸 논문이에요.',
     findings: [
       '홍합 족사 끝의 접착판에 [[도파]]라는 아미노산이 많다는 것을 확인했어요.',
       '족사를 만드는 발 속 샘에서 단백질을 뽑아 정제했더니, 도파와 몇 가지 특별한 아미노산이 많이 들어 있었어요.',
-      '이 단백질은 실험실에서도 끈적하게 달라붙어, 족사의 접착에 쓰인다고 보았어요.'
+      '이 단백질은 실험실에서도 끈적하게 달라붙어, 족사의 접착에 쓰인다고 보았어요. 나중에 이 단백질은 실의 겉을 감싸는 단단한 막의 재료로 밝혀졌어요.'
     ],
     why: '물속 접착의 비밀을 화학에서 찾기 시작한 출발점이에요. 그 뒤 수십 년 동안 홍합을 닮은 접착제 연구가 이어졌어요.' },
 
@@ -169,6 +208,19 @@ NATURE.library = [
       '이 막 위에 다른 분자나 금속을 덧붙여 여러 기능을 가진 표면을 만들 수 있었어요.'
     ],
     why: '담그기라는 간단한 방법으로 어떤 표면이든 다룰 수 있게 해, 의료기기부터 전지와 필터까지 수많은 연구에 쓰이게 되었어요.' },
+
+  { id: 'mussel-footwork', type: '논문',
+    title: 'Mussel adhesion – essential footwork',
+    titleKo: '홍합의 접착: 꼭 필요한 발놀림',
+    author: 'J. Herbert Waite', when: '2017', level: 3,
+    journal: 'Journal of Experimental Biology 220권, 517~530쪽', doi: '10.1242/jeb.134056',
+    about: '1981년 논문을 쓴 웨이트가 홍합 접착 연구를 모아, 도파 하나만으로 붙는다는 오해를 바로잡은 논문이에요.',
+    findings: [
+      '홍합은 발로 실 한 가닥을 30초에서 8분 만에 만들어요. 실은 바위 쪽의 뻣뻣한 부분, 몸 쪽의 잘 늘어나는 부분, 끝의 접착판으로 이루어져요.',
+      '발로 덮은 곳을 산성으로 만들고, [[도파]]가 산소에 망가지지 않게 지키면서 표면에 붙게 해요.',
+      '잘 붙는 까닭은 성분 하나가 아니라, 단백질을 내보내고 펴고 굳히는 차례가 딱 맞는 데 있다고 보았어요.'
+    ],
+    why: '사람이 만드는 접착제에 도파만 넣어서는 홍합만큼 잘 붙기 어렵다는 것을 알려 줬어요.' },
 
   { id: 'strider-legs', type: '논문',
     title: 'Water-repellent legs of water striders',
@@ -188,7 +240,20 @@ NATURE.library = [
     titleKo: '소금쟁이는 어떻게 물을 밀고 나아갈까',
     author: 'David L. Hu, Brian Chan, John W. M. Bush', when: '2003', level: 3,
     journal: 'Nature 424권, 663~666쪽', doi: '10.1038/nature01793',
-    about: '소금쟁이가 물결이 아니라 다리 뒤에 생기는 작은 소용돌이로 물을 밀어 나아간다는 것을 밝히고, 같은 원리의 로봇을 만든 논문이에요.' },
+    about: '소금쟁이가 물결보다는 주로 다리 뒤에 생기는 작은 소용돌이로 물을 밀어 나아간다는 것을 보이고, 같은 원리의 로봇을 만든 논문이에요. 2007년에 나온 다른 계산에서는 물결도 3분의 1쯤 몫을 했어요.' },
+
+  { id: 'strider-waterwalk', type: '논문',
+    title: 'The hydrodynamics of water-walking arthropods',
+    titleKo: '물 위를 걷는 곤충과 거미는 물을 어떻게 밀까',
+    author: 'David L. Hu, John W. M. Bush', when: '2010', level: 3,
+    journal: 'Journal of Fluid Mechanics 644권, 5~33쪽', doi: '10.1017/S0022112009992205',
+    about: '소금쟁이와 거미처럼 물 위를 걷는 동물들을 [[고속 카메라]]로 찍고, 다리와 물 사이에서 생기는 힘을 셈한 논문이에요.',
+    findings: [
+      '다리를 덮은 왁스와 빽빽한 털이 함께 물을 막아요. 털 사이에 공기가 갇혀, 물은 털 하나하나에만 닿아요.',
+      '다리가 물을 빠르게 밀면 물 표면이 휘었다가 트램펄린처럼 다리를 되밀어요. 다리 뒤에는 소용돌이와 물결이 함께 생겨요.',
+      '물에 세제를 넣자 소금쟁이가 가라앉았어요. [[표면 장력]]이 약해진 탓만이 아니라, 털이 물에 젖은 탓이 컸어요.'
+    ],
+    why: '소금쟁이가 뜨고 나아가는 까닭을 털 하나부터 물결까지 이어서 설명했어요. 소용돌이와 물결의 몫이 정확히 얼마인지는 남은 숙제라고 적었어요.' },
 
   { id: 'shark-skin', type: '논문',
     title: 'The hydrodynamic function of shark skin and two biomimetic applications',
@@ -203,6 +268,19 @@ NATURE.library = [
     ],
     why: '“상어 피부는 저항을 줄인다”는 오래된 믿음을 실제로 재 보고, 피부가 휘어지는 것이 중요하다는 새 실마리를 줬어요.' },
 
+  { id: 'shark-riblets', type: '논문',
+    title: 'Hydrodynamic efficiency in sharks: the combined role of riblets and denticles',
+    titleKo: '상어의 비늘과 홈은 함께 무슨 일을 할까',
+    author: 'Charlie J. Lloyd 외 6명', when: '2021', level: 3,
+    journal: 'Bioinspiration & Biomimetics 16권, 046008', doi: '10.1088/1748-3190/abf3b1',
+    about: '비늘 모형을 붙인 판 옆에서 물의 빠르기를 레이저로 재어, 비늘 위의 홈이 무슨 일을 하는지 알아본 논문이에요.',
+    findings: [
+      '홈이 없는 비늘은 거친 표면처럼 저항을 키웠어요. 시험한 모든 빠르기에서 그랬어요.',
+      '홈이 있는 비늘은 매끈한 판보다 저항이 최대 2% 적었어요. 홈이 없는 비늘과 견주면 물이 가장 빠를 때 20% 넘게 적었어요.',
+      '연구 팀은 비늘 때문에 늘어나는 저항을 줄이거나 없애는 쪽으로 홈이 진화했다고 봐요. 비늘은 쓸림과 기생충을 막아 주는 일도 해요.'
+    ],
+    why: '상어의 홈이 저항을 크게 줄인다기보다, 비늘이 만든 손해를 되돌려 준다는 설명을 내놓았어요.' },
+
   { id: 'humpback-flipper', type: '논문',
     title: 'Leading-edge tubercles delay stall on humpback whale (Megaptera novaeangliae) flippers',
     titleKo: '앞쪽 가장자리의 혹은 혹등고래 지느러미의 실속을 늦춘다',
@@ -212,9 +290,22 @@ NATURE.library = [
     findings: [
       '혹등고래 지느러미를 단순하게 본뜬 모형 두 개를 만들었어요. 하나는 앞쪽 가장자리에 혹을 달고, 하나는 매끈하게 두었어요.',
       '[[풍동]]에서 모형을 점점 기울이며 힘을 쟀더니, 혹이 있는 모형은 약 40% 더 기울여도 [[실속]]하지 않았어요.',
-      '혹이 있는 모형은 양력이 더 크고 저항은 더 작았어요.'
+      '혹이 있는 모형은 가장 큰 양력이 6% 컸고, 많이 기울였을 때 저항이 최대 32% 작았어요. 9~12도쯤 기울인 좁은 구간에서는 매끈한 모형이 나았어요.'
     ],
     why: '“날개 앞쪽은 매끈해야 한다”는 생각을 흔들고, 혹이 있는 날개를 풍력 발전기 시제품과 천장 선풍기로 이끌었어요.' },
+
+  { id: 'humpback-turning', type: '논문',
+    title: 'The key to bubble-net feeding: how humpback whale morphology functionally differs from other baleen whales',
+    titleKo: '공기 방울 그물의 열쇠: 혹등고래의 생김새는 다른 수염고래와 어떻게 다르게 일하나',
+    author: 'Cameron Nemeth, William T. Gough, Paolo S. Segre, Frank E. Fish 외 15명', when: '2025', level: 2,
+    journal: 'Journal of Experimental Biology 228권 16호, jeb249607', doi: '10.1242/jeb.249607',
+    about: '혼자 공기 방울 그물을 치는 혹등고래가 얼마나 좁게 도는지, 그 힘이 어디서 나오는지 살펴본 논문이에요.',
+    findings: [
+      '알래스카에서 혹등고래 다섯 마리에 감지기를 붙이고, 세 마리는 드론으로도 찍었어요. 그물의 맨 안쪽 고리는 반지름이 평균 약 5 m로, 몸길이의 절반이 안 됐어요.',
+      '이때 혹등고래는 다른 수염고래 여섯 종이 비슷하게 돌 때보다 더 세게 꺾어 돌았어요.',
+      '긴 가슴지느러미의 [[양력]]이 맨 안쪽 고리를 도는 데 드는 힘의 약 36~47%를 맡는다고 계산했어요.'
+    ],
+    why: '큰 고래가 좁게 도는 비결을 살아 있는 고래에게서 재 본 연구예요. 다만 지느러미의 힘은 모형 실험 값으로 계산했고, 혹이 맡는 몫을 따로 나누어 재지는 않았어요.' },
 
   { id: 'honeycomb-proof', type: '논문',
     title: 'The Honeycomb Conjecture',
@@ -250,8 +341,8 @@ NATURE.library = [
     about: '새의 뼈가 정말 가벼운 재료인지, 새와 쥐와 박쥐의 뼈 밀도를 재서 비교한 논문이에요.',
     findings: [
       '작은 새, 쥐 무리, 박쥐의 머리뼈, 위팔뼈, 넓적다리뼈의 무게와 부피를 재서 밀도를 계산했어요.',
-      '세 뼈 모두 새가 가장 밀도가 높았고, 박쥐가 그 뒤를 바짝 따랐어요.',
-      '밀도가 높은 뼈는 더 단단하고 강해요. 새의 뼈가 얇고 가냘퍼 보여도 몸무게에서 차지하는 비율이 땅 위의 포유류와 비슷한 까닭도 이것으로 설명했어요.'
+      '세 뼈를 평균하면 새가 가장 밀도가 높았고, 박쥐가 그 뒤를 바짝 따랐어요. 이 차이는 거의 머리뼈에서 왔어요. 위팔뼈는 셋이 비슷했고, 넓적다리뼈는 새가 가장 낮았어요.',
+      '밀도가 높은 뼈는 더 단단하고 강해요. 새의 뼈가 얇고 가냘파 보여도 몸무게에서 차지하는 비율이 땅 위의 포유류와 비슷한 까닭도 이것으로 설명했어요.'
     ],
     why: '“새의 뼈는 가볍다”는 흔한 설명을 바로잡았어요. 새의 비결은 가벼운 재료가 아니라, 단단한 재료를 아껴 쓰는 모양에 있어요.' },
 
@@ -277,9 +368,22 @@ NATURE.library = [
     findings: [
       '은개미의 털은 단면이 삼각형이었고, 이 모양 덕분에 눈에 보이는 빛과 가까운 [[적외선]]을 아주 잘 되비췄어요.',
       '같은 털이 몸의 열을 먼 적외선으로 내보내는 능력도 높여 줬어요.',
-      '털이 있는 개미는 털을 없앤 개미보다 햇빛 아래에서 몸이 덜 뜨거워졌어요.'
+      '털이 있는 개미는 햇빛을 흉내 낸 등불 아래에서, 털을 없앤 개미보다 몸이 덜 뜨거워졌어요.'
     ],
     why: '털 하나의 모양이 빛을 되비추는 일과 열을 내보내는 일을 함께 한다는 것을 보여, 전기 없이 식는 재료 연구에 실마리를 줬어요.' },
+
+  { id: 'silver-ant-hair-optics', type: '논문',
+    title: 'Total Internal Reflection Accounts for the Bright Color of the Saharan Silver Ant',
+    titleKo: '사하라은개미를 밝게 빛나게 하는 전반사',
+    author: 'Quentin Willot 외 3명', when: '2016', level: 3,
+    journal: 'PLOS ONE 11권, e0152325', doi: '10.1371/journal.pone.0152325',
+    about: '은개미의 털 속으로 들어간 빛이 어디에서 되튀어 나오는지 계산과 실험으로 밝힌 논문이에요.',
+    findings: [
+      '빛은 털의 한쪽 윗면으로 들어가 평평한 밑면에서 모두 되튄 뒤([[전반사]]), 다른 쪽 윗면으로 나왔어요.',
+      '윗면의 가는 홈은 빛이 털 속을 더 잘 드나들게 했어요.',
+      '털이 있는 개미는 털을 없앤 개미보다 눈에 보이는 빛을 10배 가까이 되비췄어요. 햇빛만큼 센 등불을 90초 비추자, 몸 온도는 약 2 °C 덜 올랐어요.'
+    ],
+    why: '은개미의 은빛이 물감이 아니라 털의 모양에서 나온다는 것을 보여 줘요. 빛이 되튀는 자리가 털의 밑면이라는 것도 이 논문이 실험으로 확인했어요.' },
 
   { id: 'beetle-paper', type: '논문',
     title: 'Water capture by a desert beetle',
@@ -292,7 +396,7 @@ NATURE.library = [
       '안개 방울이 돌기 꼭대기에 모여 커지면 굴러 내려가 입으로 모인다고 설명했어요.',
       '이 원리를 텐트나 건물 덮개, 물을 모으는 장치에 쓸 수 있다고 제안했어요.'
     ],
-    why: '물 모으기 표면 연구의 출발점이 된 논문이에요. 다만 뒤의 연구에서 이 설명의 일부를 다시 따져 보고 있어요.' },
+    why: '물 모으기 표면 연구의 출발점이 된 논문이에요. 다만 뒤의 연구에서는 이 딱정벌레가 실제로 안개를 모으는지도, 돌기 꼭대기에 물이 잘 붙는지도 확인되지 않았어요.' },
 
   { id: 'beetle-fogbasking', type: '논문',
     title: 'Fog-basking behaviour and water collection efficiency in Namib Desert Darkling beetles',
@@ -302,10 +406,23 @@ NATURE.library = [
     about: '등이 매끈한 거저리와 돌기가 있는 거저리를 비교해, 안개를 모으는 데 무엇이 중요한지 다시 따져 본 논문이에요.',
     findings: [
       '등이 매끈한 두 종과 돌기가 있는 두 종, 모두 네 종의 나미브 사막 거저리를 비교했어요.',
-      '물구나무 자세로 안개를 쬐는 것은 등이 매끈한 한 종(Onymacris unguicularis)뿐이었어요.',
+      '그 가운데 물구나무 자세로 안개를 쬔 것은 매끈한 한 종(Onymacris unguicularis)뿐이었어요.',
       '네 종 모두 등 표면은 물을 튕겼어요. 몸 크기를 고려하면 돌기가 있는 한 종과 물구나무를 서는 매끈한 종이 물을 잘 모았지만, 그 차이는 작았어요. 연구진은 물구나무를 서는 종이 안개에서 물을 모을 때는 등의 구조보다 안개 쬐기 행동이 더 중요하다고 결론 내렸어요.'
     ],
     why: '유명한 생체모방 이야기를 다시 확인한 연구예요. 자연에게 배울 때는 실제 생물이 어떻게 사는지 끝까지 관찰해야 한다는 것을 보여 줘요.' },
+
+  { id: 'beetle-geometry', type: '논문',
+    title: 'Geometry for low-inertia aerosol capture: Lessons from fog-basking beetles',
+    titleKo: '안개를 쬐는 딱정벌레에게 배우는, 작은 물방울을 붙잡는 모양',
+    author: 'Aida Shahrokhian 외 4명', when: '2024', level: 3,
+    journal: 'PNAS Nexus 3권, pgae077', doi: '10.1093/pnasnexus/pgae077',
+    about: '나미브 사막에서 실제로 안개를 쬐는 딱정벌레 두 종의 등 모양이, 바람에 실린 안개 방울을 붙잡는 데 얼마나 도움이 되는지 잰 논문이에요.',
+    findings: [
+      '죽은 딱정벌레 두 종(Onymacris unguicularis와 O. bicolor)에 안개를 실은 바람을 보내고, 등에 붙은 물의 무게를 쟀어요. 둘 다 비슷한 크기의 매끈한 원통보다 세 배쯤 잘 붙잡았어요.',
+      '매끈해 보이는 등에도 아주 작은 줄과 돌기가 있었어요. 매니큐어를 발라 그것을 메우자 붙는 물이 각각 약 2분의 1과 3분의 2로 줄었어요.',
+      '등에 금을 얇게 입혀 물이 잘 붙게 바꿔도 결과는 거의 같았어요. 연구진은 안개 방울을 붙잡는 데는 물이 붙는 곳과 튕기는 곳의 무늬보다 모양이 중요하다고 보았어요.'
+    ],
+    why: '‘물이 붙는 돌기’로 알려진 이야기를, 실제로 안개를 쬐는 종으로 다시 따져 본 연구예요. 붙은 물이 입까지 어떻게 굴러가는지는 따로 재지 않았어요.' },
 
   { id: 'cactus-fog', type: '논문',
     title: 'A multi-structural and multi-functional integrated fog collection system in cactus',
@@ -319,6 +436,19 @@ NATURE.library = [
       '원뿔 모양이 만드는 [[라플라스 압력]]의 차이와, 홈이 만드는 젖음의 차이가 물방울을 뿌리 쪽으로 옮겼어요.'
     ],
     why: '하나의 구조가 아니라 여러 구조가 함께 일하는 “시스템”으로 물을 모은다는 것을 보여, 안개 모으기 장치 설계에 실마리를 줬어요.' },
+
+  { id: 'cactus-spine-water-path', type: '논문',
+    title: 'Humidity-driven shape morphing enhances fog harvesting in porous cactus spines',
+    titleKo: '안개를 머금으면 펴지는 선인장 가시',
+    author: 'Jessica C. Huss 외 11명', when: '2026', level: 3,
+    journal: 'New Phytologist 252권 6호, 2241~2253쪽', doi: '10.1111/nph.71648',
+    about: '안개가 잦은 멕시코 중부 산지의 선인장(Turbinicarpus alonsoi)에 안개를 뿌려, 가시에 맺힌 물이 어디로 가는지 따라간 논문이에요.',
+    findings: [
+      '이 선인장의 휜 가시는 안개를 머금으면 몇 분 만에 펴졌고, 높이 선 가시일수록 물을 더 많이 모았어요.',
+      '무거운 수소(중수소)로 표시한 물을 안개로 뿌리고 일주일쯤 뒤에 재 보니, 그 물은 줄기 속에 들어와 있지 않았어요. 칠레의 선인장(Copiapoa humilis)도 마찬가지였어요.',
+      '가시 뿌리와 줄기 사이에는 코르크참나무 껍질과 같은 성분이 든 층이 있어 물을 막았어요. 연구 팀은 안개 물이 몸의 겉을 타고 땅으로 흘러가 뿌리로 들어간다고 설명했어요.'
+    ],
+    why: '선인장이 가시로 물을 곧바로 마신다는 오래된 짐작을 직접 시험했어요. 토끼귀선인장은 시험하지 않았지만, 물을 모으는 일과 마시는 일은 따로 확인해야 한다는 것을 보여 줘요.' },
 
   { id: 'chameleon-photonic-crystals', type: '논문',
     title: 'Photonic crystals cause active colour change in chameleons',
@@ -670,6 +800,19 @@ NATURE.library = [
       '연구 팀은 단백질을 독한 화학 약품에 녹인 뒤, 가는 바늘로 알코올 통에 밀어 넣어 실을 뽑고, 손으로 5배 길이까지 늘였어요.'
     ],
     why: '거미를 기르지 않고도 미생물로 거미가 만드는 크기의 거미줄 단백질을 만들 수 있다는 것을 보여 준 연구예요. 다만 거미처럼 물에서 실을 뽑지는 못했어요. 그 뒤 2017년 스웨덴 연구 팀은 독한 약품 없이 실을 뽑는 장치를 만들었어요. 물에 녹인 단백질을 가는 관으로 밀어내 산성인 물에 닿게 하는 방식이에요. 한편 거미줄 유전자를 넣은 누에에게 거미줄 단백질이 섞인 실을 뽑게 한 연구도 2010년 무렵부터 나왔어요. 2023년에는 중국 연구 팀이, 거미줄 단백질을 온전한 길이로 만드는 누에를 처음 만들었다고 발표했어요.' },
+
+  { id: 'spider-silk-review', type: '논문',
+    title: 'The elaborate structure of spider silk',
+    titleKo: '거미줄의 짜임새 있는 구조',
+    author: 'Lin Römer, Thomas Scheibel', when: '2008', level: 3,
+    journal: 'Prion 2권, 154~161쪽', doi: '10.4161/pri.2.4.7490',
+    about: '거미줄의 구조와 성질, 그리고 거미줄 단백질을 사람이 만들려는 연구를 함께 정리한 글이에요. 거미줄을 강철, 케블라와 견준 표가 실려 있어요.',
+    findings: [
+      '앞선 연구들에서 모은 표를 보면, 유럽에 사는 거미(Araneus diadematus)의 [[드래그라인]]은 같은 굵기의 강철보다 조금 약해요. 하지만 같은 부피의 무게가 강철의 6분의 1뿐이라, 같은 무게끼리 견주면 4배 넘게 세요.',
+      '케블라는 이 드래그라인보다 3배쯤 세지만 거의 늘어나지 않아요. 그래서 끊어질 때까지 받아 내는 에너지는 드래그라인이 더 커요. 케블라의 3배가 넘고, 표에 나온 강철의 30배쯤이에요.',
+      '같은 거미라도 쓰임에 따라 실의 성질이 달라요. 드래그라인은 27%쯤 늘어난 뒤에 끊어졌지만, 그물의 나선 실은 270%쯤 늘어난 뒤에 끊어졌어요.'
+    ],
+    why: '‘강철보다 5배 강하다’는 말이 어떤 셈에서 나오는지, 표를 보며 직접 따라 해 볼 수 있어요. 표에 나온 강철은 아주 센 강철이에요. 두 저자는 같은 해에 거미줄 단백질 회사 암실크(AMSilk)를 함께 세웠어요.' },
 
   { id: 'victoria-leaf-mechanics', type: '논문',
     title: 'Gigantic floating leaves occupy a large surface area at an economical material cost',
@@ -2006,5 +2149,193 @@ NATURE.library = [
       '차가 돌 때의 흔들림이나 전깃줄 때문에 방향을 재지 못한 사진도 있었어요.'
     ],
     why: '소똥구리가 쓰는 길잡이를 사람의 기계도 읽을 수 있는지, 실제 밤길에서 시험했어요.'
-  }
+  },
+
+  {
+    id: 'smith-mud-wasp',
+    type: '논문',
+    title: 'An investigation of the mechanisms underlying nest construction in the mud wasp Paralastor sp. (Hymenoptera: Eumenidae)',
+    titleKo: '호주 벌 Paralastor가 집을 짓는 차례는 무엇이 정하는지 알아본 연구',
+    author: 'Andrew P. Smith',
+    when: '1978',
+    level: 3,
+    journal: 'Animal Behaviour 26권, 232~240쪽',
+    doi: '10.1016/0003-3472(78)90023-4',
+    about: '호리병벌과 한 갈래인 호주 벌(Paralastor)이 땅굴 위에 흙 깔때기를 짓는 동안, 깔때기를 부러뜨리고 구멍 내고 기울이며 벌이 다음에 무엇을 하는지 지켜본 논문이에요.',
+    findings: [
+      '깔때기를 짓는 일은 다섯 단계로 나뉘었어요. 한 단계가 끝난 모양이 다음 단계를 시작하는 신호가 되는 것으로 보였어요.',
+      '깔때기 둘레에 흙을 깔아 땅을 높이자, 벌 네 마리는 높아진 땅에서부터 재어 평소와 같은 높이까지 더 지었어요.',
+      '거의 다 지은 깔때기의 목에 벌이 닿지 못하는 구멍을 내자, 네 마리 모두 그 위에 깔때기를 하나 더 지었어요.'
+    ],
+    why: '벌이 완성된 집의 그림을 머릿속에 지니고 있다는 생각을 실험으로 따져 본 연구예요. 다만 살핀 벌의 수가 적고, 호리병벌의 항아리가 아니라 가까운 벌의 깔때기로 한 실험이에요.'
+  },
+  {
+    id: 'hingston-mason-wasp',
+    type: '논문',
+    title: 'The Mason Wasp (Eumenes conica)',
+    titleKo: '미장이 벌 이야기',
+    author: 'R. W. G. Hingston',
+    when: '1926',
+    level: 3,
+    journal: 'Journal of the Bombay Natural History Society 31권, 241~247쪽, 754~761쪽, 890~896쪽',
+    url: 'https://archive.org/details/in.ernet.dli.2015.27414',
+    about: '군의관이던 힝스턴이 인도에서 호리병벌을 곁에서 지켜보고, 집의 모양을 몰래 바꿔 가며 시험한 글이에요. 1926년과 1927년에 세 번으로 나눠 실렸고, 이 주소의 스캔본에는 둘째와 셋째 글이 있어요. 이 벌의 학명은 뒤에 Delta conoideum으로 바뀌었어요.',
+    findings: [
+      '방 하나를 짓는 동안 흙 공 열다섯 개를 날랐고, 마지막 하나로는 입구에 테를 둘렀어요.',
+      '둥근 입구를 길쭉하게 바꿔 놓자, 벌은 흙을 둘로 나눠 양 끝에 붙여 다시 둥글게 만들었어요.',
+      '먹이를 나르는 동안 입구를 네모나게 잘라 넓혔더니, 그때는 고치지 않고 먹이만 날랐어요.'
+    ],
+    why: '진짜 호리병벌로 한 시험이에요. 힝스턴은 벌에게 슬기가 있다고 풀이했고, 1978년의 스미스는 같은 일을 다르게 풀이했어요. 대개 벌 한 마리로 한 번씩 해 본 시험이라, 늘 그런지는 이 글만으로 알 수 없어요.'
+  },
+  {
+    id: 'segoli-potter-wasp',
+    type: '논문',
+    title: 'Frequency and consequences of the collection of already parasitized caterpillars by a potter wasp',
+    titleKo: '기생벌이 든 애벌레를 물어 오는 호리병벌',
+    author: 'Michal Segoli, Sarah Leduc, Fengqun Meng, Ishai Hoffmann, Miriam Kishinevsky, Tamir Rozenberg',
+    when: '2020',
+    level: 2,
+    journal: 'Scientific Reports 10권, 8655',
+    doi: '10.1038/s41598-020-65096-9',
+    about: '이스라엘 네게브 사막에서 호리병벌(Delta dimidiatipenne)의 집을 살피고, 암컷 아홉 마리가 방 열 개를 짓는 과정을 처음부터 끝까지 지켜본 논문이에요.',
+    findings: [
+      '방 하나에 물은 평균 네 번, 흙은 평균 열두 번 날랐어요. 알을 낳기까지 평균 34분이 걸렸어요.',
+      '방마다 애벌레를 세 마리에서 일곱 마리까지 넣었고, 채우고 막는 데 두 시간쯤 더 걸렸어요.',
+      '벌은 이미 기생벌(다른 벌레의 몸속에서 자라는 벌)이 든 애벌레도 자주 물어 왔고, 그런 방에서는 새끼가 다 자라는 일이 적었어요.'
+    ],
+    why: '집 짓는 데 드는 물과 흙, 시간을 하나하나 세어 알려 줘요. 누구나 무료로 읽을 수 있어요.'
+  },
+
+  {
+    id: 'blind-saithe-school', type: '논문',
+    title: 'A Blind Fish Can School',
+    titleKo: '눈을 가린 물고기도 무리를 지을 수 있다',
+    author: 'T. J. Pitcher, B. L. Partridge, C. S. Wardle',
+    when: '1976', level: 2,
+    journal: 'Science 194권, 963~965쪽',
+    doi: '10.1126/science.982056',
+    about: '대구와 친척인 물고기 세이스가 눈을 가리고도 무리를 따라갈 수 있는지, 고리 모양의 수조에서 시험한 논문이에요.',
+    findings: [
+      '눈을 가린 세이스 다섯 마리는 보통 세이스 스물다섯 마리의 무리에 들어가 자리를 지켰어요.',
+      '눈을 가린 물고기도 곁의 물고기를 따라 움직였지만, 반응하는 빠르기와 헤엄치는 모습은 달랐어요.',
+      '눈을 가리고 옆줄까지 끊은 다섯 마리는 무리를 따라가지 못했어요.'
+    ],
+    why: '물고기가 무리를 지을 때 눈뿐 아니라 옆줄도 쓴다는 것을 보여 줬어요.'
+  },
+  {
+    id: 'fish-school-flow', type: '논문',
+    title: 'The role of hydrodynamics in collective motions of fish schools and bioinspired underwater robots',
+    titleKo: '물고기 떼와 이를 본뜬 물속 로봇에서 물의 흐름이 하는 일',
+    author: 'Hungtang Ko, George Lauder, Radhika Nagpal',
+    when: '2023', level: 3,
+    journal: 'Journal of The Royal Society Interface 20권, 20230357',
+    doi: '10.1098/rsif.2023.0357',
+    about: '물고기 떼가 서로의 물살을 어떻게 만들고 느끼는지, 그것을 물속 로봇에 어떻게 옮기는지, 여러 연구를 모아 정리한 논문이에요. 누구나 읽을 수 있어요.',
+    findings: [
+      '피부 위의 젤 모자는 물의 빠르기를, 관 속의 젤 모자는 구멍 사이의 압력 차이를 느낀다고 정리했어요.',
+      '옆줄은 19세기와 20세기의 대부분 동안 소리를 듣는 곳으로 여겨졌다고 적었어요.',
+      '눈으로 먹이를 찾는 블루길 같은 물고기도, 먹이가 몸길이의 절반 안에 있으면 보지 않고 알아챘어요.'
+    ],
+    why: '옆줄에 관한 생물학 연구와 물속 로봇 연구를 한자리에서 견주어 볼 수 있어요.'
+  },
+  {
+    id: 'varna-hydromast', type: '논문',
+    title: 'High current speed events in a harbor channel driven by resonant sub-hourly sea level dynamics: an example from Varna, Black Sea',
+    titleKo: '흑해 바르나 항구의 물길에서 물살이 갑자기 빨라지는 때',
+    author: 'Jüri Elken, Laura Piho, Maarja Kruusmaa',
+    when: '2026', level: 3,
+    journal: 'Ocean Science 22권, 2471~2490쪽',
+    doi: '10.5194/os-22-2471-2026',
+    about: '불가리아 바르나 항구의 물길 세 곳에 하이드로매스트를 세우고, 2025년 2월부터 5월까지의 물살을 살핀 논문이에요. 누구나 읽을 수 있어요.',
+    findings: [
+      '10분 사이에 물살이 초속 0.8 m만큼, 물 높이가 0.8 m만큼 바뀐 때가 있었어요.',
+      '날씨가 심하지 않은 때에도 물길의 물이 갑자기 출렁이며 물살이 세진 일이 있었어요.',
+      '연구 팀은 이런 물살을 미리 알아내어 도선사에게 알려 주는 것을 먼 목표로 적었어요.'
+    ],
+    why: '옆줄을 본뜬 막대가 실험실을 나와 항구의 물길에서 일하는 모습을 보여 줘요.'
+  },
+
+  {
+    id: 'bee-tunnel-speed', type: '논문',
+    title: 'Honeybees\' Speed Depends on Dorsal as Well as Lateral, Ventral and Frontal Optic Flows',
+    titleKo: '꿀벌의 빠르기는 옆과 아래, 앞뿐 아니라 위에서 흘러가는 풍경에도 달려 있다',
+    author: 'Geoffrey Portelli, Franck Ruffier, Frédéric L. Roubieu, Nicolas Franceschini',
+    when: '2011', level: 2,
+    journal: 'PLOS ONE 6권, e19486', doi: '10.1371/journal.pone.0019486',
+    about: '꿀벌이 좁아졌다 넓어지는 터널을 지날 때 빠르기를 어떻게 바꾸는지 잰 논문이에요. 설탕물로 길들인 꿀벌 21마리를 줄무늬 터널에 날리고, 옆에서 영상으로 찍었어요.',
+    findings: [
+      '터널이 좁아지면 꿀벌은 느려졌고, 넓어지면 다시 빨라졌어요. 위아래가 좁아질 때도, 양옆이 좁아질 때도 그랬어요.',
+      '양옆 벽이 흘러가는 빠르기를 더한 값과, 천장과 바닥이 흘러가는 빠르기를 더한 값 가운데 큰 쪽이 거의 일정하게 지켜졌어요.',
+      '풍경이 흘러가는 빠르기만 보고 나는 컴퓨터 속 벌도 진짜 꿀벌과 비슷하게 날았어요. 속도계나 거리를 재는 장치는 넣지 않았어요.'
+    ],
+    why: '꿀벌이 거리나 빠르기를 따로 알지 못해도 좁은 곳을 지날 수 있다는 설명을, 옆벽뿐 아니라 천장과 바닥까지 넣어 시험했어요. 비행 로봇 비로터를 만든 사람들도 이 실험을 바탕의 하나로 삼아 빠르기 규칙을 정했어요.'
+  },
+  {
+    id: 'bee-landing-steps', type: '논문',
+    title: 'Visual guidance of honeybees approaching a vertical landing surface',
+    titleKo: '세로로 선 면에 다가가 내려앉는 꿀벌은 눈으로 보며 어떻게 느려지나',
+    author: 'Pulkit Goyal, Emily Baird, Mandyam V. Srinivasan, Florian T. Muijres',
+    when: '2023', level: 3,
+    journal: 'Journal of Experimental Biology 226권, jeb245956', doi: '10.1242/jeb.245956',
+    about: '세워 놓은 판에 꿀벌이 내려앉을 때 얼마나 빨리 다가가는지 하나하나 살펴본 논문이에요. 1초에 400장씩 찍은 착륙 309번을 살펴봤고, 일부는 2013년 논문의 자료를 다시 본 거예요.',
+    findings: [
+      '여러 번의 착륙을 평균 내면, 꿀벌은 판에 가까워질수록 고르게 느려졌어요.',
+      '하나씩 보면, 309번 가운데 227번에서 판이 커지는 빠르기를 잠깐 일정하게 지켰어요. 그 가운데 100번은 그 빠르기를 계단처럼 바꿨어요. 느린 편이면 올리고, 빠른 편이면 내리는 때가 많았어요.',
+      '뒤영벌에게서 먼저 찾은 방법과 비슷했어요. 다만 이 연구는 세로로 선 판에 내려앉는 모습만 봤어요.'
+    ],
+    why: '평균만 보면 보이지 않던 계단을, 착륙을 한 번씩 따로 살펴서 찾았어요. 2025년에 발표한 델프트 공과대학교와 바헤닝언 대학교의 드론 실험도 이 방법을 옮겨 왔어요.'
+  },
+  {
+    id: 'bee-robot-beerotor', type: '논문',
+    title: 'Flying over uneven moving terrain based on optic-flow cues without any need for reference frames or accelerometers',
+    titleKo: '어느 쪽이 위인지 재는 장치 없이, 흘러가는 풍경을 보고 울퉁불퉁하고 움직이는 땅 위를 날기',
+    author: 'Fabien Expert, Franck Ruffier', when: '2015', level: 3,
+    journal: 'Bioinspiration & Biomimetics 10권, 026003', doi: '10.1088/1748-3182/10/2/026003',
+    about: '80 g짜리 비행 로봇 비로터(BeeRotor)를 소개한 논문이에요. 바닥과 천장에 자연 사진을 붙인 12 m 길이의 둥근 터널에서, 긴 팔에 묶어 날렸어요.',
+    findings: [
+      '로봇은 바닥이나 천장이 흘러가는 빠르기를 지키며, 비탈을 넘고 움직이는 바닥 위에서도 높이를 맞췄어요.',
+      '앞으로 가는 빠르기를 줄이면 높이도 함께 낮아져서 저절로 내려앉았어요.',
+      '빠르기 규칙은 꿀벌의 터널 실험에서, 높이 규칙은 꿀벌과 나방, 모기, 메뚜기 연구에서 가져왔다고 적었어요.'
+    ],
+    why: '꿀벌에게서 찾은 규칙을 진짜 날아다니는 기계에 넣어 시험했어요. 어느 규칙을 어느 곤충에게서 가져왔는지도 논문에 하나하나 적혀 있어요.'
+  },
+
+  { id: 'moon-jellyfish-second-push', type: '논문',
+    title: 'Passive energy recapture in jellyfish contributes to propulsive advantage over other metazoans',
+    titleKo: '쉬는 동안 에너지를 돌려받아 헤엄치는 해파리',
+    author: 'Brad J. Gemmell 외 6명', when: '2013', level: 3,
+    journal: 'PNAS 110권 44호, 17904~17909쪽', doi: '10.1073/pnas.1306983110',
+    about: '보름달물해파리가 쉬는 동안에도 나아가는 까닭을, 헤엄치는 해파리 둘레의 물을 찍고 압력을 계산해 밝힌 논문이에요.',
+    findings: [
+      '갓이 다 펴지고 가만히 쉬는 동안, 한 번 헤엄쳐 가는 거리의 32%를 나아갔어요.',
+      '이때 미는 힘은 갓 밑에서 도는 두 번째 고리에서 나왔어요. 갓을 펴는 데는 근육이 아니라 젤의 탄력을 썼어요.',
+      '이 덤이 없으면 같은 거리를 가는 데 에너지가 적어도 1.48배 들 것이라고 어림했어요.'
+    ],
+    why: '헤엄이 서툴다고 여겨지던 해파리에게서, 가만히 쉬는 시간의 쓸모를 찾아냈어요.' },
+
+  { id: 'jellyfish-robot-soft-rim', type: '논문',
+    title: 'Biomimetic and Live Medusae Reveal the Mechanistic Advantages of a Flexible Bell Margin',
+    titleKo: '로봇 해파리와 진짜 해파리로 알아본 말랑한 갓 가장자리의 이점',
+    author: 'Sean P. Colin 외 6명', when: '2012', level: 3,
+    journal: 'PLOS ONE 7권, e48909', doi: '10.1371/journal.pone.0048909',
+    about: '가장자리가 뻣뻣한 로봇 해파리와 말랑한 로봇 해파리를 같은 전력으로 움직이고, 살아 있는 해파리와도 견준 논문이에요.',
+    findings: [
+      '가장자리에 말랑한 띠를 단 로봇만 앞으로 나아갔어요. 띠가 없으면 갓이 펴질 때 뒤로 밀렸어요.',
+      '띠가 없으면 두 고리가 부딪쳐 서로 지워졌고, 띠가 있으면 두 고리가 멀리 떨어져 생겼어요.',
+      '띠가 길수록 첫 번째 고리도 컸어요.'
+    ],
+    why: '살아 있는 해파리로는 하기 어려운 실험을 로봇으로 했어요. 한 곳만 바꿔 보며, 말랑한 가장자리가 하는 일을 알아냈어요.' },
+
+  { id: 'moon-jellyfish-virtual-wall', type: '논문',
+    title: 'The most efficient metazoan swimmer creates a ‘virtual wall’ to enhance performance',
+    titleKo: '물속에 벽이 있는 듯 물을 미는 해파리',
+    author: 'Brad J. Gemmell, Kevin T. Du Clos, Sean P. Colin, Kelly R. Sutherland, John H. Costello', when: '2021', level: 3,
+    journal: 'Proceedings of the Royal Society B 288권 1942호, 20202494', doi: '10.1098/rspb.2020.2494',
+    about: '갓 밑에 남은 물 고리가 다음번 오므리기에 어떤 도움이 되는지, 보름달물해파리를 찍어 알아본 논문이에요.',
+    findings: [
+      '이미 헤엄치던 해파리는 가만히 있다 출발한 해파리보다, 한 번 헤엄칠 때마다 61% 더 멀리 갔어요.',
+      '갓을 움직이는 모습은 똑같았어요. 다른 점은 갓 밑에 앞서 생긴 고리가 남아 있느냐였어요.',
+      '남은 고리와 새 고리가 만나는 곳에 물이 모여 압력이 높아졌어요. 단단한 벽 가까이에서 밀 때와 비슷한 효과예요.'
+    ],
+    why: '쉬는 동안 밀어 준 고리가 다음번 헤엄에도 쓰인다는 것을 보여 줘요. 남은 물살까지 쓰는 방법이에요.' }
 ];

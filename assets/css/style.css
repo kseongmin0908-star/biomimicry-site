@@ -169,6 +169,8 @@ p { margin: 0 0 1em; }
 .photo--wide .photo__frame { aspect-ratio: 16 / 9; }
 .photo--small .photo__frame { aspect-ratio: 3 / 2; padding: 12px; }
 .photo--small .photo__want { font-size: 15px; }
+/* 풀이에 나온 실험을 실제로 보여 주는 사진: '어떻게 작동할까'의 번호 글 아래 (있는 사례만) */
+.photo--how { max-width: 640px; margin-top: 28px; }
 
 /* ---------- 사진 크게 보기 ---------- */
 /* 단추는 사진 아래 오른쪽에 둬요. 사진 모서리의 눈금 막대나 글자를 가리지 않게요. */
@@ -910,8 +912,6 @@ circle.dg-tg-halo { fill: #ECE5D6; }
 .dg-wn-wet { fill: #6E4A29; stroke: var(--pollen); stroke-width: 3; stroke-linejoin: round; }
 .dg-wn-earth { fill: #CDB08A; stroke: #A98A62; stroke-width: 1; }
 .dg-wn-earth--b { fill: #C3A37B; }
-.dg-wn-mud { fill: #7D5A3A; }
-.dg-wn-shine { fill: none; stroke: #B28F6A; stroke-width: 2.4; stroke-linecap: round; }
 .dg-wn-dark { fill: #2F2B26; }
 .dg-wn-yellow { fill: #E9C443; }
 .dg-wn-band { fill: none; stroke: #2F2B26; stroke-width: 5; }
@@ -921,8 +921,6 @@ circle.dg-tg-halo { fill: #ECE5D6; }
 .dg-wn-wing { fill: #FFFFFF; fill-opacity: .8; stroke: #8F897B; stroke-width: 1.2; stroke-linejoin: round; }
 .dg-wn-larva { fill: #F6EFDD; stroke: #B7A284; stroke-width: 1.2; }
 .dg-wn-room { fill: #FFFFFF; stroke: var(--moss); stroke-width: 2.2; stroke-linejoin: round; }
-.dg-wn-wall { fill: none; stroke: #C3A37B; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
-.dg-wn-wall--in { stroke-width: 7; }
 .dg-wn-arm { fill: none; stroke: #8CA3AD; stroke-width: 2.4; stroke-linejoin: round; }
 .dg-wn-nozzle { fill: var(--sea-soft); stroke: var(--sea); stroke-width: 2; stroke-linejoin: round; }
 .dg-wn-dot { fill: var(--stone); }
@@ -1025,6 +1023,61 @@ circle.dg-tg-halo { fill: #ECE5D6; }
 .dg-db-car { fill: var(--sea); }
 .dg-db-glass { fill: #D6EAF0; }
 .dg-db-point { fill: none; stroke: var(--stone); stroke-width: 1.4; stroke-linecap: round; }
+
+/* 호리병벌: 갓 올린 젖은 흙, 항아리 속, 설계 파일 */
+.dg-pw-new { fill: #E3B62F; stroke: #8C6D12; stroke-width: 1.3; stroke-linejoin: round; }
+.dg-pw-new--top { fill: #F0CF63; }
+.dg-pw-in { fill: #5F452E; }
+.dg-pw-file { fill: #FFFFFF; stroke: var(--sea); stroke-width: 2; stroke-linejoin: round; }
+.dg-pw-fold { fill: var(--sea-soft); stroke: var(--sea); stroke-width: 1.6; stroke-linejoin: round; }
+.dg-pw-plan { fill: none; stroke: #8CBBC9; stroke-width: 1.4; stroke-linecap: round; }
+.dg-pw-plan--out { stroke: var(--sea); stroke-width: 2.2; stroke-linejoin: round; }
+/* 물고기의 옆줄 */
+.dg-ll-mate { fill: #C9D2D0; stroke: #7F8C83; stroke-width: 1.2; stroke-linejoin: round; }
+.dg-ll-gill { fill: none; stroke: var(--moss-deep); stroke-width: 1.2; stroke-linecap: round; opacity: .7; }
+.dg-ll-dot { fill: var(--pollen); stroke: var(--ink); stroke-width: 1; }
+.dg-ll-skin { fill: var(--moss-soft); stroke: var(--moss-deep); stroke-width: 1.6; }
+.dg-ll-ghost { fill: none; stroke: var(--stone); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.dg-ll-nerve { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+.dg-ll-mast { fill: none; stroke: var(--sea); stroke-width: 6; stroke-linecap: round; }
+.dg-ll-rod { fill: none; stroke: var(--sea); stroke-width: 20; }
+.dg-ll-magnet { fill: none; stroke: var(--ink); stroke-width: 16; }
+.dg-ll-rubber { fill: none; stroke: #7DB4C2; stroke-width: 9; stroke-linecap: butt; }
+.dg-ll-air { fill: #fff; }
+.dg-bf-room { fill: #F4F8F1; }
+.dg-bf-wall { fill: #FBF8F0; stroke: #A08A6C; stroke-width: 1; stroke-linejoin: round; }
+.dg-bf-stripe { fill: none; stroke: #A08A6C; stroke-width: 5; }
+.dg-bf-arrow { fill: none; stroke-width: 3; }
+.dg-bf-arrow--bee { stroke: var(--moss); }
+.dg-bf-arrow--robot { stroke: var(--sea); }
+.dg-bf-arrow--flow { stroke: #C9930F; }
+.dg-bf-wing { fill: #fff; fill-opacity: .9; stroke: #8C8573; stroke-width: 1; }
+.dg-bf-tail { fill: #D79A2B; stroke: #5A4022; stroke-width: 1; }
+.dg-bf-band { fill: none; stroke: #4A3620; stroke-width: 2.2; }
+.dg-bf-chest { fill: #7A5A31; stroke: #5A4022; stroke-width: 1; }
+.dg-bf-face { fill: #4A3620; }
+.dg-bf-feeler { fill: none; stroke: #4A3620; stroke-width: 1.4; stroke-linecap: round; }
+.dg-bf-arm { fill: none; stroke: var(--sea); stroke-width: 2.2; stroke-linejoin: round; }
+.dg-bf-prop { fill: var(--sea); fill-opacity: .35; }
+.dg-bf-body { fill: #fff; stroke: var(--sea); stroke-width: 2; }
+.dg-bf-pebble { fill: #A88E66; }
+.dg-mj-whirl { fill: none; stroke-width: 1.9; stroke-linecap: round; }
+.dg-mj-whirl--one { stroke: #3F73A8; }
+.dg-mj-whirl--two { stroke: #C9930F; stroke-width: 2.3; }
+.dg-mj-hoop { fill: none; stroke-width: 1.3; stroke-dasharray: 3 4; }
+.dg-mj-hoop--one { stroke: #3F73A8; }
+.dg-mj-hoop--two { stroke: #C9930F; }
+.dg-mj-jet { fill: none; stroke: #3F73A8; stroke-width: 2.4; stroke-linecap: round; }
+.dg-mj-push { fill: none; stroke: #C9930F; stroke-width: 2.6; stroke-linecap: round; }
+.dg-mj-push--big { stroke-width: 4; }
+.dg-mj-muscle { fill: none; stroke: var(--moss); stroke-width: 4; stroke-linecap: round; }
+.dg-mj-muscle--rest { stroke: #8DB094; stroke-width: 3; }
+.dg-mj-flap { fill: none; stroke: #6FB3C6; stroke-width: 3.4; stroke-linecap: round; }
+/* 말벌집: 물통, 체의 그물, 마른 종이 */
+.dg-wn-tub { fill: none; stroke: #8F897B; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dg-wn-mesh { fill: none; stroke: #8F897B; stroke-width: 2; stroke-dasharray: 5 5; }
+.dg-wn-sheet { fill: none; stroke: #CFA06A; stroke-width: 4; stroke-linecap: round; }
+.dg-wn-sheet--wet { stroke: #7A5230; }
 
 /* 연잎 기울이기: 사용자가 버튼을 눌렀을 때만 움직여요 */
 .dg-lotus .leaf { transform-box: fill-box; transform-origin: center; transition: transform .6s ease; }

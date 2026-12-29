@@ -338,7 +338,7 @@
     return {
       title: '실과 접착판으로 젖은 바위를 붙잡아요',
       html: svg + pair(
-        tag('자연', 'nature') + '홍합은 발에서 실을 뽑아, 실 끝의 접착판을 젖은 바위에 붙여요. 실의 몸 쪽은 잘 늘어나 파도의 충격을 받아 내요.',
+        tag('자연', 'nature') + '홍합은 발에서 실을 뽑아, 실 끝의 접착판을 젖은 바위에 붙여요. 실의 뻣뻣한 쪽과 잘 늘어나는 쪽이 함께 파도의 충격을 받아 내요.',
         tag('사람', 'human') + '홍합 접착 단백질을 닮은 도파민 용액에 담그면 금속(동그라미), 플라스틱(네모), 도자기(세모) 모두 얇은 막으로 덮여요.'),
       caption: '실의 개수와 굵기는 단순하게 그렸어요. 실제 홍합 한 마리는 실을 수십 가닥 넘게 만들어요.'
     };
@@ -352,8 +352,8 @@
       hairs += '<path class="dg-hair" d="M' + pt([505 + c * 14, 106 + s * 14]) + ' L' + pt([505 + c * 22, 106 + s * 22]) + '"/>';
     }
     var dimple = 'M370,110 H438 C468,110 476,131 505,131 C534,131 542,110 572,110 H640';
-    var svg = svgBox('waterstrider', '0 50 660 206', '털이 없는 다리와 소금쟁이 다리의 단면',
-      '왼쪽은 털이 없는 다리가 물에 젖어 물속으로 가라앉은 모습이에요. 오른쪽은 털로 덮인 소금쟁이 다리예요. 털 사이에 공기가 갇혀 있고, 물 표면이 다리 밑에서 오목하게 눌려 다리를 위로 받쳐요.',
+    var svg = svgBox('waterstrider', '0 50 660 206', '물에 젖는 다리와 소금쟁이 다리의 단면',
+      '왼쪽은 물에 젖는 다리가 물속으로 가라앉은 모습이에요. 오른쪽은 털로 덮인 소금쟁이 다리예요. 털 사이에 공기가 갇혀 있고, 물 표면이 다리 밑에서 오목하게 눌려 다리를 위로 받쳐요.',
       '<defs>' + marker('dg-ar-ws', 'dg-head') + '</defs>' +
       '<path class="dg-pool" d="M20,110 H290 V222 H20 Z"/><path class="dg-waterline" d="M20,110 H290"/>' +
       '<circle class="dg-leg" cx="150" cy="168" r="14"/>' +
@@ -362,14 +362,14 @@
       '<circle class="dg-air" cx="505" cy="106" r="23"/>' + hairs +
       '<circle class="dg-leg" cx="505" cy="106" r="14"/>' +
       '<path class="dg-flow" d="M505,206 V150" marker-end="url(#dg-ar-ws)"/>' + txt(516, 190, '받쳐 주는 힘') +
-      txt(20, 70, '털이 없는 다리') + txt(370, 70, '털로 덮인 소금쟁이 다리') +
-      txt(20, 246, '물이 스며들어 가라앉아요') + txt(370, 246, '털 사이 공기 덕분에 떠 있어요', 'dg-label--nature') +
+      txt(20, 70, '물에 젖는 다리') + txt(370, 70, '털로 덮인 소금쟁이 다리') +
+      txt(20, 246, '물이 다리를 감싸 가라앉아요') + txt(370, 246, '털 사이 공기 덕분에 젖지 않아요', 'dg-label--nature') +
       divider(56, 236));
 
     return {
-      title: '털 사이 공기가 다리를 띄워요',
+      title: '털이 물을 막고, 물 표면이 다리를 받쳐요',
       html: svg + pair(
-        tag('털 없는 다리') + '물이 다리 표면에 스며들어 다리를 감싸요. 그러면 물 표면이 받쳐 주지 못해요.',
+        tag('물에 젖는 다리') + '물이 다리 표면에 퍼져 다리를 감싸요. 그러면 물 표면이 받쳐 주지 못해요.',
         tag('소금쟁이 다리', 'nature') + '털 사이와 털의 홈 속에 공기가 갇혀 물이 스며들지 못해요. 물 표면은 오목하게 눌리기만 하고, 다시 평평해지려는 힘이 다리를 받쳐요.'),
       caption: '다리를 가로로 잘라 본 모습이에요. 실제 털은 머리카락보다 훨씬 가늘고 훨씬 빽빽해요.'
     };
@@ -440,7 +440,7 @@
       title: '혹이 흐름을 붙잡아 실속을 늦춰요',
       html: svg + pair(
         tag('매끈한 지느러미') + '너무 많이 기울이면 흐름이 표면에서 떨어져 나가 소용돌이가 되고, 들어 올리는 힘이 갑자기 줄어요. 이것이 실속이에요.',
-        tag('혹이 있는 지느러미', 'nature') + '혹 사이 골짜기에서 생긴 작은 소용돌이가 바깥의 빠른 흐름을 표면 쪽으로 끌어와, 흐름이 떨어져 나가지 않아요.'),
+        tag('혹이 있는 지느러미', 'nature') + '혹 사이 골짜기에서 생긴 작은 소용돌이가 바깥의 빠른 흐름을 표면 쪽으로 끌어와, 흐름이 덜 떨어져 나간다고 봐요.'),
       caption: '지느러미마다 위 그림은 옆에서, 아래 그림은 위에서 본 모습이에요. 흐름과 소용돌이는 단순하게 그렸어요.'
     };
   };
@@ -724,8 +724,8 @@
     return {
       title: '가운데를 비우고, 얇은 벽은 버팀대로',
       html: svg + pair(
-        tag('자연', 'nature') + '새는 힘을 거의 받지 않는 뼈 한가운데를 비우고, 재료를 바깥쪽 벽으로 모았어요. 얇아진 벽은 가는 버팀대가 받쳐요.',
-        tag('사람', 'human') + '자전거 뼈대와 비행기 날개는 속이 빈 관으로, 철교와 크레인은 삼각형 버팀대로 같은 일을 해요.', true),
+        tag('자연', 'nature') + '새는 힘을 거의 받지 않는 뼈 한가운데를 비우고, 재료를 바깥쪽 벽으로 모았어요. 큰 새는 얇은 벽을 가는 버팀대로 받쳐요.',
+        tag('사람', 'human') + '자전거와 가벼운 비행기의 뼈대는 속이 빈 관으로, 철교와 크레인은 삼각형 버팀대로 같은 일을 해요.', true),
       caption: '막대와 관의 두 단면은 넓이, 곧 재료의 양이 같아요. 관의 바깥 지름은 막대의 1.6배예요. 굵을수록 덜 휘는 정도가 빠르게 커져서, 같은 재료로 약 4배 덜 휘어요.'
     };
   };
@@ -799,8 +799,8 @@
     for (var x = 374; x + 24 <= 640; x += 26) {
       right += '<path class="dg-hairx" d="M' + x + ',168 L' + (x + 24) + ',168 L' + (x + 12) + ',146 Z"/>';
     }
-    right += ray([383, 60], [433, 155]) + ray([433, 155], [470, 78]) +
-             ray([487, 60], [537, 155]) + ray([537, 155], [574, 78]) +
+    right += ray([382, 60], [438, 166]) + ray([438, 166], [475, 90]) +
+             ray([486, 60], [542, 166]) + ray([542, 166], [579, 90]) +
              ir(600) + ir(626) + txt(640, 40, '맑은 하늘로', 'dg-label--muted', 'end');
     var svg = svgBox('silverant', '0 0 660 262', '털이 없는 몸과 삼각형 털로 덮인 사하라은개미의 몸',
       '왼쪽은 털이 없는 몸에 햇빛이 닿아 흡수되며 데워지는 모습이에요. 오른쪽은 단면이 삼각형인 털로 덮인 몸이에요. 햇빛은 털에서 되비쳐 위로 나가고, 몸의 열은 물결선으로 그린 적외선이 되어 하늘로 빠져나가요.',
@@ -812,7 +812,7 @@
     return {
       title: '햇빛은 되비추고, 열은 하늘로',
       html: svg,
-      caption: '노란 선은 햇빛, 빨간 물결선은 몸에서 하늘로 나가는 적외선(열)이에요. 실제로는 빛이 털 속으로 들어가 안쪽 면에서 되튀어 나와요. 털 단면의 모양과 크기는 단순하게 그렸어요.'
+      caption: '노란 선은 햇빛, 빨간 물결선은 몸에서 하늘로 나가는 적외선(열)이에요. 햇빛은 털 속으로 들어가 평평한 밑면에서 되튀어 나와요. 털 단면의 모양과 크기는 단순하게 그렸어요.'
     };
   };
 
@@ -843,8 +843,8 @@
           return '<circle class="dg-water" cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '"/>';
         }).join('') +
       '</g><circle class="dg-frame" cx="545" cy="105" r="75"/>' +
-      txt(545, 202, '등의 돌기 (2001년 논문)', null, 'middle') + txt(545, 222, '꼭대기에 물방울이 맺혀요', 'dg-label--muted', 'middle');
-    var about = '왼쪽에서 바람을 타고 안개 방울이 날아와요. 모래 언덕 꼭대기의 딱정벌레는 머리를 낮추고 등을 바람 쪽으로 세웠어요. 등에 맺힌 물방울이 점점 커지며 입 쪽으로 굴러 내려와요. 오른쪽 동그라미는 2001년 논문이 설명한 등의 돌기를 크게 그린 모습으로, 돌기 꼭대기마다 물방울이 맺혀 있어요.';
+      txt(545, 202, '다른 종의 돌기 (2001년 논문)', null, 'middle') + txt(545, 222, '꼭대기에 물방울이 맺혀요', 'dg-label--muted', 'middle');
+    var about = '왼쪽에서 바람을 타고 안개 방울이 날아와요. 모래 언덕 꼭대기의 딱정벌레는 머리를 낮추고 등을 바람 쪽으로 세웠어요. 등에 맺힌 물방울이 점점 커지며 입 쪽으로 굴러 내려와요. 오른쪽 동그라미는 2001년 논문이 설명한 다른 종의 등 돌기를 크게 그린 모습으로, 돌기 꼭대기마다 물방울이 맺혀 있어요.';
     // 휴대폰: 딱정벌레를 왼쪽으로 당기고, 크게 그린 등의 돌기를 아래로 내려요
     var phone = defs +
       '<path class="dg-sand" d="M0,250 C90,241 180,222 252,214 C285,217 310,222 330,227 V292 H0 Z"/>' +
@@ -854,20 +854,19 @@
       '<g transform="translate(-82,0)">' + beetle + '</g>' +
       txt(16, 275, '머리를 낮추고 등을 바람 쪽으로 세운 자세') +
       '<g transform="translate(-380,290)">' + closeup + '</g>';
-    var svg = svgBox('beetle', '0 0 660 280', '안개 쬐기 자세를 한 딱정벌레와 등의 돌기', about,
+    var svg = svgBox('beetle', '0 0 660 280', '안개 쬐기 자세를 한 딱정벌레와 다른 종의 등 돌기', about,
       defs +
       '<path class="dg-sand" d="M0,250 C120,240 230,222 330,214 C430,222 540,238 660,250 V280 H0 Z"/>' +
       winds(18, 78) + mist(fog) +
       txt(18, 86, '바다에서 밀려온 안개', 'dg-label--muted') +
       beetle +
-      '<path class="dg-leader" d="M470,104 L362,108"/>' +
       closeup +
       txt(18, 268, '머리를 낮추고 등을 바람 쪽으로 세운 자세'),
       { box: '0 56 330 468', body: phone, desc: about.replace('오른쪽 동그라미', '아래 동그라미') });
     return {
       title: '등에 맺힌 안개가 입으로 굴러와요',
       html: svg,
-      caption: '검은 몸은 안개 쬐기 자세를 한 딱정벌레예요. 동그라미 안은 2001년 논문이 설명한 등의 돌기를 크게 그린 것으로, 회색 선은 물을 튕기는 왁스예요. 2010년 연구는 이런 돌기보다 자세가 물 모으기에 더 중요하다고 보았어요.'
+      caption: '검은 몸은 안개 쬐기 자세를 한 딱정벌레예요. 동그라미 안은 2001년 논문이 설명한 다른 종의 등 돌기를 크게 그린 것으로, 회색 선은 물을 튕기는 왁스예요. 2010년 연구는 이런 돌기보다 자세가 물 모으기에 더 중요하다고 보았어요.'
     };
   };
 
@@ -3053,21 +3052,25 @@
     }
     [[214, 425], [243, 425], [272, 425], [228.5, 450], [257.5, 450], [286.5, 450]].forEach(function (c) { left += hex(c[0], c[1], 16.6) + '<circle class="dg-wn-larva" cx="' + c[0] + '" cy="' + c[1] + '" r="6.5"/>'; });
 
-    /* 프린터 쪽 */
-    var right = '<path class="dg-ground" d="M356,138 C372,132 384,98 414,95 C442,96 458,130 474,138 Z"/>' +
-      circles([[396, 122], [414, 110], [432, 124], [418, 130], [448, 133], [380, 133]], 'dg-dust', 2.4) +
+    /* 사람 쪽 */
+    // 1 도는 숫돌에 나무토막을 대고 갈기: 숫돌, 나무토막, 갈려 나온 섬유
+    var right = '<circle class="dg-wn-old" cx="404" cy="121" r="21"/><circle class="dg-wn-dot" cx="404" cy="121" r="2.6"/>' + eddy(404, 121, 11, 'dg-ar-waspnest-go') +
+      '<rect class="dg-wn-fresh" x="388" y="82" width="32" height="18" rx="2"/><path class="dg-wn-fiber dg-wn-fiber--thin" d="M392,88 H416 M392,94 H416"/>' +
+      '<path class="dg-wn-fiber" d="M424,102 C433,98 441,99 448,105 M426,108 C436,106 445,110 452,117 M427,115 C436,115 444,120 449,128 M427,122 C434,124 440,129 443,136"/>' +
       arrowLine(484, 114, 514, 114, 'dg-flow', 'dg-ar-waspnest-go') +
-      '<path class="dg-wn-mud" d="M526,130 C522,116 534,102 552,102 C570,102 582,114 580,130 C566,137 540,137 526,130 Z"/><path class="dg-wn-shine" d="M536,116 C541,110 548,108 555,109"/>' + drop(589, 99);
-    for (i = 0; i < 5; i++) right += '<rect class="dg-wn-earth' + (i % 2 ? ' dg-wn-earth--b' : '') + '" x="360" y="' + (TOP + i * H) + '" width="270" height="' + H + '" rx="6"/>';
-    right += '<rect class="dg-wn-wet" x="360" y="' + (TOP - H) + '" width="156" height="' + H + '" rx="6"/>' +
-      '<path class="dg-wn-arm" d="M524,184 H640 M524,204 H640 M524,204 L543,184 L562,204 L581,184 L600,204 L619,184 L638,204"/>' +
-      '<path class="dg-wn-nozzle" d="M494,176 H524 V214 L515,' + (TOP - H) + ' H503 L494,214 Z"/>' +
-      arrowLine(538, 238, 584, 238, 'dg-flow dg-flow--sea', 'dg-ar-waspnest-side');
-    right += '<path class="dg-wn-wall dg-wn-wall--in" d="M436,416 L486,427 L436,438 L486,449 L436,460 L486,470"/><path class="dg-wn-wall" d="M432,412 V472 M490,412 V472"/>';
+      '<path class="dg-water dg-water--clear" d="M528,100 H598 V130 Q598,139 589,139 H537 Q528,139 528,130 Z"/><path class="dg-wn-tub" d="M524,90 V131 Q524,143 536,143 H590 Q602,143 602,131 V90"/>' +
+      '<path class="dg-wn-fiber" d="M536,109 q7,-4 14,0 M556,106 q8,3 15,-1 M577,110 q7,-3 13,1 M541,120 q8,3 15,0 M563,118 q7,-4 14,1 M583,121 q5,3 10,0 M537,131 q7,-3 13,1 M557,130 q8,3 15,-1 M578,132 q6,-3 11,0"/>';
+    // 3 체로 뜨기: 넓은 섬유 한 장, 그 아래 체, 빠지는 물
+    right += '<rect class="dg-wn-wet" x="362" y="' + (TOP - H) + '" width="266" height="' + H + '" rx="3"/>' + fibers(362, 628, TOP - H, H, 15) +
+      '<rect class="dg-wn-old" x="356" y="' + (TOP + 3) + '" width="278" height="11" rx="2"/><path class="dg-wn-mesh" d="M364,' + (TOP + 8.5) + ' H628"/>';
+    [[384, 300], [426, 307], [468, 299], [510, 308], [552, 300], [594, 306]].forEach(function (p) { right += drop(p[0], p[1]); });
+    // 4 눌러 물을 빼고 말리기: 롤러 두 개 사이를 지나 얇은 종이가 돼요
+    right += '<rect class="dg-wn-wet" x="362" y="437" width="52" height="11" rx="2"/><path class="dg-wn-sheet" d="M420,442.5 H486 C506,442.5 516,436 536,436 C560,436 572,447 596,445 C610,444 620,440 632,440"/><path class="dg-wn-sheet dg-wn-sheet--wet" d="M420,442.5 H486"/>' +
+      '<circle class="dg-wn-old" cx="426" cy="425" r="15.5"/><circle class="dg-wn-old" cx="426" cy="460" r="15.5"/>' + drop(396, 468);
 
-    var svg = svgBox('waspnest', '0 0 660 506', '종이 집을 짓는 말벌과 흙집을 찍는 프린터',
-      '왼쪽은 말벌이에요. 첫째, 바랜 나무를 긁어 섬유를 벗겨요. 둘째, 침과 함께 씹어 반죽 공을 만들어요. 셋째, 말벌이 종이 가장자리에서 뒷걸음질하며 젖은 띠를 붙여요. 아래에는 색이 다른 마른 띠가 다섯 줄 있어요. 넷째, 마른 종이를 다섯 겹 두르고 겹 사이에 공기를 남겨요. 그 안쪽에 육각형 새끼 방이 있어요. 오른쪽은 프린터예요. 첫째, 흙을 파요. 둘째, 물과 섞어 진흙을 만들어요. 셋째, 노즐이 옆으로 가며 젖은 흙 띠를 짜 놓아요. 아래에는 마른 흙 띠가 다섯 줄 있어요. 넷째, 두 줄의 벽 사이를 지그재그로 이어 속이 빈 흙벽을 만들고 말려요.',
-      '<defs>' + marker('dg-ar-waspnest-go', 'dg-head') + marker('dg-ar-waspnest-back', 'dg-head--nature') + marker('dg-ar-waspnest-side', 'dg-head--sea') +
+    var svg = svgBox('waspnest', '0 0 660 506', '종이 집을 짓는 말벌과 나무 종이를 만드는 사람',
+      '왼쪽은 말벌이에요. 첫째, 바랜 나무를 긁어 섬유를 벗겨요. 둘째, 침과 함께 씹어 반죽 공을 만들어요. 셋째, 말벌이 종이 가장자리에서 뒷걸음질하며 젖은 띠를 붙여요. 아래에는 색이 다른 마른 띠가 다섯 줄 있어요. 넷째, 마른 종이를 다섯 겹 두르고 겹 사이에 공기를 남겨요. 그 안쪽에 육각형 새끼 방이 있어요. 오른쪽은 사람이에요. 첫째, 도는 숫돌에 나무를 대고 갈아 섬유를 떼어 내요. 둘째, 섬유를 물에 풀어요. 셋째, 섬유를 체로 넓게 한 장 떠요. 물은 체 아래로 빠지고 섬유만 남아요. 넷째, 롤러 두 개로 눌러 물을 빼고 말리면 얇은 종이가 돼요.',
+      '<defs>' + marker('dg-ar-waspnest-go', 'dg-head') + marker('dg-ar-waspnest-back', 'dg-head--nature') +
       '<clipPath id="dg-waspnest-abdomen"><path d="' + body + '"/></clipPath></defs>' +
       left + right +
       txt(20, 30, '말벌의 종이 집', 'dg-label--big') +
@@ -3078,20 +3081,21 @@
       badge(31, 386, 4) + txt(50, 391, '마르면 종이, 겹겹이 둘러요') +
       txt(34, 446, '바깥', 'dg-label--muted') + txt(84, 498, '종이', 'dg-label--strong', 'middle') + txt(119, 498, '공기', 'dg-label--strong', 'middle') + leader(84.5, 484, 466) + leader(119, 484, 456) +
       txt(250, 498, '따뜻한 새끼 방', 'dg-label--nature', 'middle') +
-      txt(350, 30, '프린터의 흙집', 'dg-label--big') +
-      badge(361, 62, 1, true) + txt(380, 67, '흙을 파요') + badge(523, 62, 2, true) + txt(542, 67, '물과 섞어요') +
-      badge(361, 182, 3, true) + txt(380, 187, '띠로 짜서 쌓아요') + txt(561, 228, '옆으로', 'dg-label--human', 'middle') +
-      txt(364, 242, '갓 짠 젖은 띠', 'dg-label--pigment') +
-      txt(495, 356, '띠 하나가 한 번 짜 놓은 흙이에요', 'dg-label--muted', 'middle') + leader(426, 341, 325) +
-      badge(361, 386, 4, true) + txt(380, 391, '속을 비워 쌓고 말려요') +
-      txt(372, 446, '바깥', 'dg-label--muted') + txt(461, 498, '빈칸', 'dg-label--strong', 'middle') + leader(470, 484, 459) + txt(560, 446, '집 안', 'dg-label--human', 'middle') +
+      txt(350, 30, '사람의 나무 종이', 'dg-label--big') +
+      badge(361, 62, 1, true) + txt(380, 67, '나무를 갈아요') + badge(523, 62, 2, true) + txt(542, 67, '물에 풀어요') +
+      txt(404, 160, '도는 숫돌', 'dg-label--muted', 'middle') +
+      badge(361, 182, 3, true) + txt(380, 187, '체로 넓게 한 장 떠요') +
+      txt(364, 242, '젖은 섬유 한 장', 'dg-label--pigment') + txt(622, 306, '체', 'dg-label--strong', 'middle') + leader(622, 291, TOP + 8.5) +
+      txt(495, 338, '물은 빠지고 섬유만 남아요', 'dg-label--muted', 'middle') +
+      badge(361, 386, 4, true) + txt(380, 391, '눌러서 물을 빼고 말려요') +
+      txt(426, 498, '롤러', 'dg-label--strong', 'middle') + txt(572, 476, '마른 종이', 'dg-label--human', 'middle') +
       divider(14, 498));
     return {
-      title: '적셔서 띠로 붙이고, 말려서 집을 지어요',
+      title: '젖은 나무 섬유가 마르면서 붙어 종이가 돼요',
       html: svg + pair(
         tag('종이를 만드는 말벌', 'nature') + '나무 섬유를 침과 함께 씹어 띠로 붙여요. 띠는 마르면서 종이가 돼요. 겹 사이에 갇힌 공기는 온기를 지켜 줘요.',
-        tag('흙을 쌓는 프린터', 'human') + '흙을 물과 섞어 띠로 짜서 쌓아요. 재료는 달라도, 적셔서 조금씩 붙이고 말리는 차례가 같아요. 이 프린터를 만든 회사가 본보기로 꼽는 벌은, 종이가 아니라 진흙으로 집을 짓는 호리병벌이에요.'),
-      caption: '크기를 맞춰 그린 그림이 아니에요. 진짜 종이 띠는 너비가 2 mm쯤이고, 종이는 훨씬 얇아요. 말벌집의 띠는 둥글게 굽어 있는데 여기서는 곧게 폈어요. 4번 그림은 벽을 가로로 잘라 위에서 내려다본 모습이에요. 종이 겹의 수를 줄이고, 흙벽 안쪽도 간단히 그렸어요.'
+        tag('나무 종이를 만드는 사람', 'human') + '나무를 갈아 낸 섬유를 물에 풀고, 체로 넓게 한 장을 떠요. 띠를 붙이지는 않아요. 그래도 젖은 섬유가 마르면서 서로 붙는 것은 말벌의 종이와 같아요.'),
+      caption: '크기를 맞춰 그린 그림이 아니에요. 진짜 종이 띠는 너비가 2 mm쯤이고, 종이는 훨씬 얇아요. 말벌집의 띠는 둥글게 굽어 있는데 여기서는 곧게 폈어요. 말벌의 4번 그림은 벽을 가로로 잘라 위에서 내려다본 모습이고, 종이 겹의 수를 줄였어요. 사람의 종이는 큰 차례만 그렸어요. 오늘날에는 나무를 가는 대신, 잘게 썬 나무를 약품에 삶아 섬유를 풀어내는 일이 더 많아요.'
     };
   };
 
@@ -3804,6 +3808,349 @@
         tag('소똥구리', 'nature') + '은하수를 늘 같은 쪽에 두고 공을 밀어요. 하늘이 가려지면 방향을 잃고, 빙빙 돌기도 해요.',
         tag('자동차 지붕의 카메라', 'human') + '하늘을 찍어 은하수의 방향을 재요. 차는 사람이 몰아요. 똑같이 흔들려도, 넓은 은하수는 방향을 알아볼 수 있어요.'),
       caption: '소똥구리와 자동차는 위에서 내려다본 모습이에요. 같은 소똥구리와 같은 자동차를, 조금 간 뒤의 모습까지 두 번씩 그렸어요. 둥근 그림은 그 자리의 머리 위 하늘이고, 노란 표시는 가는 쪽과 은하수의 밝은 쪽 사이의 각도예요. 은하수는 그림보다 훨씬 멀리 있어요. 소똥구리와 자동차의 크기는 맞추지 않았고, 빙빙 도는 길은 한 가지 보기예요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 호리병벌 */
+  N.diagrams.potterwasp = function () {
+    var K = 0.27; // 둥근 벽을 비스듬히 내려다본 정도
+    function badge(x, y, n, human) {
+      return '<circle class="dg-stepno' + (human ? ' dg-stepno--human' : '') + '" cx="' + x + '" cy="' + y + '" r="11"/>' + txt(x, y + 5, n, 'dg-steptext', 'middle');
+    }
+    function at(cx, y, r, deg) { var t = deg * Math.PI / 180; return [cx + r * Math.cos(t), y + r * K * Math.sin(t)]; }
+    // 흙 띠를 쌓은 둥근 벽. radii는 아래에서 위로 잰 반지름이고, fresh를 켜면 맨 위 줄이 갓 올린 흙이에요
+    function wall(cx, y0, h, radii, fresh) {
+      var s = '', n = radii.length - 1;
+      for (var i = 0; i < n; i++) {
+        var a = radii[i], b = radii[i + 1], y1 = y0 - i * h, y2 = y1 - h;
+        s += '<path class="' + (fresh && i === n - 1 ? 'dg-pw-new' : 'dg-wn-earth' + (i % 2 ? ' dg-wn-earth--b' : '')) + '" d="M' + pt([cx - a, y1]) + ' A' + a + ',' + r1(a * K) + ' 0 0,0 ' + pt([cx + a, y1]) +
+          ' L' + pt([cx + b, y2]) + ' A' + b + ',' + r1(b * K) + ' 0 0,1 ' + pt([cx - b, y2]) + ' Z"/>';
+      }
+      var r = radii[n], y = y0 - n * h, w = Math.min(7, r * 0.28);
+      return s + '<ellipse class="' + (fresh ? 'dg-pw-new dg-pw-new--top' : 'dg-wn-earth') + '" cx="' + cx + '" cy="' + r1(y) + '" rx="' + r + '" ry="' + r1(r * K) + '"/>' +
+        '<ellipse class="dg-pw-in" cx="' + cx + '" cy="' + r1(y) + '" rx="' + r1(r - w) + '" ry="' + r1((r - w) * K) + '"/>';
+    }
+    // 가장자리에 올리는 중인 젖은 띠. 각도는 도(0 = 오른쪽 끝, 90 = 앞)
+    function bead(cx, y, r, w, h, a0, a1) {
+      var low = [], top = [], out = [], inn = [];
+      for (var d = a0; d <= a1; d += 5) {
+        var p = at(cx, y, r, d), q = at(cx, y - h, r - w, d);
+        low.push(p); top.unshift([p[0], p[1] - h]); out.push([p[0], p[1] - h]); inn.unshift(q);
+      }
+      return '<path class="dg-pw-new" d="M' + low.concat(top).map(pt).join(' L') + ' Z"/>' +
+        '<path class="dg-pw-new dg-pw-new--top" d="M' + out.concat(inn).map(pt).join(' L') + ' Z"/>';
+    }
+    function leader(x1, y1, x2, y2) { return '<path class="dg-leader" d="M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + '"/><circle class="dg-wn-dot" cx="' + x2 + '" cy="' + y2 + '" r="2.4"/>'; }
+    function nozzle(x, y) {
+      return '<path class="dg-wn-nozzle" d="M' + (x - 14) + ',' + (y - 74) + ' H' + (x + 14) + ' V' + (y - 38) + ' L' + (x + 5) + ',' + y + ' H' + (x - 5) + ' L' + (x - 14) + ',' + (y - 38) + ' Z"/>';
+    }
+
+    /* 호리병벌 쪽 */
+    // 1 한 줄 올리기
+    var gaster = 'M79,-9 C92,-25 121,-22 130,-5 C127,8 101,15 85,6 C79,3 77,-3 79,-9 Z';
+    var left = '<path class="dg-ground" d="M22,214 H306 V238 H22 Z"/>' + wall(90, 214, 14, [60, 62, 60, 61]) + bead(90, 172, 61, 8, 10, 0, 110);
+    // 벌. 턱이 닿는 곳이 (0, 0)이에요
+    left += '<path class="dg-wn-leg dg-wn-leg--far" d="M184,166 L172,190 L166,222 M194,176 L214,190 L218,222"/>' +
+      '<g transform="translate(149 163) rotate(16)">' +
+      '<path class="dg-wn-dark" d="M50,-9 C58,-7 64,-7 70,-9 C76,-11 81,-9 83,-4 C82,3 76,4 70,1 C63,-2 57,-3 50,-3 Z"/>' +
+      '<path class="dg-wn-yellow" d="' + gaster + '"/>' +
+      '<g clip-path="url(#dg-potterwasp-abdomen)"><path class="dg-wn-dark" d="M76,-28 H92 C88,-14 88,0 92,14 H76 Z"/><path class="dg-wn-band" d="M103,-26 C107,-12 106,2 102,14"/><path class="dg-wn-dark" d="M117,-26 H136 V14 H115 C119,2 120,-12 117,-26 Z"/></g>' +
+      '<ellipse class="dg-wn-dark" cx="35" cy="-8" rx="18" ry="13"/>' +
+      '<path class="dg-wn-yellow" d="M20,-13 C24,-20 31,-22 36,-21 C31,-17 26,-14 20,-13 Z M43,-3 C47,-5 50,-8 52,-11 C52,-6 49,-1 45,1 Z"/>' +
+      '<path class="dg-wn-wing" d="M34,-18 C54,-37 92,-39 110,-28 C94,-20 60,-15 34,-18 Z"/><path class="dg-wn-grain" d="M42,-20 C62,-30 86,-33 102,-29"/>' +
+      '<ellipse class="dg-wn-dark" cx="9" cy="-5" rx="10" ry="11.5"/><path class="dg-wn-yellow" d="M1,-7 C0,2 4,7 9,7 C15,6 17,1 16,-3 C11,0 5,-1 1,-7 Z"/>' +
+      '<ellipse class="dg-wn-yellow" cx="8.5" cy="-7.5" rx="5.4" ry="6.6"/><ellipse class="dg-wn-dark" cx="8" cy="-7" rx="3.8" ry="5.2"/><circle class="dg-air" cx="7" cy="-9.2" r="1.4"/></g>' +
+      '<path class="dg-wn-feeler" d="M152,150 C142,142 130,146 122,170 M157,148 C146,136 126,142 112,168"/>' +
+      '<path class="dg-wn-leg" d="M176,170 L163,182 L151,180 M182,174 L170,194 L152,204 M192,176 L206,194 L204,222"/>' +
+      '<circle class="dg-pw-new" cx="149" cy="165" r="6.5"/>';
+    // 2 모양마다 할 일
+    left += wall(62, 388, 11, [32, 33, 33], true) +
+      wall(165, 388, 11, [29, 35, 37, 36, 28], true) +
+      wall(268, 388, 11, [29, 35, 37, 34, 13, 15], true);
+    [62, 165, 268].forEach(function (x) { left += arrowLine(x, 305, x, 323, 'dg-flow dg-flow--nature', 'dg-ar-potterwasp-next'); });
+
+    /* 프린터 쪽 */
+    var tip = at(448, 162, 74, 30), tip2 = at(566, 354, 41, 30);
+    var right = '<path class="dg-ground" d="M352,214 H638 V238 H352 Z"/>' + wall(448, 214, 14, [78, 78, 78, 78]) + bead(448, 172, 78, 8, 10, 30, 155) +
+      '<path class="dg-wn-arm" d="M' + r1(tip[0] + 14) + ',104 H640 M' + r1(tip[0] + 14) + ',124 H640 M526,124 L545,104 L564,124 L583,104 L602,124 L621,104 L640,124"/>' + nozzle(r1(tip[0]), r1(tip[1] + 1));
+    // 2 설계 파일과 프린터
+    var layers = '';
+    for (var i = 1; i < 6; i++) { var hw = 26 * Math.sqrt(1 - Math.pow(i / 6, 2)); layers += 'M' + r1(416 - hw) + ',' + (386 - i * 9) + ' H' + r1(416 + hw) + ' '; }
+    right += '<path class="dg-pw-file" d="M376,312 H440 L456,328 V400 H376 Z"/><path class="dg-pw-fold" d="M440,312 V328 H456"/>' +
+      '<path class="dg-pw-plan" d="' + layers + '"/><path class="dg-pw-plan dg-pw-plan--out" d="M390,386 A26,54 0 0,1 442,386 Z"/>' +
+      arrowLine(470, 358, 508, 358, 'dg-flow dg-flow--sea', 'dg-ar-potterwasp-file') +
+      wall(566, 386, 12, [45, 45, 45]) + bead(566, 362, 45, 6, 8, 30, 155) + nozzle(r1(tip2[0]), r1(tip2[1] + 1));
+
+    var svg = svgBox('potterwasp', '0 0 660 442', '한 줄씩 흙을 올리는 호리병벌과 흙 프린터',
+      '왼쪽은 호리병벌이에요. 첫째, 벌이 둥근 흙벽 옆에 서서 가장자리에 젖은 흙을 얇게 한 줄 올려요. 벌의 몸길이는 항아리 너비와 비슷해요. 둘째, 지금 모양이 다음 일을 알려 줘요. 벽이 낮으면 한 줄 더 올리고, 벽이 높으면 좁혀 올리고, 구멍이 작으면 테를 둘러요. 오른쪽은 흙 프린터예요. 첫째, 노즐이 둥근 벽의 가장자리에 젖은 흙을 얇게 한 줄 짜요. 둘째, 설계 파일이 다음 일을 알려 줘요. 파일에는 완성된 모양이 다 있고, 프린터는 그대로 따라 한 줄씩 짜요.',
+      '<defs>' + marker('dg-ar-potterwasp-next', 'dg-head--nature') + marker('dg-ar-potterwasp-file', 'dg-head--sea') +
+      '<clipPath id="dg-potterwasp-abdomen"><path d="' + gaster + '"/></clipPath></defs>' +
+      left + right +
+      txt(20, 30, '호리병벌', 'dg-label--big') +
+      badge(31, 62, 1) + txt(50, 67, '젖은 흙을 얇게 한 줄 올려요') +
+      txt(24, 118, '갓 올린 젖은 흙', 'dg-label--pigment') + leader(76, 126, 82, 184) +
+      badge(31, 262, 2) + txt(50, 267, '지금 모양이 다음 일을 알려 줘요') +
+      txt(62, 298, '벽이 낮아요', '', 'middle') + txt(165, 298, '벽이 높아요', '', 'middle') + txt(265, 298, '구멍이 작아요', '', 'middle') +
+      txt(62, 424, '한 줄 더', 'dg-label--nature', 'middle') + txt(165, 424, '좁혀 올려요', 'dg-label--nature', 'middle') + txt(268, 424, '테를 둘러요', 'dg-label--nature', 'middle') +
+      txt(350, 30, '흙 프린터', 'dg-label--big') +
+      badge(361, 62, 1, true) + txt(380, 67, '젖은 흙을 얇게 한 줄 짜요') +
+      txt(354, 118, '갓 짠 젖은 흙', 'dg-label--pigment') + leader(400, 126, 412, 185) +
+      badge(361, 262, 2, true) + txt(380, 267, '설계 파일이 다음 일을 알려 줘요') +
+      txt(422, 298, '완성된 모양이 다 있어요', '', 'middle') +
+      txt(416, 424, '설계 파일', 'dg-label--human', 'middle') + txt(566, 424, '그대로 한 줄 더', 'dg-label--human', 'middle') +
+      divider(14, 430));
+    return {
+      title: '한 줄씩 올리는 것은 같아요. 다음 할 일을 아는 방법이 달라요',
+      html: svg + pair(
+        tag('호리병벌', 'nature') + '젖은 흙을 벽 가장자리에 얇게 올려 공기에 말려요. 그러고는 지금 있는 모양을 더듬이로 살피며 다음 일을 해요.',
+        tag('흙 프린터', 'human') + '젖은 흙을 띠처럼 짜서 한 층씩 올려요. 완성된 모양이 파일에 다 들어 있어서, 프린터는 그대로 따라가기만 해요.'),
+      caption: '크기와 벌의 자세를 그대로 그린 그림이 아니에요. 흙집은 항아리보다 훨씬 커요. 흙 띠는 굵고 고르게 그렸고, 갓 올린 젖은 흙은 노랗게 칠했어요. 진짜 젖은 흙은 마른 흙보다 짙은 갈색이에요. 작은 항아리 셋은 한 줄을 한 번에 두른 것처럼 그렸지만, 벌은 대개 여러 번 나눠 붙여요. 지금 모양이 다음 일을 알려 준다는 풀이는, 항아리를 짓는 벌이 아니라 한 갈래인 호주 벌로 한 실험에서 나왔어요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 물고기의 옆줄 */
+  N.diagrams.lateralline = function () {
+    var i, F = 'dg-flow dg-flow--cool', MK = 'dg-ar-lateralline-flow', CLIP = 'dg-ar-lateralline-clip';
+    // 양쪽 그림의 물살은 길이도 방향도 같은 화살표예요
+    function stream(x, ys) { return ys.map(function (y) { return arrowLine(x, y, x + 58, y, F, MK); }).join(''); }
+    // 옆에서 본 세이스. 코끝이 원점이고, 왼쪽을 보고 헤엄쳐요. 등지느러미 셋, 뒷지느러미 둘
+    function fish(x, y, k, cls) {
+      function m(list) { return list.map(function (p) { return [x + p[0] * k, y + p[1] * k]; }); }
+      var fins = [[[50, -26], [66, -43], [86, -29]], [[92, -29], [110, -40], [134, -23]], [[140, -20], [154, -29], [170, -11]],
+        [[92, 27], [108, 40], [132, 22]], [[140, 18], [154, 28], [170, 10]]].map(function (f) {
+        var q = m(f); return '<path class="' + cls + '" d="M' + pt(q[0]) + ' Q' + pt(q[1]) + ' ' + pt(q[2]) + ' Z"/>';
+      }).join('');
+      return fins + '<path class="' + cls + '" d="' + smooth(m([[0, 0], [17, -14], [46, -27], [82, -31], [122, -26], [160, -13], [184, -6]])) +
+        ' L' + pt(m([[216, -24]])[0]) + ' Q' + pt(m([[204, 0]])[0]) + ' ' + pt(m([[216, 24]])[0]) + ' L' +
+        smooth(m([[184, 6], [160, 13], [122, 25], [82, 30], [46, 26], [17, 14], [0, 0]])).slice(1) + ' Z"/>' +
+        '<circle class="dg-eye" cx="' + r1(x + 19 * k) + '" cy="' + r1(y - 5 * k) + '" r="' + r1(3.8 * k) + '"/>' +
+        '<path class="dg-ll-gill" d="M' + pt(m([[43, -19]])[0]) + ' Q' + pt(m([[54, 0]])[0]) + ' ' + pt(m([[42, 20]])[0]) + '"/>';
+    }
+    // 옆줄의 점. 물살이 세게 미는 자리일수록 커요
+    var dots = '';
+    for (i = 0; i < 9; i++) {
+      var dx = 125.2 + i * 15.6, dy = 144 + 7 * i / 8, near = Math.exp(-Math.pow((dx - 190) / 30, 2));
+      dots += '<circle class="dg-ll-dot" cx="' + r1(dx) + '" cy="' + r1(dy) + '" r="' + r1(2 + 2.1 * near) + '"/>';
+    }
+    // 젤 모자. lean은 꼭대기가 옆으로 밀린 거리예요
+    function axis(t, lean) { return [160 + lean * t * t, 346 - 94 * t + 10 * t * t * (lean ? 1 : 0)]; }
+    function cap(lean, cls) {
+      var left = [], right = [];
+      for (var u = 0; u <= 90; u += 7.5) {
+        var t = Math.sin(u * Math.PI / 180), c = axis(t, lean), w = 25 * Math.pow(Math.max(0, Math.cos(u * Math.PI / 180)), 0.8), s = Math.atan(2 * lean * t / 94);
+        left.push([c[0] - w * Math.cos(s), c[1] - w * Math.sin(s)]); right.unshift([c[0] + w * Math.cos(s), c[1] + w * Math.sin(s)]);
+      }
+      return '<path class="' + cls + '" d="' + smooth(left.concat(right)) + (lean ? ' Z' : '') + '"/>';
+    }
+    var hairs = '', cells = '', nerve = '';
+    [-18, -9, 0, 9, 18].forEach(function (o, j) {
+      var pts = [];
+      for (var t = 0; t <= 0.76 - Math.abs(o) * 0.006; t += 0.1) { var c = axis(t, 50); pts.push([c[0] + o * (1 - 0.35 * t), c[1]]); }
+      hairs += '<path class="dg-hairline" d="' + smooth(pts) + '"/>';
+      cells += '<ellipse class="dg-rayorgan" cx="' + (160 + o) + '" cy="361" rx="4.2" ry="13"/>';
+      nerve += 'M' + (160 + o) + ',374 Q' + (160 + o * 0.6) + ',386 160,391 ';
+    });
+    nerve = '<path class="dg-ll-nerve" d="' + nerve + 'M160,391 L309,391"/>';
+    function band(x, y, b, cls) { return '<path class="' + cls + '" d="M' + x + ',' + y + ' H' + (x + 290) + ' V' + (b - 12) + ' A12,12 0 0 1 ' + (x + 278) + ',' + b + ' H' + (x + 12) + ' A12,12 0 0 1 ' + x + ',' + (b - 12) + ' Z"/>'; }
+    // 막대는 말랑한 막의 한가운데를 축으로 기울어요
+    var A = 27 * Math.PI / 180;
+    function rod(l) { return pt([495 + l * Math.sin(A), 330 - l * Math.cos(A)]); }
+    var svg = svgBox('lateralline', '0 0 660 414', '물살에 휘는 옆줄의 젤 모자와, 물살에 기우는 하이드로매스트',
+      '왼쪽 위는 물고기 두 마리예요. 앞서가는 친구가 꼬리로 민 물살이 뒤따르는 물고기의 옆구리로 가요. 옆구리에는 노란 점이 줄지어 있고, 물살이 닿는 곳의 점이 더 커요. 왼쪽 아래는 점 하나의 자리를 잘라서, 옆에서 크게 본 모습이에요. 피부 위의 젤 모자가 물살에 밀려 휘고, 그 속의 털도 같은 쪽으로 휘어요. 털 아래에는 세포가 있고 신경이 이어져 있어요. 오른쪽 위는 바다 밑에 선 하이드로매스트예요. 같은 방향의 물살에 막대가 같은 쪽으로 기울어요. 물 위에는 배가 떠 있어요. 오른쪽 아래는 막대의 밑동을 잘라서, 옆에서 크게 본 모습이에요. 막대가 말랑한 막에 꽂혀 있고, 밑에 달린 자석이 반대쪽으로 밀려요. 그 아래에서 센서가 자석을 읽어요.',
+      '<defs>' + marker(MK, 'dg-head--cool') + '<clipPath id="' + CLIP + '"><rect x="350" y="224" width="290" height="180" rx="12"/></clipPath></defs>' +
+      // 왼쪽 위: 두 마리
+      '<rect class="dg-seabg" x="20" y="44" width="290" height="166" rx="12"/>' + fish(32, 88, 0.5, 'dg-ll-mate') + fish(74, 150, 1, 'dg-raybody') + dots +
+      '<path class="' + F + '" d="M148,84 Q176,88 196,108" marker-end="url(#' + MK + ')"/><path class="' + F + '" d="M144,96 Q164,102 180,126" marker-end="url(#' + MK + ')"/><path class="' + F + '" d="M152,73 Q190,72 218,98" marker-end="url(#' + MK + ')"/>' +
+      '<circle class="dg-lensline" cx="187.6" cy="147.5" r="9"/><path class="dg-lensline" d="M187.6,156.5 V224"/>' +
+      txt(20, 30, '곁의 물살을 느끼는 옆줄', 'dg-label--big') + txt(34, 66, '앞서가는 친구', 'dg-label--muted') + txt(226, 84, '물살', 'dg-label--blue') +
+      txt(84, 202, '옆줄', 'dg-label--nature') + '<path class="dg-leader" d="M116,190 L139,148"/>' +
+      // 왼쪽 아래: 젤 모자 하나
+      '<rect class="dg-seabg" x="20" y="224" width="290" height="180" rx="12"/>' + band(20, 346, 404, 'dg-ll-skin') + cap(0, 'dg-ll-ghost') + cap(50, 'dg-membrane') + hairs + nerve + cells + stream(36, [262, 288, 314]) +
+      '<rect class="dg-lensline" x="20" y="224" width="290" height="180" rx="12"/>' +
+      txt(36, 250, '물살', 'dg-label--blue') + txt(240, 262, '젤 모자', 'dg-label--nature') + '<path class="dg-leader" d="M236,258 L214,272"/>' +
+      txt(240, 296, '털', 'dg-label--nature') + '<path class="dg-leader" d="M236,292 L190,297"/>' +
+      txt(216, 334, '세포와 신경', 'dg-label--nature') + '<path class="dg-leader" d="M212,331 L180,356"/>' + txt(34, 382, '피부') +
+      // 오른쪽 위: 바다 밑에 선 막대
+      band(350, 78, 210, 'dg-seabg') + band(350, 192, 210, 'dg-sand') + '<path class="dg-steel" d="M556,62 H632 L620,88 H566 Z"/><path class="dg-steel" d="M592,44 H612 V62 H592 Z"/><path class="dg-waterline" d="M350,78 H640"/>' +
+      '<path class="dg-ll-ghost" d="M495,158 V98"/><path class="dg-ll-mast" d="M495,160 L522.2,106.5"/><rect class="dg-steel" x="466" y="188" width="58" height="6" rx="2"/><rect class="dg-steel" x="484" y="160" width="22" height="28" rx="3"/>' + stream(372, [114, 138, 162]) +
+      '<circle class="dg-lensline" cx="495" cy="160" r="12"/><path class="dg-lensline" d="M495,172 V224"/>' +
+      txt(350, 30, '물살을 재는 하이드로매스트', 'dg-label--big') + txt(372, 102, '물살', 'dg-label--blue') + txt(548, 134, '막대', 'dg-label--human') + '<path class="dg-leader" d="M544,130 L516,128"/>' +
+      // 오른쪽 아래: 막대의 밑동
+      '<g clip-path="url(#' + CLIP + ')"><rect class="dg-seabg" x="350" y="224" width="290" height="180"/><path class="dg-ll-air" d="' + smooth([[444, 330], [472, 324], [495, 330], [518, 336], [546, 330]]) + ' V406 H444 Z"/><path class="dg-steel" d="M444,330 H456 V404 H444 Z M534,330 H546 V404 H534 Z"/>' +
+      '<path class="dg-ll-ghost" d="M485,224 V326 M505,224 V326"/><path class="dg-ll-rod" d="M' + rod(130) + ' L' + rod(-22) + '"/><path class="dg-ll-magnet" d="M' + rod(-22) + ' L' + rod(-36) + '"/>' +
+      '<path class="dg-ll-rubber" d="' + smooth([[444, 330], [472, 324], [495, 330], [518, 336], [546, 330]]) + '"/><rect class="dg-sensor" x="474" y="380" width="42" height="9" rx="2"/><path class="dg-ll-nerve" d="M516,385 H526 V404"/></g>' + stream(366, [262, 288, 314]) +
+      '<rect class="dg-lensline" x="350" y="224" width="290" height="180" rx="12"/>' +
+      txt(366, 250, '물살', 'dg-label--blue') + txt(578, 262, '막대', 'dg-label--human') + '<path class="dg-leader" d="M574,258 L532,262"/>' +
+      txt(566, 312, '말랑한 막', 'dg-label--human') + '<path class="dg-leader" d="M562,310 L528,334"/>' +
+      txt(384, 366, '자석', 'dg-label--human') + '<path class="dg-leader" d="M416,361 L478,361"/>' + txt(578, 390, '센서', 'dg-label--human') + '<path class="dg-leader" d="M574,386 L510,385"/>' +
+      divider(14, 404));
+    return {
+      title: '물살이 밀면, 젤 모자는 휘고 막대는 기울어요',
+      html: svg + pair(
+        tag('물고기의 옆줄', 'nature') + '물살이 젤 모자를 밀면 속의 털이 함께 휘어요. 세포가 이 휨을 신경으로 알려요.',
+        tag('하이드로매스트', 'human') + '물살이 막대를 밀면 말랑한 막이 휘면서 막대가 기울어요. 막대 끝의 자석이 움직인 만큼을 센서가 읽어요.'),
+      caption: '노란 테두리 안은 노란 동그라미 자리를 잘라서, 옆에서 크게 본 모습이에요. 점선은 물이 잔잔할 때의 자리예요. 노란 점은 물살에 세게 밀린 자리일수록 크게 그렸어요. 진짜 젤 모자는 높이가 0.1 mm 안팎이고, 막대는 10~50 cm예요. 배와 바다의 깊이는 막대에 맞춰 그리지 않았어요. 옆줄의 관 속에 있는 젤 모자는 뺐어요. 털과 세포의 수는 줄였고, 휘고 기운 정도는 크게 그렸어요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 꿀벌의 비행 */
+  N.diagrams.beeflight = function () {
+    // 노란 화살표(흘러가는 빠르기)는 여섯 개 모두 FLOW로 그려요. 나는 빠르기는 벽이나 땅까지의 거리에 비례해요.
+    var FLOW = 52, WIDE = 72, NARROW = 36, HIGH = 128, LOW = 64, MID = 150, GROUND = 234, FAST = 76;
+    // 화살촉이 선 끝에서 4.5만큼 더 나가요(굵기 3). 그만큼 빼야 보이는 길이가 딱 맞아요
+    function arrow(x, y, len, cls, mk) {
+      return '<path class="dg-bf-arrow ' + cls + '" d="M' + x + ',' + y + ' L' + r1(x + len - (len < 0 ? -4.5 : 4.5)) + ',' + y + '" marker-end="url(#dg-ar-beeflight-' + mk + ')"/>';
+    }
+    function flow(cx, y) { return arrow(cx + FLOW / 2, y, -FLOW, 'dg-bf-arrow--flow', 'flow'); }
+    // 터널 한가운데에서 벽까지의 거리
+    function half(x) { return x < 142 ? WIDE : x > 198 ? NARROW : WIDE - (WIDE - NARROW) * (x - 142) / 56; }
+    function wall(s) {
+      function edge(add) { return [20, 142, 198, 310].map(function (x) { return [x, MID + s * (half(x) + add)]; }); }
+      var stripes = '';
+      for (var x = 26; x < 310; x += 12) stripes += 'M' + x + ',' + r1(MID + s * half(x)) + ' V' + r1(MID + s * (half(x) + 12)) + ' ';
+      return '<path class="dg-bf-wall" d="M' + edge(0).concat(edge(12).reverse()).map(pt).join(' L') + ' Z"/><path class="dg-bf-stripe" d="' + stripes + '"/>';
+    }
+    // 위에서 본 꿀벌. 머리가 오른쪽을 향해요
+    function bee(x, y) {
+      function wing(dx, dy, rx, ry, a) {
+        return [-1, 1].map(function (s) { return '<ellipse class="dg-bf-wing" cx="' + (x + dx) + '" cy="' + (y + s * dy) + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + (s * a) + ' ' + (x + dx) + ' ' + (y + s * dy) + ')"/>'; }).join('');
+      }
+      var bands = [-7, -11, -15].map(function (d, i) { var h = [5, 5.4, 4.2][i]; return 'M' + (x + d) + ',' + (y - h) + ' V' + (y + h); }).join(' ');
+      return wing(-8, 7.5, 3.4, 6.4, 40) + '<ellipse class="dg-bf-tail" cx="' + (x - 11) + '" cy="' + y + '" rx="10.5" ry="6"/><path class="dg-bf-band" d="' + bands + '"/>' +
+        wing(-3, 9.5, 4.2, 8.6, 24) + '<circle class="dg-bf-chest" cx="' + (x + 1) + '" cy="' + y + '" r="5.8"/><path class="dg-bf-feeler" d="M' + (x + 11) + ',' + (y - 2) + ' l5,-3.5 M' + (x + 11) + ',' + (y + 2) + ' l5,3.5"/>' +
+        '<ellipse class="dg-bf-face" cx="' + (x + 9) + '" cy="' + y + '" rx="3.8" ry="4.8"/><ellipse class="dg-eye" cx="' + (x + 9.6) + '" cy="' + (y - 4) + '" rx="2.7" ry="2"/><ellipse class="dg-eye" cx="' + (x + 9.6) + '" cy="' + (y + 4) + '" rx="2.7" ry="2"/>';
+    }
+    // 옆에서 본 비행 로봇. y는 땅을 보는 눈의 높이예요
+    function robot(x, y) {
+      return '<path class="dg-bf-arm" d="M' + (x - 17) + ',' + (y - 20) + ' V' + (y - 11) + ' H' + (x + 17) + ' V' + (y - 20) + '"/><ellipse class="dg-bf-prop" cx="' + (x - 17) + '" cy="' + (y - 21) + '" rx="13" ry="2.4"/><ellipse class="dg-bf-prop" cx="' + (x + 17) + '" cy="' + (y - 21) + '" rx="13" ry="2.4"/>' +
+        '<rect class="dg-bf-body" x="' + (x - 12) + '" y="' + (y - 16) + '" width="24" height="11" rx="4"/><circle class="dg-contact" cx="' + x + '" cy="' + (y - 3) + '" r="5"/><circle class="dg-eye" cx="' + x + '" cy="' + (y - 1.6) + '" r="2.4"/>';
+    }
+    // 그림 아래의 두 줄: 화살표가 무엇을 뜻하는지
+    function legend(x, who, what, cls, mk) {
+      return arrow(x, 285, 30, cls, mk) + txt(x + 40, 290, who + ' 나는 빠르기') + txt(x + 290, 290, '달라요', '', 'end') +
+        arrow(x + 30, 311, -30, 'dg-bf-arrow--flow', 'flow') + txt(x + 40, 316, what + ' 흘러가는 빠르기') + txt(x + 290, 316, '똑같아요', 'dg-label--strong', 'end');
+    }
+    // 땅의 자갈. 크기와 자리를 조금씩 달리해요
+    var ground = '';
+    for (var g = 0; g < 22; g++) ground += '<ellipse class="dg-bf-pebble" cx="' + r1(358 + g * 13 + (g * 7) % 5) + '" cy="' + (GROUND + 5 + (g * 5) % 7) + '" rx="' + r1(2.6 + (g * 3) % 4 * 0.7) + '" ry="1.8"/>';
+    var svg = svgBox('beeflight', '0 0 660 328', '좁은 곳에서 느려지는 꿀벌과, 느려지면 낮아지는 비행 로봇',
+      '왼쪽은 위에서 내려다본 줄무늬 터널이에요. 꿀벌이 넓은 곳에서는 빨리 날고, 폭이 절반인 좁은 곳에서는 절반 빠르기로 날아요. 그래서 벽이 흘러가는 빠르기를 나타내는 노란 화살표 네 개는 길이가 모두 같아요. 오른쪽은 옆에서 본 비행 로봇이에요. 높은 곳에서는 빨리 날고, 높이가 절반인 낮은 곳에서는 절반 빠르기로 날아요. 땅이 흘러가는 빠르기를 나타내는 노란 화살표 두 개도 길이가 같아요.',
+      '<defs>' + marker('dg-ar-beeflight-flow', 'dg-head--sun') + marker('dg-ar-beeflight-bee', 'dg-head--nature') + marker('dg-ar-beeflight-robot', 'dg-head--sea') + '</defs>' +
+      // 꿀벌
+      txt(20, 30, '터널을 지나는 꿀벌', 'dg-label--big') +
+      '<path class="dg-bf-room" d="M' + [[20, MID - WIDE], [142, MID - WIDE], [198, MID - NARROW], [310, MID - NARROW], [310, MID + NARROW], [198, MID + NARROW], [142, MID + WIDE], [20, MID + WIDE]].map(pt).join(' L') + ' Z"/>' +
+      wall(-1) + wall(1) +
+      txt(66, 58, '넓은 곳', '', 'middle') + txt(256, 94, '좁은 곳', '', 'middle') +
+      flow(62, MID - WIDE + 13) + flow(62, MID + WIDE - 13) + flow(228, MID - NARROW + 10) + flow(228, MID + NARROW - 10) +
+      bee(58, MID) + arrow(80, MID, FAST, 'dg-bf-arrow--bee', 'bee') +
+      bee(228, MID) + arrow(250, MID, FAST * NARROW / WIDE, 'dg-bf-arrow--bee', 'bee') +
+      txt(66, 254, '빨리 날아요', 'dg-label--nature', 'middle') + txt(256, 218, '천천히 날아요', 'dg-label--nature', 'middle') +
+      legend(20, '꿀벌이', '벽이', 'dg-bf-arrow--bee', 'bee') +
+      // 로봇
+      txt(350, 30, '땅 위를 지나는 비행 로봇', 'dg-label--big') +
+      '<rect class="dg-insetbg" x="350" y="44" width="290" height="190"/><rect class="dg-ground" x="350" y="' + GROUND + '" width="290" height="16"/>' + ground +
+      txt(394, 70, '높은 곳', '', 'middle') + txt(536, 134, '낮은 곳', '', 'middle') +
+      robot(394, GROUND - HIGH) + arrow(424, GROUND - HIGH - 10, FAST, 'dg-bf-arrow--robot', 'robot') +
+      robot(536, GROUND - LOW) + arrow(566, GROUND - LOW - 10, FAST * LOW / HIGH, 'dg-bf-arrow--robot', 'robot') +
+      txt(424, 128, '빨리 날아요', 'dg-label--human') + txt(546, 196, '천천히 날아요', 'dg-label--human') +
+      flow(394, GROUND - 13) + flow(536, GROUND - 13) +
+      legend(350, '로봇이', '땅이', 'dg-bf-arrow--robot', 'robot') +
+      divider(44, 318));
+    return {
+      title: '느려지고 빨라지면서, 풍경이 흘러가는 빠르기를 맞춰요',
+      html: svg + pair(
+        tag('꿀벌', 'nature') + '위에서 내려다본 모습이에요. 이 그림처럼 폭이 절반이면, 그대로 날 때 벽이 두 배로 빨리 흘러가요. 꿀벌은 느려져서, 벽이 흘러가는 빠르기를 지켜요.',
+        tag('비행 로봇', 'human') + '옆에서 본 모습이에요. 높이가 절반이면, 그대로 날 때 땅이 두 배로 빨리 흘러가요. 땅이 흘러가는 빠르기를 지키면서 느려지면, 높이도 저절로 낮아져요.'),
+      caption: '노란 화살표는 실제로 간 길이가 아니라, 벽과 땅이 눈앞을 흘러가는 빠르기예요. 벽과 땅 곁에 있는 여섯 개는 길이가 모두 같아요. 자로 재 보세요. 진짜 꿀벌은 이렇게 딱 맞추지는 않고 거의 비슷하게 지켜요. 터널의 모양과 꿀벌, 로봇의 크기는 알아보기 쉽게 바꿨고, 로봇을 붙잡은 긴 팔은 그리지 않았어요.'
+    };
+  };
+
+  /* ---------------------------------------------------------- 보름달물해파리 */
+  N.diagrams.moonjelly = function () {
+    var K = 'dg-ar-moonjelly-';
+    // 도는 방향이 또렷하게 보이도록, 홈이 파인 가는 화살촉을 써요
+    function tip(id, cls) {
+      return '<marker id="' + id + '" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path class="' + cls + '" d="M0,0.8 L10,5 L0,9.2 L2.6,5 Z"/></marker>';
+    }
+    // 안에서 밖으로 풀리는 소용돌이. dir이 1이면 시계 방향, -1이면 반대 방향이에요
+    function whirl(x, y, r, dir, a0, cls, mk) {
+      var pts = [], n = 16;
+      for (var k = 0; k <= n; k++) {
+        var t = k / n, a = (a0 - dir * 430 * (1 - t)) * Math.PI / 180, q = r * (0.16 + 0.84 * t);
+        pts.push([x + q * Math.cos(a), y + q * Math.sin(a)]);
+      }
+      return '<path class="' + cls + '" d="' + smooth(pts) + '" marker-end="url(#' + K + mk + ')"/>';
+    }
+    // 도넛 모양 고리를 자르면 소용돌이가 둘이에요. first면 고리 가운데의 물이 아래로, 아니면 위로 흘러요
+    function ring(cx, y, gap, r, first, op) {
+      var kind = first ? 'one' : 'two', cls = 'dg-mj-whirl dg-mj-whirl--' + kind, d = first ? 1 : -1;
+      return '<g' + (op ? ' opacity="' + op + '"' : '') + '><ellipse class="dg-mj-hoop dg-mj-hoop--' + kind + '" cx="' + cx + '" cy="' + y + '" rx="' + gap + '" ry="' + r1(r * 0.42) + '"/>' +
+        whirl(cx - gap, y, r, d, first ? 196 : 344, cls, kind) + whirl(cx + gap, y, r, -d, first ? 344 : 196, cls, kind) + '</g>';
+    }
+    // 옆에서 자른 갓. out과 inn은 가운데에서 가장자리까지의 점 [옆으로, 아래로]이에요
+    function edge(cx, y, list) {
+      return list.slice(1).reverse().map(function (p) { return [cx - p[0], y + p[1]]; }).concat(list.map(function (p) { return [cx + p[0], y + p[1]]; }));
+    }
+    function bell(cx, y, b, cls) {
+      return '<path class="' + cls + '" d="' + smooth(edge(cx, y, b.out)) + ' L' + smooth(edge(cx, y, b.inn).reverse()).slice(1) + ' Z"/>';
+    }
+    // 가장자리에 달린 짧은 촉수
+    function fringe(cx, y, list) {
+      return '<path class="dg-hairline" d="' + [-1, 1].map(function (s) {
+        return list.map(function (p) { return 'M' + pt([cx + s * p[0], y + p[1]]) + ' Q' + pt([cx + s * p[2], y + p[3]]) + ' ' + pt([cx + s * p[4], y + p[5]]); }).join(' ');
+      }).join(' ') + '"/>';
+    }
+    var shut = { out: [[0, 0], [14, 3], [26, 14], [31, 29], [29, 43], [23, 53]], inn: [[0, 13], [10, 15], [18, 23], [22, 34], [22, 44], [20, 52]] };
+    var half = { out: [[0, 0], [17, 3], [31, 12], [39, 24], [41, 36], [40, 43]], inn: [[0, 12], [14, 14], [26, 21], [33, 30], [37, 38], [38, 43]] };
+    var open = { out: [[0, 0], [20, 3], [36, 10], [46, 20], [50, 29], [51, 33]], inn: [[0, 11], [17, 13], [32, 19], [42, 26], [47, 32], [49, 34]] };
+    // 안쪽에 깔린 근육. 가장자리까지 이어지지 않아요. 굵은 선은 일하는 근육, 연한 선은 쉬는 근육이에요
+    function muscle(cx, y, list, rest) { return '<path class="dg-mj-muscle' + (rest ? ' dg-mj-muscle--rest' : '') + '" d="' + smooth(edge(cx, y, list)) + '"/>'; }
+    var a = [62, 226], b = [147, 134], c = [253, 88];
+    var left =
+      '<path class="dg-leader" d="M64,226 L107,226 M93,134 L145,134 M149,134 L201,134 M187,88 L251,88"/>' +
+      arrowLine(100, 224, 100, 139, 'dg-flow dg-flow--nature', K + 'up') + arrowLine(194, 132, 194, 94, 'dg-mj-push', K + 'push') +
+      ring(a[0], 300, 21, 11, true) + ring(b[0], 312, 21, 11, true, 0.6) + ring(c[0], 320, 21, 11, true, 0.4) +
+      arrowLine(a[0], 254, a[0], 288, 'dg-mj-jet', K + 'jet') +
+      bell(a[0], a[1], shut, 'dg-raybody') + muscle(a[0], a[1], shut.inn.slice(0, 4).concat([[22, 39]])) + fringe(a[0], a[1], [[21, 53, 20, 58, 23, 63], [24, 52, 25, 58, 28, 62]]) +
+      ring(b[0], b[1] + 47, 22, 9, false) +
+      bell(b[0], b[1], half, 'dg-raybody') + muscle(b[0], b[1], half.inn.slice(0, 4), true) + fringe(b[0], b[1], [[38, 43, 38, 49, 35, 54], [41, 42, 43, 48, 41, 54]]) +
+      ring(c[0], c[1] + 38, 27, 12, false) + arrowLine(c[0], c[1] + 52, c[0], c[1] + 20, 'dg-mj-push dg-mj-push--big', K + 'push') +
+      bell(c[0], c[1], open, 'dg-raybody') + muscle(c[0], c[1], open.inn.slice(0, 4), true) + fringe(c[0], c[1], [[49, 34, 50, 41, 47, 47], [51, 33, 53, 40, 52, 47]]);
+    // 두 로봇은 갓이 같고 가장자리만 달라요
+    var hull = { out: [[0, 0], [18, 3], [32, 12], [40, 25], [43, 38]], inn: [[0, 12], [14, 14], [26, 21], [33, 30], [37, 39]] };
+    function robot(cx, y, soft) {
+      return [-1, 1].map(function (s) {
+        return soft ? '<path class="dg-mj-flap" d="M' + pt([cx + s * 40, y + 38]) + ' Q' + pt([cx + s * 46, y + 50]) + ' ' + pt([cx + s * 37, y + 62]) + '"/>' : '';
+      }).join('') + bell(cx, y, hull, 'dg-tapecase') + '<rect class="dg-tapecase" x="' + (cx - 9) + '" y="' + (y - 8) + '" width="18" height="9" rx="2"/>';
+    }
+    var h = [422, 226], s = [568, 104];
+    var right =
+      '<path class="dg-leader" d="M362,226 L628,226"/>' +
+      ring(h[0], h[1] + 48, 26, 10, false) + ring(h[0], h[1] + 67, 26, 8, true) + robot(h[0], h[1], false) +
+      ring(s[0], 303, 26, 14, true) + ring(s[0], s[1] + 46, 25, 12, false) + robot(s[0], s[1], true) +
+      arrowLine(502, 224, 502, 110, 'dg-flow dg-flow--sea dg-flow--mid', K + 'sea');
+    var svg = svgBox('moonjelly', '0 0 660 400', '한 번 밀고 쉬는 보름달물해파리와, 가장자리가 다른 두 로봇 해파리',
+      '왼쪽은 보름달물해파리가 한 번 헤엄치는 동안의 세 순간이에요. 처음에는 근육으로 갓을 오므려 물을 아래로 밀고, 갓 아래에 파란 첫 번째 고리가 생겨요. 다음에는 갓이 저절로 펴지고, 갓 바로 밑에 노란 두 번째 고리가 생겨요. 끝에는 갓도 움직임을 멈추고, 두 번째 고리가 갓을 밀어 올려요. 근육은 처음에만 일하고, 갓의 끝까지 이어지지 않아요. 밀어서 간 거리는 쉬면서 간 거리의 두 배쯤이에요. 첫 번째 고리는 뒤에 남아 흐려져요. 오른쪽은 가장자리만 다른 두 로봇이에요. 말랑한 띠가 없는 로봇은 가장자리가 뻣뻣해요. 두 고리가 바로 붙어 부딪치고, 로봇은 출발한 높이에 그대로 있어요. 말랑한 띠를 단 로봇은 첫 번째 고리가 더 크고, 두 고리가 멀리 떨어져 있어요. 이 로봇은 출발한 높이보다 높이 올라갔어요.',
+      '<defs>' + tip(K + 'one', 'dg-head--cool') + tip(K + 'two', 'dg-head--sun') + marker(K + 'jet', 'dg-head--cool') + marker(K + 'push', 'dg-head--sun') + marker(K + 'up', 'dg-head--nature') + marker(K + 'sea', 'dg-head--sea') + '</defs>' +
+      '<rect class="dg-seabg" x="20" y="44" width="290" height="350" rx="12"/><rect class="dg-seabg" x="350" y="44" width="290" height="350" rx="12"/>' + left + right +
+      txt(20, 30, '보름달물해파리가 한 번 헤엄칠 때', 'dg-label--big') +
+      txt(90, 176, '밀어서', 'dg-label--nature', 'end') + txt(90, 195, '간 거리', 'dg-label--nature', 'end') +
+      txt(184, 105, '쉬면서', 'dg-label--pigment', 'end') + txt(184, 124, '간 거리', 'dg-label--pigment', 'end') +
+      txt(253, 176, '두 번째 고리가', 'dg-label--pigment', 'middle') + txt(253, 195, '한 번 더 밀어요', 'dg-label--pigment', 'middle') +
+      txt(200, 262, '첫 번째 고리는', 'dg-label--blue', 'middle') + txt(200, 281, '뒤에 남아요', 'dg-label--blue', 'middle') +
+      txt(66, 362, '1 오므려요', 'dg-label--strong', 'middle') + txt(150, 362, '2 펴져요', 'dg-label--strong', 'middle') + txt(253, 362, '3 쉬어요', 'dg-label--strong', 'middle') +
+      txt(66, 382, '근육이 일해요', '', 'middle') + txt(150, 382, '저절로', '', 'middle') + txt(253, 382, '갓도 멈춰요', '', 'middle') +
+      txt(350, 30, '로봇 해파리의 가장자리', 'dg-label--big') + txt(628, 245, '출발한 높이', 'dg-label--muted', 'end') + txt(630, 199, '말랑한 띠', 'dg-label--strong', 'end') + '<path class="dg-leader" d="M606,184 L608,163"/>' +
+      txt(422, 343, '뻣뻣한 가장자리', 'dg-label--human', 'middle') + txt(568, 343, '말랑한 가장자리', 'dg-label--human', 'middle') +
+      txt(422, 363, '두 고리가 부딪쳐요', '', 'middle') + txt(568, 363, '두 고리가 떨어져요', '', 'middle') +
+      txt(422, 382, '제자리예요', '', 'middle') + txt(568, 382, '위로 나아가요', '', 'middle') +
+      divider(14, 394));
+    return {
+      title: '한 번 밀고 쉬는 동안, 두 번째 고리가 한 번 더 밀어요',
+      html: svg + pair(
+        tag('보름달물해파리', 'nature') + '근육은 갓을 오므릴 때만 일해요. 갓이 저절로 펴지면 그 밑에 두 번째 고리가 생기고, 쉬는 동안 갓을 밀어 줘요.',
+        tag('로봇 해파리', 'human') + '가장자리가 뻣뻣하면 두 고리가 부딪쳐 힘을 잃어요. 말랑한 띠를 달면 첫 번째 고리가 더 세지고, 두 고리가 멀리 떨어져 생겨서 로봇이 나아가요.'),
+      caption: '보름달물해파리는 한 마리의 세 순간을 나란히 그린 거예요. 모두 옆에서 잘라 본 모습이에요. 굵은 초록 선은 일하는 근육, 연한 초록 선은 쉬는 근육이에요. 근육은 갓의 끝까지 이어지지 않아서, 끝이 말랑해요. 고리는 도넛 모양이라서, 자르면 소용돌이 두 개로 보여요. 밀어서 간 거리와 쉬면서 간 거리는 2013년 연구에서 잰 비율에 맞췄어요. 로봇이 오른 높이는 알아보기 쉽게 정했고, 말랑한 띠는 실제보다 길게 그렸어요. 촉수는 몇 가닥만 그렸고, 입 둘레의 팔은 뺐어요.'
     };
   };
 })();

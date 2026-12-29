@@ -89,7 +89,7 @@
     N.photo(lotus.observe.photo, 'photo--wide') +
     '<div><h3>' + N.esc(lotus.question) + '</h3>' +
     '<p>' + N.esc(lotus.summary.strategy) + '</p>' +
-    '<p class="muted">거칠수록 깨끗하다는 놀라운 발견을, 실제 확대 사진과 직접 기울여 보는 그림으로 살펴봐요.</p>' +
+    '<p class="muted">매끈한 잎보다 거친 잎이 더 깨끗하다는 발견을, 실제 확대 사진과 직접 기울여 보는 그림으로 살펴봐요.</p>' +
     '<a class="btn" href="' + N.caseUrl('lotus') + '">연잎 이야기 읽기</a></div>';
 
   /* ---------- 질문 노트 ---------- */

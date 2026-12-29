@@ -145,6 +145,7 @@
       : '';
     return figure +
       '<ol class="howsteps">' + c.how.steps.map(function (s) { return '<li>' + N.rich(s) + '</li>'; }).join('') + '</ol>' +
+      N.photo(c.how.photo, 'photo--how') + // 풀이에 나온 실험을 실제로 보여 주는 사진 (있는 사례만)
       '<div class="essence"><p>생물 이름을 빼고 원리만 남기면</p><blockquote>' + N.rich(c.principle) + '</blockquote></div>';
   }
 
